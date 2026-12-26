@@ -1,2 +1,117 @@
-# UnitGuard-PK
-Intelligent Electricity consumption and budget optimization system
+
+# UnitGuard PK
+
+## Intelligent Electricity Consumption and Budget Optimization System
+
+UnitGuard PK is a data science project designed to help Pakistani
+households monitor electricity consumption, predict billing-cycle
+usage, and manage their electricity unit targets.
+
+## Planned Features
+
+- Billing-cycle electricity consumption prediction.
+- Green and red consumption assessment.
+- Personalized appliance usage recommendations.
+- Appliance-level electricity consumption prediction.
+- Optional appliance specifications and wattage.
+- Protection of essential appliances.
+- Constrained electricity usage optimization.
+- Estimated electricity savings and final usage reports.
+- Retrieval-Augmented Generation (RAG) assistant.
+
+## Planned Technology Stack
+
+- Python 3.12
+- NumPy and Pandas
+- Matplotlib and Seaborn
+- Scikit-learn
+- SciPy
+- Jupyter Notebook
+- FastAPI
+- React
+- Git and GitHub
+
+## Planned Data Sources
+
+- LUMS Residential Energy and Weather Data Pakistan (REWD-P)
+- NEECA appliance consumption calculator
+- K-Electric energy consumption calculator
+
+LUMS data will be used for machine learning experiments.
+NEECA and K-Electric references will support appliance
+specifications and electricity consumption estimates.
+
+## Installation
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- Node.js and npm for frontend development
+
+### Clone the Repository
+
+Copy the repository HTTPS URL from GitHub and run:
+
+    git clone REPOSITORY_URL
+    cd UnitGuard-PK
+
+Replace REPOSITORY_URL with the actual repository URL.
+
+### Create a Virtual Environment
+
+    py -3.12 -m venv .venv
+
+### Activate the Environment (Windows CMD)
+
+    .venv\Scripts\activate.bat
+
+### Install Dependencies
+
+    python -m pip install --upgrade pip
+    python -m pip install --no-cache-dir -r requirements.txt
+
+### Verify Installation
+
+    python -m pip check
+
+### Launch Jupyter Notebook
+
+    python -m notebook
+
+## Development Workflow
+
+The project uses separate development branches:
+
+- main: Stable and reviewed project version.
+- feature/data-ml: Data science and machine learning.
+- feature/app-optimization: Application and optimization.
+
+Changes are reviewed and integrated into main through
+pull requests.
+
+## Team Responsibilities
+
+### Teammate A — Data Science and Machine Learning
+
+- Dataset exploration and preprocessing
+- Data visualization
+- Feature engineering
+- Machine learning training and evaluation
+- Prediction modules
+
+### Teammate B — Application and Optimization
+
+- Appliance reference data
+- Budget assessment
+- Appliance management
+- Usage optimization
+- Backend and frontend development
+
+Both teammates contribute to testing, documentation,
+integration and deployment.
+
+## Project Status
+
+Day 1: Repository initialization, dependency configuration,
+and development environment setup.
