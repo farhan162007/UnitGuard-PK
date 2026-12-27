@@ -1,9 +1,10 @@
 
 import pandas as pd
+import math
 from pathlib import Path
 
 
-# Define dataset path
+# Dataset path
 project_root = Path(__file__).resolve().parent.parent
 
 reference_file = (
@@ -15,17 +16,13 @@ reference_file = (
 # 1. Load appliance dataset
 def load_appliances():
 
-    df = pd.read_csv(reference_file)
-
-    return df
+    return pd.read_csv(reference_file)
 
 
 # 2. Get available categories
 def get_categories(df):
 
-    categories = df["category"].unique()
-
-    return sorted(categories)
+    return sorted(df["category"].unique())
 
 
 # 3. Filter appliances by category
@@ -53,7 +50,7 @@ def get_display_names(df):
     return names
 
 
-# 5. Find appliance by its unique ID
+# 5. Find appliance by ID
 def get_appliance_by_id(df, appliance_id):
 
     result = df[df["appliance_id"] == appliance_id]
@@ -64,7 +61,81 @@ def get_appliance_by_id(df, appliance_id):
     return result.iloc[0].to_dict()
 
 
-# 6. Select reference or custom wattage
+# 6. Validate power
+def validate_power(power_watts):
+
+    if isinstance(power_watts, bool):
+        raise ValueError("Power must be numerical.")
+
+    try:
+        power_watts = float(power_watts)
+
+    except (ValueError, TypeError, OverflowError):
+        raise ValueError("Power must be numerical.")
+
+    if not math.isfinite(power_watts):
+        raise ValueError("Power must be finite.")
+
+    if power_watts <= 0:
+        raise ValueError("Power must be greater than zero.")
+
+    return power_watts
+
+
+# 7. Validate daily usage hours
+def validate_hours(hours):
+
+    if isinstance(hours, bool):
+        raise ValueError("Hours must be numerical.")
+
+    try:
+        hours = float(hours)
+
+    except (ValueError, TypeError, OverflowError):
+        raise ValueError("Hours must be numerical.")
+
+    if not math.isfinite(hours):
+        raise ValueError("Hours must be finite.")
+
+    if hours < 0 or hours > 24:
+        raise ValueError("Hours must be between 0 and 24.")
+
+    return hours
+
+
+# 8. Validate appliance quantity
+def validate_quantity(quantity):
+
+    if isinstance(quantity, bool):
+        raise ValueError("Quantity must be a whole number.")
+
+    try:
+        quantity = float(quantity)
+
+    except (ValueError, TypeError, OverflowError):
+        raise ValueError("Quantity must be numerical.")
+
+    if not math.isfinite(quantity):
+        raise ValueError("Quantity must be finite.")
+
+    if quantity < 1 or not quantity.is_integer():
+        raise ValueError(
+            "Quantity must be a positive whole number."
+        )
+
+    return int(quantity)
+
+
+# 9. Validate essential appliance status
+def validate_essential(essential):
+
+    if not isinstance(essential, bool):
+        raise ValueError("Essential must be True or False.")
+
+    return essential
+
+
+# 10. Select reference or custom wattage
 def get_power_watts(df, appliance_id, custom_watts=None):
 
     appliance = get_appliance_by_id(df, appliance_id)
@@ -73,32 +144,44 @@ def get_power_watts(df, appliance_id, custom_watts=None):
         raise ValueError("Appliance not found.")
 
     if custom_watts is not None:
-        return float(custom_watts)
+        return validate_power(custom_watts)
 
-    return float(appliance["power_watts"])
+    return validate_power(appliance["power_watts"])
 
 
-# 7. Calculate daily electricity units
+# 11. Calculate daily electricity units
 def calculate_daily_units(power_watts, hours, quantity=1):
 
+    power_watts = validate_power(power_watts)
+    hours = validate_hours(hours)
+    quantity = validate_quantity(quantity)
+
     units = power_watts * hours * quantity / 1000
+
+    if not math.isfinite(units):
+        raise ValueError("Calculated consumption is too large.")
 
     return units
 
 
-# 8. Estimate appliance consumption
+# 12. Estimate individual appliance consumption
 def estimate_appliance_usage(
     df,
     appliance_id,
     hours,
     quantity=1,
-    custom_watts=None
+    custom_watts=None,
+    essential=False
 ):
 
     appliance = get_appliance_by_id(df, appliance_id)
 
     if appliance is None:
         raise ValueError("Appliance not found.")
+
+    hours = validate_hours(hours)
+    quantity = validate_quantity(quantity)
+    essential = validate_essential(essential)
 
     power = get_power_watts(
         df, appliance_id, custom_watts
@@ -108,100 +191,67 @@ def estimate_appliance_usage(
         power, hours, quantity
     )
 
+    if custom_watts is not None:
+        power_source = "Custom"
+
+    else:
+        power_source = "Reference"
+
     result = {
         "appliance_id": appliance_id,
         "appliance_name": appliance["appliance_name"],
+        "category": appliance["category"],
+        "specification": appliance["specification"],
+        "technology": appliance["technology"],
         "power_watts": power,
+        "power_source": power_source,
         "hours_per_day": hours,
         "quantity": quantity,
+        "essential": essential,
         "daily_units": daily_units
     }
 
     return result
 
 
-# Test all functions
-if __name__ == "__main__":
+# 13. Estimate consumption of multiple appliances
+def estimate_multiple_appliances(df, selected_appliances):
 
-    appliances = load_appliances()
+    results = []
 
-    print("Dataset shape:", appliances.shape)
+    total_daily_units = 0
+    essential_daily_units = 0
+    flexible_daily_units = 0
 
-    print("\nAvailable categories:")
-    print(get_categories(appliances))
+    for appliance in selected_appliances:
 
-    # Filter AC appliances
-    acs = get_appliances_by_category(appliances, "AC")
+        result = estimate_appliance_usage(
+            df,
+            appliance_id=appliance["appliance_id"],
+            hours=appliance["hours"],
+            quantity=appliance.get("quantity", 1),
+            custom_watts=appliance.get("custom_watts"),
+            essential=appliance.get("essential", False)
+        )
 
-    print("\nAvailable ACs:")
+        results.append(result)
 
-    for name in get_display_names(acs):
-        print(name)
+        total_daily_units += result["daily_units"]
 
-    # Select an appliance
-    first_id = appliances.iloc[0]["appliance_id"]
+        if result["essential"]:
+            essential_daily_units += result["daily_units"]
 
-    print("\nSelected appliance:")
-    print(get_appliance_by_id(appliances, first_id))
+        else:
+            flexible_daily_units += result["daily_units"]
 
-    # Verify previous functions
-    assert len(appliances) == 130
+    if not math.isfinite(total_daily_units):
+        raise ValueError("Total consumption is too large.")
 
-    assert len(get_categories(appliances)) == 16
+    report = {
+        "appliances": results,
+        "total_daily_units": total_daily_units,
+        "essential_daily_units": essential_daily_units,
+        "flexible_daily_units": flexible_daily_units
+    }
 
-    assert len(acs) == 6
-
-    assert len(set(get_display_names(appliances))) == 130
-
-    assert get_appliance_by_id(
-        appliances, "INVALID"
-    ) is None
-
-    print("\nAll appliance selection tests passed.")
-
-    # Test consumption calculations
-    print("\nConsumption calculation tests:")
-
-    print("Test 1:", calculate_daily_units(1200, 5))
-
-    print("Test 2:", calculate_daily_units(100, 8, 3))
-
-    print("Test 3:", calculate_daily_units(1500, 0))
-
-    # Select an AC
-    ac_id = acs.iloc[0]["appliance_id"]
-
-    print("\nReference wattage:")
-    print(get_power_watts(appliances, ac_id))
-
-    print("\nCustom wattage:")
-    print(get_power_watts(appliances, ac_id, 1100))
-
-    # Generate appliance usage report
-    result = estimate_appliance_usage(
-        appliances,
-        ac_id,
-        hours=5,
-        quantity=1,
-        custom_watts=1100
-    )
-
-    print("\nAppliance usage report:")
-
-    for key, value in result.items():
-        print(key, ":", value)
-
-    # Verify consumption calculations
-    assert calculate_daily_units(1200, 5) == 6.0
-
-    assert calculate_daily_units(100, 8, 3) == 2.4
-
-    assert calculate_daily_units(1500, 0) == 0.0
-
-    assert get_power_watts(
-        appliances, ac_id, 1100
-    ) == 1100
-
-    assert result["daily_units"] == 5.5
-
-    print("\nAll consumption tests passed.")
+    return report
