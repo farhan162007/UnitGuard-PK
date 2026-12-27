@@ -55,6 +55,17 @@ print(df[["appliance_id", "appliance_name"]].head())
 
 def extract_specification(name):
 
+    clean_name = name.lower().replace(" ", "")
+
+    if "1.5ton" in clean_name:
+        return "1.5 Ton"
+
+    elif "1ton" in clean_name:
+        return "1 Ton"
+
+    elif "2ton" in clean_name:
+        return "2 Ton"
+
     patterns = [
         r"\d+(?:\.\d+)?\s*ton\b",
         r"\d+(?:\.\d+)?\s*hp\b",
@@ -114,6 +125,12 @@ def identify_technology(name):
     elif "plasma" in name:
         return "Plasma"
 
+    elif name.replace(" ", "") in [
+    "1tonac",
+    "1.5tonac",
+    "2tonac" ]:
+       return "Conventional"
+
     else:
         return "Not Specified"
 
@@ -153,6 +170,30 @@ output_file.parent.mkdir(
     exist_ok=True
 )
 
+
+assert len(df) == 130
+
+assert len(df.columns) == 9
+
+assert len(set(df["appliance_id"])) == len(df), (
+    "Duplicate appliance IDs detected."
+)
+
+assert df.isna().to_numpy().sum() == 0, (
+    "Missing values detected."
+)
+
+assert bool((df["power_watts"] > 0).all())
+
+original_df = pd.read_csv(input_file)
+
+assert df["power_watts"].tolist() == (
+    original_df["Power (W)"].tolist()
+)
+
+print("Pre-save validation passed.")
+
+
 df.to_csv(output_file, index=False)
 
 print("Final dataset shape:", df.shape)
@@ -176,6 +217,10 @@ print(
         ["appliance_id", "appliance_name", "power_watts"]
     ]
 )
+
+assert bool(
+    (reference_df["power_watts"] > 0).all()
+), "Non-positive appliance power ratings detected."
 
 assert reference_df["power_watts"].tolist() == (
     pd.read_csv(input_file)["Power (W)"].tolist()
@@ -220,3 +265,61 @@ print(
         ]
     ].to_string(index=False)
 )
+
+print("\nAC reference specifications:")
+
+ac_data = reference_df[
+    reference_df["appliance_name"].str.contains(
+        r"\bAC\b",
+        case=False
+    )
+]
+
+print(
+    pd.DataFrame(ac_data)[
+        [
+            "appliance_name",
+            "specification",
+            "technology",
+            "power_watts"
+        ]
+    ]
+)
+
+
+
+print("\nUnspecified specifications:")
+
+print(
+    reference_df[
+        reference_df["specification"] == "Not Specified"
+    ][["appliance_name", "specification"]]
+)
+
+print("\nTechnology summary:")
+
+print(reference_df["technology"].value_counts())
+
+
+
+display_df = reference_df.copy()
+
+display_df["display_name"] = (
+    display_df["appliance_name"]
+    + " ("
+    + display_df["power_watts"].astype(str)
+    + " W)"
+)
+
+print(
+    display_df[
+        ["appliance_id", "display_name"]
+    ].head(15)
+)
+
+print(
+    "\nRepeated display names:",
+    display_df["display_name"].duplicated().sum()
+)
+
+

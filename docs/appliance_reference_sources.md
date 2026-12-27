@@ -183,3 +183,29 @@ The reference dataset supports appliance selection
 and mathematical electricity consumption estimation.
 It is not used as measured ML training data.
 
+
+## Reference Dataset Finalization
+
+The reference dataset contains 130 appliance entries
+and nine columns.
+
+All appliance identifiers are unique. No missing
+values or non-positive power ratings were found.
+
+The original power ratings were preserved during
+data transformation.
+
+Validation is performed before saving the final
+reference dataset.
+
+Appliance specifications and technology labels were
+reviewed against available source information.
+
+Repeated appliance names with different power
+ratings are retained. The application will use
+appliance IDs and descriptive display labels to
+distinguish these entries.
+
+The reference power ratings will support mathematical
+consumption estimation. Actual appliance consumption
+may vary according to operating conditions.
