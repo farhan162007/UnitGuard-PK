@@ -1,0 +1,143 @@
+
+# Appliance Reference Sources
+
+## Purpose
+
+UnitGuard PK uses appliance reference specifications
+to estimate household electricity consumption and
+generate personalized electricity-saving plans.
+
+## Source 1: NEECA
+
+Organization: National Energy Efficiency and
+Conservation Authority, Pakistan
+
+URL:
+https://neeca.gov.pk/Detail/NmYyYTUyMGItOWZhNS00ODRhLTg2MzItMjQ1YTk5NWM5ZWNl
+
+Purpose:
+- Appliance energy consumption estimation
+- Energy efficiency comparison
+- Cross-verification of appliance specifications
+
+Verification status:
+
+The official NEECA website was accessible, but the
+interactive appliance calculator did not load.
+
+The LESCO Bill Estimator was also inspected.
+It estimates electricity bills based on consumed
+units, connection type, load and other charges.
+However, it does not provide appliance-level
+power ratings.
+
+Therefore, NEECA could not be used to verify
+appliance specifications at this stage.
+
+## Source 2: K-Electric
+
+Organization: K-Electric
+
+URL:
+https://ke.com.pk/energy-conservation/energy-consumption-calculator/
+
+Purpose:
+- Reference appliance power ratings
+- Conventional and inverter AC specifications
+- Household appliance consumption estimation
+
+Verification status:
+
+The published K-Electric calculator information
+provides reference power ratings for household
+appliances, including conventional and inverter
+air conditioners of different capacities, fans,
+refrigerators, lighting, washing machines and
+other electrical appliances.
+
+K-Electric has been selected as the primary
+reference source for appliance specifications
+in UnitGuard PK.
+
+Independent manual verification by the team
+is pending before finalizing the reference CSV.
+
+## Reference Selection Policy
+
+1. Prefer user-provided appliance wattage.
+2. Otherwise, use matching verified specifications.
+3. Use clearly labelled reference defaults when
+   exact specifications are unavailable.
+4. Record the source of each reference value.
+5. Document differences between sources instead
+   of averaging conflicting values without justification.
+6. Do not fabricate missing specifications.
+
+## Consumption Calculation
+
+Daily consumption (kWh) =
+(Power in watts * Usage hours * Quantity) / 1000
+
+This calculation assumes constant power consumption
+during the specified usage period.
+
+## Limitations
+
+Reference power ratings are estimates and may differ
+from actual appliance consumption.
+
+Actual consumption depends on appliance efficiency,
+operating conditions, age and usage patterns.
+
+Appliances such as inverter air conditioners and
+refrigerators may consume varying amounts of power
+during operation.
+
+Reference specifications are separate from the
+measured LUMS dataset used for machine learning.
+
+Cross-verification of appliance power ratings
+through NEECA could not be completed because
+its interactive calculator did not load.
+
+## Reuse and Attribution
+
+Official source links will be retained.
+
+Explicit permission for bulk redistribution has not
+yet been established.
+
+All reference values will be attributed to their
+original sources.
+
+## Verification Details
+
+Access date: 27 December 2026
+
+NEECA findings:
+The official website loaded, but the interactive
+appliance calculator was unavailable.
+
+LESCO findings:
+The Bill Estimator was accessible but does not
+provide appliance-level power ratings.
+
+K-Electric findings:
+Published calculator information supports household
+appliance power ratings and different AC
+specifications. Independent manual verification
+by the team is pending.
+
+Differences between sources:
+NEECA appliance specifications could not be
+retrieved, so a direct numerical comparison
+with K-Electric was not possible.
+
+The LESCO Bill Estimator focuses on electricity
+bill calculation, while the K-Electric Energy
+Consumption Calculator supports appliance-level
+consumption estimation.
+
+K-Electric will serve as the primary appliance
+reference source. NEECA will remain a potential
+supplementary source.
