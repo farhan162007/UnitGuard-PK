@@ -115,3 +115,49 @@ integration and deployment.
 
 Day 1: Repository initialization, dependency configuration,
 and development environment setup.
+
+
+
+## Datasets
+
+UnitGuard PK uses two complementary datasets.
+
+### LUMS Residential Energy and Weather Data – Pakistan
+
+This dataset provides measured household electricity consumption, appliance-level measurements, weather data and household metadata.
+
+Initial audit findings:
+
+- 69 raw energy CSV files.
+- 10 identical duplicate files identified.
+- 59 unique household files across six cities.
+- 6 weather CSV files.
+- 1 household metadata workbook.
+- 99 standalone AC channels across 43 households.
+- 9 combined AC channels identified for exclusion from standalone AC model training.
+- One-minute dominant sampling intervals in the inspected samples.
+
+This dataset will support exploratory data analysis and machine learning model training.
+
+Source: https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html
+
+### K-Electric Appliance Reference Dataset
+
+The reference dataset contains 130 appliance entries across 16 categories.
+
+It has been transformed into a structured nine-column format containing unique appliance IDs, appliance names, specifications, technology labels, reference wattages and source information.
+
+This dataset will support appliance selection and mathematical electricity consumption estimation.
+
+Source: https://ke.com.pk/energy-conservation/energy-consumption-calculator/
+
+Raw datasets are maintained locally and excluded from the repository.
+
+The processed appliance reference dataset
+(`data/reference/appliance_specifications.csv`) is included for academic
+project reproducibility. Reference values are attributed to K-Electric.
+Redistribution permission has not been independently confirmed.
+
+For detailed information, see:
+
+- [Appliance Reference Sources](docs/appliance_reference_sources.md)

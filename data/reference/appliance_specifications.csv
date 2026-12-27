@@ -1,0 +1,131 @@
+appliance_id,category,appliance_name,specification,technology,power_watts,source_name,source_url,access_date
+APP001,AC,1 Ton AC,1 Ton,Conventional,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP002,AC,1 Ton Inverter AC,1 Ton,Inverter,900,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP003,AC,1.5 Ton AC,1.5 Ton,Conventional,2000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP004,AC,1.5 Ton Inverter AC,1.5 Ton,Inverter,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP005,AC,2 Ton AC,2 Ton,Conventional,2500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP006,AC,2 Ton Inverter AC,2 Ton,Inverter,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP007,Fan,Energy-Efficient Wall Fan,Not Specified,Energy Efficient,40,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP008,Fan,Wall-Mounted Fans,Not Specified,Not Specified,70,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP009,Fan,BLDC Pedestal Fan,Not Specified,BLDC,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP010,Fan,Pedestal Fans,Not Specified,Not Specified,90,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP011,Fan,BLDC Table Fan,Not Specified,BLDC,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP012,Fan,Table Fans,Not Specified,Not Specified,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP013,Fan,Energy-Efficient Exhaust Fan,Not Specified,Energy Efficient,40,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP014,Fan,Ceiling Fan,Not Specified,Not Specified,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP015,Fan,BLDC Ceiling Fan,Not Specified,BLDC,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP016,Fan,Bracket Fan,Not Specified,Not Specified,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP017,Fan,BLDC Bracket Fan,Not Specified,BLDC,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP018,Fan,Bracket Fan,Not Specified,Not Specified,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP019,Fan,BLDC Bracket Fan,Not Specified,BLDC,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP020,Light,Energy Saver 10W,10W,Not Specified,10,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP021,Light,LED Bulb 6W,6W,LED,6,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP022,Light,Energy Saver 11W,11W,Not Specified,11,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP023,Light,LED Bulb 5W,5W,LED,5,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP024,Light,Energy Saver 24W,24W,Not Specified,24,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP025,Light,Energy Saver 45W,45W,Not Specified,45,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP026,Light,LED Bulb 30W,30W,LED,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP027,Light,Energy Saver 85W,85W,Not Specified,85,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP028,Light,LED Bulb 40W,40W,LED,40,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP029,Light,Incandescent Bulb,Not Specified,Not Specified,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP030,Light,CFL Bulb,Not Specified,Not Specified,15,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP031,Light,Halogen Bulb,Not Specified,Not Specified,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP032,Light,LED Bulb,Not Specified,LED,10,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP033,Light,Fluorescent Tube Light,Not Specified,Not Specified,40,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP034,Light,LED Tube Light,Not Specified,LED,18,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP035,Light,Tube Light 1x4,Not Specified,Not Specified,72,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP036,Light,Tube Light 4x1,Not Specified,Not Specified,120,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP037,Light,LED Panel 2x2,Not Specified,LED,42,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP038,Light,LED Tubelight 46W,46W,LED,46,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP039,Light,LED Tubelight 36W,36W,LED,36,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP040,Light,LED Panel 120x30,Not Specified,LED,20,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP041,Light,Halogen Spotlight,Not Specified,Not Specified,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP042,Light,LED Spotlight,Not Specified,LED,5,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP043,Kitchen Appliance,Electric Kettles,Not Specified,Not Specified,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP044,Kitchen Appliance,Basic Microwave (4 in 1),Not Specified,Not Specified,2500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP045,Kitchen Appliance,Basic Microwave (3 in 1),Not Specified,Not Specified,2000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP046,Kitchen Appliance,Basic Microwave (2 in 1),Not Specified,Not Specified,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP047,Kitchen Appliance,Food Processors,Not Specified,Not Specified,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP048,Kitchen Appliance,Energy-Efficient Food Processor,Not Specified,Energy Efficient,400,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP049,Kitchen Appliance,Drip Coffee Maker,Not Specified,Not Specified,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP050,Kitchen Appliance,Single-Serve Coffee Maker,Not Specified,Not Specified,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP051,Kitchen Appliance,Standard Toaster,Not Specified,Not Specified,1000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP052,Kitchen Appliance,Energy-Efficient Toaster,Not Specified,Energy Efficient,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP053,Kitchen Appliance,Standard Dishwasher,Not Specified,Not Specified,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP054,Kitchen Appliance,Energy-Efficient Dishwasher,Not Specified,Energy Efficient,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP055,Water Dispenser,Standard Tabletop Dispenser,Not Specified,Not Specified,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP056,Water Dispenser,Energy-Efficient Tabletop Dispenser,Not Specified,Energy Efficient,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP057,Water Dispenser,Top Load Dispenser,Not Specified,Not Specified,90,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP058,Water Dispenser,Energy-Efficient Dispenser with Fridge,Not Specified,Energy Efficient,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP059,Kitchen Appliance,Induction Stoves,Not Specified,Not Specified,1800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP060,Kitchen Appliance,Conventional Grinder,Not Specified,Conventional,500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP061,Kitchen Appliance,Energy-Efficient Grinder,Not Specified,Energy Efficient,300,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP062,Kitchen Appliance,Conventional Blender,Not Specified,Conventional,1000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP063,Kitchen Appliance,Energy-Efficient Blender,Not Specified,Energy Efficient,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP064,Kitchen Appliance,Conventional Juicer,Not Specified,Conventional,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP065,Refrigerator/Freezer,Conventional Single-Door Refrigerator,Not Specified,Conventional,99,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP066,Refrigerator/Freezer,Conventional Single-Door Refrigerator,Not Specified,Conventional,180,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP067,Refrigerator/Freezer,Energy-Efficient Single-Door Refrigerator,Not Specified,Energy Efficient,90,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP068,Refrigerator/Freezer,Conventional Double-Door Refrigerator,Not Specified,Conventional,200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP069,Refrigerator/Freezer,Energy-Efficient Double-Door Refrigerator,Not Specified,Energy Efficient,123,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP070,Refrigerator/Freezer,Deep Freezer,Not Specified,Not Specified,150,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP071,Kitchen Appliance,Standard Induction Stove,Not Specified,Not Specified,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP072,Kitchen Appliance,Conventional Drip Coffee Maker,Not Specified,Conventional,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP073,Kitchen Appliance,Energy-Efficient Drip Coffee Maker,Not Specified,Energy Efficient,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP074,Kitchen Appliance,Conventional Single-Serve Coffee Maker,Not Specified,Conventional,1000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP075,Kitchen Appliance,Energy-Efficient Single-Serve Coffee Maker,Not Specified,Energy Efficient,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP076,Kitchen Appliance,Conventional Electric Kettle,Not Specified,Conventional,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP077,Kitchen Appliance,Energy-Efficient Electric Kettle,Not Specified,Energy Efficient,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP078,Personal Care,Standard Hair Dryers,Not Specified,Not Specified,1800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP079,Personal Care,Energy-Efficient Hair Dryers,Not Specified,Energy Efficient,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP080,Personal Care,Conventional Hair Irons,Not Specified,Conventional,150,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP081,Personal Care,Energy-Efficient Hair Iron,Not Specified,Energy Efficient,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP082,Personal Care,Conventional Hair Curler,Not Specified,Conventional,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP083,Personal Care,Energy-Efficient Hair Curler,Not Specified,Energy Efficient,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP084,TV,Plasma,Not Specified,Plasma,150,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP085,TV,LED TV,Not Specified,LED,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP086,TV,LCD TVs (32),Not Specified,Not Specified,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP087,TV,Energy-Efficient LED TV (32),Not Specified,Energy Efficient,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP088,TV,Conventional LED TVs (32),Not Specified,Conventional,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP089,TV,Energy-Efficient LED TV (32),Not Specified,Energy Efficient,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP090,TV,QLED TVs (32),Not Specified,QLED,10,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP091,TV,Energy-Efficient QLED TV (32),Not Specified,Energy Efficient,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP092,TV,LCD TVs (36),Not Specified,Not Specified,90,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP093,TV,Energy-Efficient LED TV (36),Not Specified,Energy Efficient,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP094,TV,Conventional LED TVs (36),Not Specified,Conventional,70,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP095,TV,Energy-Efficient LED TV (36),Not Specified,Energy Efficient,45,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP096,TV,QLED TVs (36),Not Specified,QLED,120,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP097,TV,Energy-Efficient QLED TV (36),Not Specified,Energy Efficient,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP098,TV,LCD TVs (40),Not Specified,Not Specified,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP099,TV,Energy-Efficient LED TV (40),Not Specified,Energy Efficient,70,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP100,TV,LED TVs (40),Not Specified,LED,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP101,TV,Energy-Efficient LED TV (40),Not Specified,Energy Efficient,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP102,TV,QLED TVs (40),Not Specified,QLED,140,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP103,TV,Energy-Efficient QLED TV (40),Not Specified,Energy Efficient,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP104,TV,LCD TVs (56),Not Specified,Not Specified,120,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP105,TV,Energy-Efficient LED TV (56),Not Specified,Energy Efficient,80,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP106,TV,Conventional LED TVs (56),Not Specified,Conventional,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP107,TV,Energy-Efficient LED TV (56),Not Specified,Energy Efficient,60,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP108,TV,QLED TVs (56),Not Specified,QLED,160,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP109,TV,Energy-Efficient QLED TV (56),Not Specified,Energy Efficient,120,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP110,Computer/Office,Desktop PC with all accessories,Not Specified,Not Specified,250,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP111,Computer/Office,Laptop,Not Specified,Not Specified,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP112,Computer/Office,Conventional Laser Printer,Not Specified,Conventional,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP113,Computer/Office,Energy-Efficient Laser Printer,Not Specified,Energy Efficient,600,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP114,Computer/Office,Conventional Inkjet Printer,Not Specified,Conventional,50,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP115,Computer/Office,Energy-Efficient Inkjet Printer,Not Specified,Energy Efficient,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP116,Computer/Office,Conventional Flatbed Scanner,Not Specified,Conventional,30,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP117,Computer/Office,Energy-Efficient Flatbed Scanner,Not Specified,Energy Efficient,15,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP118,Washing Machine,Washing Machine,Not Specified,Not Specified,900,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP119,Heating,Heater,Not Specified,Not Specified,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP120,Water Pump,1 HP Water Motor,1 HP,Not Specified,750,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP121,Water Pump,1 HP Water Pump with DC Motor,1 HP,Not Specified,165,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP122,Washing Machine,Fully Automatic Top-Loading Washer (12 kg),12 kg,Not Specified,450,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP123,Washing Machine,Fully Automatic Front-Loading Washer (12 kg),12 kg,Not Specified,320,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP124,Washing Machine,Top-Loading Washer (10 kg),10 kg,Not Specified,530,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP125,Washing Machine,Front-Loading Washer (10 kg),10 kg,Not Specified,250,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP126,Cleaning,Conventional Upright Vacuum,Not Specified,Conventional,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP127,Cleaning,Energy-Efficient Upright Vacuum,Not Specified,Energy Efficient,800,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP128,Air Purifier,HEPA Air Purifier,Not Specified,Not Specified,100,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP129,Iron,Electric Iron,Not Specified,Not Specified,1020,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP130,Water Heater,Electric Geyser,Not Specified,Not Specified,2000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
