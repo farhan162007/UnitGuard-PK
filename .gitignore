@@ -65,3 +65,7 @@ desktop.ini
 # Preserve empty directory markers
 # ==============================
 !.gitkeep
+
+# Raw datasets - downloaded separately
+data/raw/*
+!data/raw/.gitkeep
