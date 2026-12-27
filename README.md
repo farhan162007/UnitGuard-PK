@@ -116,6 +116,11 @@ integration and deployment.
 Day 1: Repository initialization, dependency configuration,
 and development environment setup.
 - [x] Final dataset documentation
+- [x] Household energy data preprocessing
+- [x] Weather data preprocessing
+- [x] Household metadata preprocessing
+- [x] Dataset integration and validation
+- [x] Candidate ML dataset preparation
 
 
 
@@ -159,6 +164,22 @@ The processed appliance reference dataset
 project reproducibility. Reference values are attributed to K-Electric.
 Redistribution permission has not been independently confirmed.
 
+### Processed Dataset Summary
+
+| Dataset | Rows | Columns |
+|---|---:|---:|
+| Household daily energy | 21,500 | 12 |
+| Household quality report | 59 | 14 |
+| Daily weather | 3,114 | 10 |
+| Household metadata | 59 | 12 |
+| Integrated master dataset | 21,500 | 32 |
+| Candidate ML dataset | 18,578 | 32 |
+
+The integrated dataset covers 59 households across six Pakistani cities. The candidate ML dataset contains eligible daily observations from 57 households.
+
+Raw and processed LUMS datasets are maintained locally and excluded from GitHub. They can be regenerated using `notebooks/02_data_preprocessing.ipynb`.
+
+For detailed preprocessing methodology and data quality findings, see the [Dataset Description](docs/dataset_description.md).
 For detailed information, see:
 
 - [LUMS Dataset Description](docs/dataset_description.md)
