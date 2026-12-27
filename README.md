@@ -116,6 +116,7 @@ integration and deployment.
 Day 1: Repository initialization, dependency configuration,
 and development environment setup.
 - [x] Final dataset documentation
+<<<<<<< HEAD
 - [x] Household energy data preprocessing
 - [x] Weather data preprocessing
 - [x] Household metadata preprocessing
@@ -123,6 +124,14 @@ and development environment setup.
 - [x] Candidate ML dataset preparation
 
 
+=======
+- [x] Appliance selection and category filtering
+- [x] Appliance consumption estimation
+- [x] Custom wattage support
+- [x] Appliance input validation
+- [x] Essential appliance classification
+- [x] Appliance manager unit testing (58 test cases passed)
+>>>>>>> origin/main
 
 ## Datasets
 
@@ -184,3 +193,4 @@ For detailed information, see:
 
 - [LUMS Dataset Description](docs/dataset_description.md)
 - [Appliance Reference Sources](docs/appliance_reference_sources.md)
+- [Appliance Manager Documentation](docs/appliance_manager.md)
