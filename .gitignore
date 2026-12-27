@@ -70,3 +70,7 @@ desktop.ini
 # ==============================
 data/raw/*
 !data/raw/.gitkeep
+
+# Processed LUMS datasets
+data/processed/*
+!data/processed/.gitkeep
