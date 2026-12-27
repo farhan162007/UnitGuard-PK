@@ -115,6 +115,7 @@ integration and deployment.
 
 Day 1: Repository initialization, dependency configuration,
 and development environment setup.
+- [x] Final dataset documentation
 
 
 
@@ -160,4 +161,5 @@ Redistribution permission has not been independently confirmed.
 
 For detailed information, see:
 
+- [LUMS Dataset Description](docs/dataset_description.md)
 - [Appliance Reference Sources](docs/appliance_reference_sources.md)
