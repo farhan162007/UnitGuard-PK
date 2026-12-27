@@ -1,9 +1,9 @@
 appliance_id,category,appliance_name,specification,technology,power_watts,source_name,source_url,access_date
-APP001,AC,1 Ton AC,1 Ton,Not Specified,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP001,AC,1 Ton AC,1 Ton,Conventional,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
 APP002,AC,1 Ton Inverter AC,1 Ton,Inverter,900,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
-APP003,AC,1.5 Ton AC,1.5 Ton,Not Specified,2000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP003,AC,1.5 Ton AC,1.5 Ton,Conventional,2000,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
 APP004,AC,1.5 Ton Inverter AC,1.5 Ton,Inverter,1200,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
-APP005,AC,2 Ton AC,2 Ton,Not Specified,2500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
+APP005,AC,2 Ton AC,2 Ton,Conventional,2500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
 APP006,AC,2 Ton Inverter AC,2 Ton,Inverter,1500,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
 APP007,Fan,Energy-Efficient Wall Fan,Not Specified,Energy Efficient,40,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27
 APP008,Fan,Wall-Mounted Fans,Not Specified,Not Specified,70,K-Electric,https://ke.com.pk/energy-conservation/energy-consumption-calculator/,2026-12-27

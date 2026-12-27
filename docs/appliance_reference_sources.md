@@ -209,3 +209,50 @@ distinguish these entries.
 The reference power ratings will support mathematical
 consumption estimation. Actual appliance consumption
 may vary according to operating conditions.
+
+
+## Final Reference Dataset Audit
+
+The appliance reference dataset was prepared using the K-Electric Energy Consumption Calculator.
+
+Source: https://ke.com.pk/energy-conservation/energy-consumption-calculator/
+
+The original dataset contains 130 appliance entries and three columns. The transformed dataset contains 130 entries across 16 appliance categories and nine columns.
+
+### Validation Results
+
+| Validation | Result |
+|---|---|
+| Unique appliance IDs | 130 |
+| Missing values | 0 |
+| Non-positive wattages | 0 |
+| Repeated display names | 0 |
+| Original wattage preservation | Passed |
+| Pre-save validation | Passed |
+| Post-save validation | Passed |
+
+All six AC entries have tonnage specifications. Technology labels are assigned where supported by source information.
+
+Repeated appliance names with different wattages are retained and distinguished through unique appliance IDs and display names.
+
+Some specifications and technology labels remain Not Specified because the information was unavailable or was not extracted.
+
+### Application Usage
+
+The reference dataset will support appliance selection and electricity consumption estimation using appliance wattage, operating hours and quantity.
+
+Reference wattages are estimates and may differ from actual operating consumption.
+
+This dataset will not be treated as measured electricity consumption data for machine learning training.
+### Data Availability
+
+The original reference data is maintained locally and excluded from the repository.
+
+The processed appliance reference dataset is available at
+`data/reference/appliance_specifications.csv` for academic project reproducibility.
+
+Reference values are attributed to K-Electric. Redistribution permission
+has not been independently confirmed.
+
+The preparation script allows the transformed dataset to be reproduced
+from the original input file.
