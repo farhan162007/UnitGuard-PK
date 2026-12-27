@@ -48,19 +48,20 @@ Purpose:
 
 Verification status:
 
-The published K-Electric calculator information
-provides reference power ratings for household
-appliances, including conventional and inverter
-air conditioners of different capacities, fans,
-refrigerators, lighting, washing machines and
-other electrical appliances.
+A total of 130 appliance entries were collected
+from the official K-Electric Energy Consumption
+Calculator and manually cross-checked by the team.
 
-K-Electric has been selected as the primary
-reference source for appliance specifications
-in UnitGuard PK.
+The original dataset contains appliance categories,
+appliance names and reference power ratings.
 
-Independent manual verification by the team
-is pending before finalizing the reference CSV.
+Some appliance names appear multiple times with
+different wattages. These entries were rechecked
+against the original source and retained.
+
+K-Electric is the primary reference source for
+appliance specifications in UnitGuard PK.
+
 
 ## Reference Selection Policy
 
@@ -141,3 +142,44 @@ consumption estimation.
 K-Electric will serve as the primary appliance
 reference source. NEECA will remain a potential
 supplementary source.
+
+
+
+## Reference Dataset Preparation
+
+The original appliance data was transformed using
+Python and Pandas.
+
+The preparation script is located at:
+
+src/prepare_appliance_reference.py
+
+The final reference dataset is located at:
+
+data/reference/appliance_specifications.csv
+
+The preparation process includes:
+
+- Standardizing column names
+- Generating unique appliance identifiers
+- Extracting available appliance specifications
+- Identifying appliance technology
+- Adding source attribution and access dates
+- Validating data completeness and power ratings
+
+The final reference dataset contains 130 entries
+and nine columns.
+
+Original appliance names and power ratings were
+preserved.
+
+Repeated appliance names with different verified
+power ratings were retained.
+
+Automatically extracted specifications and technology
+labels were reviewed by the team.
+
+The reference dataset supports appliance selection
+and mathematical electricity consumption estimation.
+It is not used as measured ML training data.
+
