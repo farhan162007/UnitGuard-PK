@@ -283,3 +283,27 @@ These results represent the mathematical baseline evaluated across the complete 
 | `src/feature_engineering.py` | Reusable billing-cycle feature generation |
 
 For detailed dataset information, see [Dataset Description](docs/dataset_description.md).
+
+## Billing Cycle Prediction Model
+
+Four machine learning model configurations were evaluated
+using household-based and chronological dataset splitting.
+
+| Model | Validation MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Daily Average Baseline | 86.1594 | 157.0483 | 0.8562 |
+| Linear Regression | 87.5532 | 152.6761 | 0.8641 |
+| Random Forest | 119.1343 | 227.2960 | 0.6989 |
+| Gradient Boosting | 108.1941 | 216.2723 | 0.7274 |
+| Improved Linear Regression | 85.1860 | 150.9774 | 0.8671 |
+
+Improved Linear Regression was selected as the final ML model.
+It achieved lower RMSE and higher R² than the baseline on
+both independent test datasets, but slightly higher MAE.
+
+The daily-average baseline remains the primary budget
+assessment method. The trained model provides an additional
+electricity consumption forecast.
+
+The trained model is stored in `models/billing_model.joblib`.
+The prediction function is implemented in `src/prediction.py`.
