@@ -121,12 +121,25 @@ and development environment setup.
 - [x] Household metadata preprocessing
 - [x] Dataset integration and validation
 - [x] Candidate ML dataset preparation
+
 - [x] Appliance selection and category filtering
 - [x] Appliance consumption estimation
 - [x] Custom wattage support
 - [x] Appliance input validation
 - [x] Essential appliance classification
 - [x] Appliance manager unit testing (58 test cases passed)
+- [x] Mathematical budget assessment
+- [x] Green and red consumption signals
+- [x] Billing-cycle input validation
+- [x] Insufficient consumption history handling
+- [x] Conditional appliance plan preparation
+- [x] Essential and unaccounted consumption protection
+- [x] Theoretical feasibility assessment
+- [x] Automated budget assessment testing
+- [x] Automated plan preparation testing
+- [ ] SciPy-based appliance usage optimization
+- [ ] Machine learning prediction integration
+
 ## Datasets
 
 UnitGuard PK uses two complementary datasets.
@@ -189,6 +202,41 @@ For detailed information, see:
 - [Appliance Reference Sources](docs/appliance_reference_sources.md)
 - [Appliance Manager Documentation](docs/appliance_manager.md)
 
+- [System Workflow](docs/system_workflow.md)
+
+
+## Application Modules
+
+| Module | Purpose | Status |
+|---|---|---|
+| Appliance Manager | Appliance selection, power ratings and consumption estimation | Completed |
+| Budget Assessment | Consumption projection and target assessment | Completed |
+| Plan Preparation | Protected consumption and theoretical feasibility analysis | Completed |
+| Plan Optimizer | Constrained appliance usage reduction using SciPy | Pending |
+| ML Prediction | Machine learning-based consumption prediction | Pending |
+
+The current application uses a mathematical baseline for budget assessment. Machine learning predictions and practical optimization will be integrated in subsequent development stages.
+
+## Automated Testing
+
+UnitGuard PK uses Pytest to verify application functionality, numerical calculations, input validation and module integration.
+
+The completed application test modules cover:
+
+- Appliance selection and consumption estimation.
+- Budget assessment and consumption signals.
+- Billing-cycle special cases.
+- Invalid input handling.
+- Essential appliance protection.
+- Plan preparation and theoretical feasibility.
+
+Run the completed application tests using:
+
+```bash
+python -m pytest tests/test_appliance_manager.py tests/test_budget_assessment.py tests/test_plan_preparation.py -v
+```
+
+**Current testing status:** 131 automated application tests passed successfully.
 ## Exploratory Data Analysis and Feature Engineering
 
 The household electricity dataset has been analyzed to identify consumption patterns and prepare supervised learning examples for billing-cycle prediction.
