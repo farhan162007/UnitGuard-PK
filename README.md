@@ -137,8 +137,14 @@ and development environment setup.
 - [x] Theoretical feasibility assessment
 - [x] Automated budget assessment testing
 - [x] Automated plan preparation testing
-- [ ] SciPy-based appliance usage optimization
+- [x] SciPy-based appliance usage optimization
 - [ ] Machine learning prediction integration
+- [x] SciPy appliance usage optimization
+- [x] Essential appliance protection
+- [x] Minimum usage constraints
+- [x] Practical feasibility analysis
+- [x] Revised electricity consumption estimation
+- [x] Automated optimizer testing
 
 ## Datasets
 
@@ -283,3 +289,42 @@ These results represent the mathematical baseline evaluated across the complete 
 | `src/feature_engineering.py` | Reusable billing-cycle feature generation |
 
 For detailed dataset information, see [Dataset Description](docs/dataset_description.md).
+
+
+## Appliance Usage Optimization
+
+UnitGuard PK uses SciPy linear programming to generate
+personalized electricity-saving plans when projected
+consumption exceeds the user's target.
+
+The optimizer considers:
+
+- Appliance power ratings and quantities.
+- Current daily usage hours.
+- Minimum required usage hours.
+- Essential appliance protection.
+- Required daily electricity savings.
+- Protected unaccounted electricity consumption.
+
+The objective is to achieve the required electricity savings
+while minimizing total appliance usage reduction hours.
+
+If the target cannot be achieved within the specified
+constraints, the system recommends maximum feasible savings
+and reports the remaining shortfall.
+
+### Optimization Outputs
+
+- Recommended usage hours for each appliance.
+- Daily electricity savings.
+- Total estimated savings for the remaining billing cycle.
+- Revised projected electricity consumption.
+- Practical target feasibility.
+- Remaining excess units, if applicable.
+
+Implementation: `src/plan_optimizer.py`
+
+Testing: `tests/test_plan_optimizer.py`
+
+Appliance consumption estimates are based on power ratings
+and usage hours. Actual electricity consumption may vary.
