@@ -66,3 +66,58 @@ Machine learning predictions will be integrated in later development stages.
 | `src/plan_preparation.py` | Integration and theoretical feasibility assessment |
 | `tests/test_budget_assessment.py` | Automated budget assessment tests |
 | `tests/test_plan_preparation.py` | Automated integration tests |
+
+
+## Appliance Plan Optimization
+
+When the budget assessment generates a red signal during
+an active billing cycle, the user can select appliances
+and provide their usage information.
+
+The plan preparation module calculates the required daily
+savings, protected consumption and available electricity
+budget.
+
+The optimization module then uses SciPy's linprog function
+to determine the recommended reduction in appliance usage.
+
+### Optimization Constraints
+
+- Reduction hours cannot be negative.
+- Essential appliances cannot be reduced.
+- Recommended usage cannot fall below the user's specified
+  minimum usage hours.
+- Unaccounted household consumption remains protected.
+
+### Optimization Objective
+
+The objective is to minimize total appliance usage reduction
+hours while achieving the required daily electricity savings,
+where possible.
+
+### Infeasible Targets
+
+If the required savings exceed the maximum permitted savings,
+the optimizer generates the best feasible plan and reports
+the remaining shortfall.
+
+If the electricity target has already been exceeded, the
+system cannot reverse previous consumption but can recommend
+reductions in future usage.
+
+### Final Results
+
+The optimization module calculates revised daily consumption,
+projected final billing-cycle consumption, estimated savings
+and target feasibility.
+
+### Current Limitations
+
+- Appliance consumption is estimated using power ratings
+  and usage hours.
+- Actual appliance consumption may vary.
+- Minimum usage hours depend on user preferences.
+- The optimizer minimizes reduction hours rather than
+  directly measuring household comfort.
+- The current optimizer uses mathematical consumption
+  estimates. ML integration is planned for later development.
