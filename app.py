@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 from src.budget_assessment import assess_budget
 from src.appliance_manager import load_appliances
+from src.plan_optimizer import generate_optimized_plan
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -17,6 +18,21 @@ class BudgetRequest(BaseModel):
     consumed_units: float = Field(ge=0, strict=True)
     days_passed: int = Field(ge=0, strict=True)
     billing_days: int = Field(default=30, gt=0, strict=True)
+
+
+class ApplianceRequest(BaseModel):
+    appliance_id: str
+    hours: float = Field(ge=0, le=24, strict=True)
+    quantity: int = Field(default=1, gt=0, strict=True)
+    essential: bool = Field(default=False, strict=True)
+    custom_watts: float | None = Field(
+        default=None, gt=0, strict=True
+    )
+    min_hours: float = Field(default=0, ge=0, le=24, strict=True)
+
+
+class PlanRequest(BudgetRequest):
+    selected_appliances: list[ApplianceRequest]
 
 
 @app.get("/")
@@ -72,6 +88,32 @@ def appliances(category: str | None = None):
     ]
 
     return {
-    "count": len(df),
-    "appliances": df.loc[:, columns].to_dict(orient="records")
+        "count": len(df),
+        "appliances": df.loc[:, columns].to_dict(orient="records")
     }
+
+
+@app.post("/plan/optimize")
+def optimize_plan(data: PlanRequest):
+    selected = [
+        item.model_dump()
+        for item in data.selected_appliances
+    ]
+
+    try:
+        return generate_optimized_plan(
+            data.target_units,
+            data.consumed_units,
+            data.days_passed,
+            selected,
+            data.billing_days
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to generate optimization plan."
+        )
