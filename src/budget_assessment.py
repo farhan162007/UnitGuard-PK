@@ -35,7 +35,7 @@ def validate_days(value, name, allow_zero=True):
 
 
 def assess_budget(target_units, consumed_units, days_passed,
-                  billing_days=30):
+                  billing_days:int | float | str =30):
 
     # Validate user inputs
     target_units = validate_units(
