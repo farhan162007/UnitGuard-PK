@@ -1,7 +1,9 @@
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
 from src.budget_assessment import assess_budget
+from src.appliance_manager import load_appliances
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -41,7 +43,35 @@ def budget_assessment(data: BudgetRequest):
         )
 
     except ValueError as e:
-        raise HTTPException(
-            status_code=422,
-            detail=str(e)
-        )
+        raise HTTPException(status_code=422, detail=str(e))
+
+
+@app.get("/appliances/categories")
+def appliance_categories():
+    df = load_appliances()
+
+    categories = sorted(df["category"].unique().tolist())
+
+    return {"categories": categories}
+
+
+@app.get("/appliances")
+def appliances(category: str | None = None):
+    df = load_appliances()
+
+    if category is not None:
+        df = df[df["category"] == category]
+
+    columns = [
+        "appliance_id",
+        "category",
+        "appliance_name",
+        "specification",
+        "technology",
+        "power_watts"
+    ]
+
+    return {
+    "count": len(df),
+    "appliances": df.loc[:, columns].to_dict(orient="records")
+    }
