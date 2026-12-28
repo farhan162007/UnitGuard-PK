@@ -274,3 +274,87 @@ Raw and processed LUMS datasets are excluded from the public repository because 
 
 The preprocessing notebook and source code provide the workflow required to regenerate the processed datasets locally.
 
+## Exploratory Data Analysis
+
+Exploratory data analysis was performed on 18,578 valid household-day records from 57 households across six cities.
+
+Ten visualizations were created to analyze:
+
+- Daily electricity consumption distribution and extreme values.
+- Household-wise and city-wise consumption.
+- Monthly and seasonal consumption patterns.
+- Temperature and humidity relationships with consumption.
+- AC ownership and electricity consumption.
+- Correlation between numerical features.
+
+### Major Findings
+
+- Average daily electricity consumption: 17.94 kWh.
+- Median daily electricity consumption: 12.30 kWh.
+- Highest average city consumption: Lahore (25.70 kWh).
+- Lowest average city consumption: Skardu (6.14 kWh).
+- Highest average monthly consumption: June (30.02 kWh).
+- Lowest average monthly consumption: February (10.42 kWh).
+- Average summer consumption: 27.39 kWh.
+- Average winter consumption: 11.23 kWh.
+- Temperature and AC count have correlations of 0.475 and 0.428 with daily electricity consumption, respectively.
+
+These findings represent the sampled households and should not be generalized to the entire Pakistani population.
+
+## Billing Cycle Feature Engineering
+
+Historical daily electricity consumption was transformed into supervised learning examples for billing-cycle prediction.
+
+Continuous valid periods were identified before constructing 28-day, 30-day and 31-day billing cycles. Each cycle was divided into multiple prediction checkpoints.
+
+### Engineered Dataset
+
+| Property | Value |
+|---|---|
+| Generated examples | 45,950 |
+| Constructed billing cycles | 1,606 |
+| Unique households | 54 |
+| Total columns | 9 |
+| Input features | 5 |
+| Target variables | 1 |
+| Identification columns | 3 |
+| Duplicate records | 0 |
+
+### Input Features
+
+- consumed_units
+- days_passed
+- billing_days
+- remaining_days
+- average_daily_units
+
+### Target Variable
+
+- remaining_units_actual
+
+### Identification Columns
+
+- household
+- cycle_start
+- cycle_end
+
+Identification columns are retained for dataset splitting and evaluation rather than direct model training.
+
+### Feature Engineering Improvement
+
+The initial fixed-window approach generated 41,550 examples from 53 households. After identifying continuous valid periods before constructing billing cycles, the dataset increased to 45,950 examples from 54 households without relaxing the original quality requirements.
+
+### Preliminary Baseline Evaluation
+
+| Metric | Result |
+|---|---:|
+| MAE | 60.62 kWh |
+| RMSE | 119.38 kWh |
+| R² | 0.8366 |
+
+These metrics were calculated across the complete generated dataset using the daily-average mathematical baseline. They are preliminary reference values, not held-out machine learning results.
+
+Chronological and unseen-household evaluations will be used to prevent data leakage from overlapping billing periods.
+
+The generated dataset is stored locally at `data/processed/billing_cycle_features.csv` and excluded from GitHub.
+

@@ -116,23 +116,17 @@ integration and deployment.
 Day 1: Repository initialization, dependency configuration,
 and development environment setup.
 - [x] Final dataset documentation
-<<<<<<< HEAD
 - [x] Household energy data preprocessing
 - [x] Weather data preprocessing
 - [x] Household metadata preprocessing
 - [x] Dataset integration and validation
 - [x] Candidate ML dataset preparation
-
-
-=======
 - [x] Appliance selection and category filtering
 - [x] Appliance consumption estimation
 - [x] Custom wattage support
 - [x] Appliance input validation
 - [x] Essential appliance classification
 - [x] Appliance manager unit testing (58 test cases passed)
->>>>>>> origin/main
-
 ## Datasets
 
 UnitGuard PK uses two complementary datasets.
@@ -194,3 +188,50 @@ For detailed information, see:
 - [LUMS Dataset Description](docs/dataset_description.md)
 - [Appliance Reference Sources](docs/appliance_reference_sources.md)
 - [Appliance Manager Documentation](docs/appliance_manager.md)
+
+## Exploratory Data Analysis and Feature Engineering
+
+The household electricity dataset has been analyzed to identify consumption patterns and prepare supervised learning examples for billing-cycle prediction.
+
+### Data Science Progress
+
+| Component | Status |
+|---|---|
+| Dataset acquisition and exploration | Completed |
+| Data cleaning and preprocessing | Completed |
+| Weather and household data integration | Completed |
+| Exploratory data analysis | Completed |
+| Billing-cycle feature engineering | Completed |
+| Feature validation | Completed |
+| Preliminary baseline evaluation | Completed |
+| Machine learning model training | Pending |
+| AC-specific model development | Pending |
+
+### Engineered Billing Dataset
+
+- 45,950 supervised learning examples.
+- 1,606 constructed billing cycles.
+- 54 unique households.
+- Five numerical input features.
+- One regression target.
+- Support for 28-day, 30-day and 31-day billing cycles in the training dataset.
+
+### Preliminary Baseline Results
+
+| Metric | Value |
+|---|---:|
+| MAE | 60.62 kWh |
+| RMSE | 119.38 kWh |
+| R² | 0.8366 |
+
+These results represent the mathematical baseline evaluated across the complete engineered dataset. Machine learning models have not yet been trained or evaluated on held-out data.
+
+### Data Science Implementation Files
+
+| File | Purpose |
+|---|---|
+| `notebooks/03_data_visualization.ipynb` | Exploratory data analysis and visualizations |
+| `notebooks/04_model_training.ipynb` | Feature engineering, validation and baseline evaluation |
+| `src/feature_engineering.py` | Reusable billing-cycle feature generation |
+
+For detailed dataset information, see [Dataset Description](docs/dataset_description.md).
