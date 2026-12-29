@@ -147,6 +147,17 @@ button:disabled {
   background: #991b1b;
 }
 
+.plan-report {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #dce5e0;
+}
+
+.plan-report h4 {
+  margin-top: 30px;
+  color: #18332d;
+}
+
 footer {
   text-align: center;
   padding: 24px;
@@ -156,5 +167,9 @@ footer {
 @media (max-width: 600px) {
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .appliance-row {
+    flex-wrap: wrap;
   }
 }

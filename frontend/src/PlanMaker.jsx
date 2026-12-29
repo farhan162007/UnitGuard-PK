@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import PlanReport from "./PlanReport";
 
 function PlanMaker({ budget }) {
   const [appliances, setAppliances] = useState([]);
@@ -109,7 +110,6 @@ function PlanMaker({ budget }) {
       }
 
       setPlan(output);
-      console.log(output);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -260,21 +260,7 @@ function PlanMaker({ budget }) {
 
       {message && <p className="error">{message}</p>}
 
-      {plan && (
-        <div className="metric">
-          <p>{plan.message}</p>
-          <strong>
-            Revised consumption:
-            {" "}
-            {plan.revised_final_units?.toFixed(2)} kWh
-          </strong>
-          <p>
-            {plan.target_met
-              ? "Target achieved by estimated plan."
-              : "Target cannot be achieved with these constraints."}
-          </p>
-        </div>
-      )}
+      {plan && <PlanReport plan={plan} />}
     </section>
   );
 }
