@@ -6,6 +6,7 @@ from src.budget_assessment import assess_budget
 from src.appliance_manager import load_appliances
 from src.plan_optimizer import generate_optimized_plan
 from src.prediction import predict_consumption
+from src.appliance_prediction import predict_ac
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -146,3 +147,25 @@ def billing_prediction(data: BudgetRequest):
 
     except FileNotFoundError:
         raise HTTPException(status_code=503, detail="ML model unavailable")
+
+class ACPredictionRequest(BaseModel):
+    month: int = Field(ge=1, le=12, strict=True)
+    day_of_week: int = Field(ge=0, le=6, strict=True)
+    previous_day_kwh: float = Field(ge=0, strict=True)
+    previous_week_avg: float = Field(ge=0, strict=True)
+    previous_day_temp: float = Field(strict=True)
+
+
+@app.post("/predict/ac")
+def ac_prediction(data: ACPredictionRequest):
+    try:
+        return predict_ac(
+            data.month,
+            data.day_of_week,
+            data.previous_day_kwh,
+            data.previous_week_avg,
+            data.previous_day_temp
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
