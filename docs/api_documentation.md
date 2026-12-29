@@ -189,3 +189,48 @@ Invalid inputs return HTTP status 422.
 The ML prediction endpoints are covered by 11 automated API test cases, including input validation and missing-model fallback.
 
 The appliance optimization system continues to use rated-power estimates and SciPy constrained optimization.
+
+## RAG Assistant API
+
+**Endpoint:** `POST /rag/ask`
+
+The RAG assistant answers electricity-related questions using the UnitGuard PK knowledge base. It uses LangChain, pretrained sentence embeddings, FAISS retrieval and GPT-OSS-20B through GroqCloud.
+
+### Example request
+
+```json
+{
+    "question": "Are essential appliances protected?"
+}
+```
+
+Questions must contain between 1 and 500 characters and cannot consist only of whitespace.
+
+### Example response
+
+```json
+{
+    "answer": "Essential appliances are protected from usage reductions.",
+    "sources": [
+        "appliance_consumption.md"
+    ]
+}
+```
+
+The sources field contains the filenames of retrieved knowledge base documents.
+
+### Error responses
+
+| Status code | Description |
+|---|---|
+| 422 | Invalid question |
+| 429 | AI usage limit reached |
+| 502 | AI provider error |
+| 503 | AI service connection failure |
+| 500 | Internal RAG error |
+
+The backend requires a valid GROQ_API_KEY environment variable. The API key must never be included in frontend code.
+
+The assistant is limited to the project knowledge base. Generated answers may contain inaccuracies and should not be treated as official electricity billing advice.
+
+Automated API tests use mocked assistant responses and do not consume Groq API allowance.

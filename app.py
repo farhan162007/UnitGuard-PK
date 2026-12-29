@@ -7,6 +7,9 @@ from src.appliance_manager import load_appliances
 from src.plan_optimizer import generate_optimized_plan
 from src.prediction import predict_consumption
 from src.appliance_prediction import predict_ac
+import logging
+from groq import RateLimitError, APIConnectionError, APIStatusError
+from src.rag_assistant import answer_question
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -35,6 +38,9 @@ class ApplianceRequest(BaseModel):
 
 class PlanRequest(BudgetRequest):
     selected_appliances: list[ApplianceRequest]
+
+class RAGRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
 
 
 @app.get("/")
@@ -172,3 +178,25 @@ def ac_prediction(data: ACPredictionRequest):
 
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
+
+
+@app.post("/rag/ask")
+def ask_rag(data: RAGRequest):
+    try:
+        return answer_question(data.question.strip())
+
+    except ValueError as error:
+        raise HTTPException(422, str(error))
+
+    except RateLimitError:
+        raise HTTPException(429, "AI usage limit reached. Try again later.")
+
+    except APIConnectionError:
+        raise HTTPException(503, "AI service is temporarily unavailable.")
+
+    except APIStatusError:
+        raise HTTPException(502, "AI provider could not complete the request.")
+
+    except Exception:
+        logging.exception("RAG request failed")
+        raise HTTPException(500, "Unable to generate an answer.")
