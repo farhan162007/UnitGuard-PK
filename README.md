@@ -357,6 +357,41 @@ electricity consumption forecast.
 The trained model is stored in `models/billing_model.joblib`.
 The prediction function is implemented in `src/prediction.py`.
 
+
+## Backend API
+
+The project uses FastAPI to connect the electricity budget assessment, appliance selection and optimization modules with the frontend.
+
+### Start the Backend
+
+```cmd
+python -m uvicorn app:app --reload
+```
+
+API URL: http://127.0.0.1:8000
+
+Interactive documentation: http://127.0.0.1:8000/docs
+
+### API Endpoints
+
+| Method | Endpoint |
+|---|---|
+| GET | / |
+| GET | /health |
+| POST | /budget/assess |
+| GET | /appliances/categories |
+| GET | /appliances |
+| POST | /plan/optimize |
+
+Detailed documentation is available in [API Documentation](docs/api_documentation.md).
+
+### API Testing
+
+```cmd
+python -m pytest tests/test_api.py -q
+```
+
+The API integration test suite contains 20 automated tests.
 ### AC Electricity Consumption Prediction
 
 UnitGuard PK includes an appliance-level Linear Regression model trained using historical AC consumption data from the LUMS residential energy dataset.

@@ -1,0 +1,119 @@
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from src.budget_assessment import assess_budget
+from src.appliance_manager import load_appliances
+from src.plan_optimizer import generate_optimized_plan
+
+app = FastAPI(
+    title="UnitGuard PK",
+    description="Electricity Consumption and Budget Optimization API",
+    version="1.0.0"
+)
+
+
+class BudgetRequest(BaseModel):
+    target_units: float = Field(gt=0, strict=True)
+    consumed_units: float = Field(ge=0, strict=True)
+    days_passed: int = Field(ge=0, strict=True)
+    billing_days: int = Field(default=30, gt=0, strict=True)
+
+
+class ApplianceRequest(BaseModel):
+    appliance_id: str
+    hours: float = Field(ge=0, le=24, strict=True)
+    quantity: int = Field(default=1, gt=0, strict=True)
+    essential: bool = Field(default=False, strict=True)
+    custom_watts: float | None = Field(
+        default=None, gt=0, strict=True
+    )
+    min_hours: float = Field(default=0, ge=0, le=24, strict=True)
+
+
+class PlanRequest(BudgetRequest):
+    selected_appliances: list[ApplianceRequest]
+
+
+@app.get("/")
+def home():
+    return {
+        "name": "UnitGuard PK",
+        "message": "Welcome to UnitGuard PK API"
+    }
+
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
+
+@app.post("/budget/assess")
+def budget_assessment(data: BudgetRequest):
+    try:
+        return assess_budget(
+            data.target_units,
+            data.consumed_units,
+            data.days_passed,
+            data.billing_days
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+
+@app.get("/appliances/categories")
+def appliance_categories():
+    df = load_appliances()
+
+    categories = sorted(df["category"].unique().tolist())
+
+    return {"categories": categories}
+
+
+@app.get("/appliances")
+def appliances(category: str | None = None):
+    df = load_appliances()
+
+    if category is not None:
+        df = df[df["category"] == category]
+
+    columns = [
+        "appliance_id",
+        "category",
+        "appliance_name",
+        "specification",
+        "technology",
+        "power_watts"
+    ]
+
+    return {
+        "count": len(df),
+        "appliances": df.loc[:, columns].to_dict(orient="records")
+    }
+
+
+@app.post("/plan/optimize")
+def optimize_plan(data: PlanRequest):
+    selected = [
+        item.model_dump()
+        for item in data.selected_appliances
+    ]
+
+    try:
+        return generate_optimized_plan(
+            data.target_units,
+            data.consumed_units,
+            data.days_passed,
+            selected,
+            data.billing_days
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    except RuntimeError:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to generate optimization plan."
+        )
