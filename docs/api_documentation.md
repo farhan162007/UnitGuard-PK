@@ -119,3 +119,73 @@ The test suite contains 20 API tests covering endpoint availability, budget asse
 Appliance consumption is estimated using reference or custom power ratings and operating hours. Actual consumption may vary.
 
 Machine learning prediction endpoints and frontend integration will be added in the next development phase.
+
+## Machine Learning Prediction APIs
+
+### POST /predict/billing
+
+Predicts total electricity consumption at the end of the billing cycle using the trained Linear Regression model.
+
+Example request:
+
+```json
+{
+    "target_units": 200,
+    "consumed_units": 150,
+    "days_passed": 20,
+    "billing_days": 30
+}
+```
+
+Example response:
+
+```json
+{
+    "baseline_prediction": 225.0,
+    "ml_prediction": 231.38127643537808,
+    "signal": "Red"
+}
+```
+
+The daily-average baseline determines the budget signal. The ML prediction is provided as an additional forecast.
+
+The trained billing model supports billing cycles of 28, 30 and 31 days.
+
+### POST /predict/ac
+
+Predicts next-day AC electricity consumption using historical consumption and temperature data.
+
+Example request:
+
+```json
+{
+    "month": 6,
+    "day_of_week": 2,
+    "previous_day_kwh": 5,
+    "previous_week_avg": 4,
+    "previous_day_temp": 35
+}
+```
+
+Example response (rounded):
+
+```json
+{
+    "baseline_prediction": 5.0,
+    "ml_prediction": 4.56
+}
+```
+
+The day of the week ranges from 0 (Monday) to 6 (Sunday). Temperature is measured in degrees Celsius.
+
+The AC model requires historical consumption data and does not estimate consumption directly from AC tonnage or operating hours.
+
+### Prediction Fallback
+
+If a trained model file is missing, the API returns the available baseline prediction and a null ML prediction.
+
+Invalid inputs return HTTP status 422.
+
+The ML prediction endpoints are covered by 11 automated API test cases, including input validation and missing-model fallback.
+
+The appliance optimization system continues to use rated-power estimates and SciPy constrained optimization.
