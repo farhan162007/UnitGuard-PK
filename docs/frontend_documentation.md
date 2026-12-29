@@ -109,3 +109,30 @@ Production API routing will be configured during deployment.
 The current frontend displays baseline budget assessments.
 Additional ML forecasts will be integrated after the ML API
 changes are merged.
+
+
+## Complete Website Interface
+
+The UnitGuard PK frontend has been extended into a complete, responsive website using React, Vite, Recharts, Lucide React and CSS.
+
+### Website Sections
+
+- **Dashboard:** Allows users to assess their electricity consumption against a monthly target, compare baseline and machine learning predictions, and generate an optimized appliance usage plan.
+- **Energy Insights:** Presents historical electricity consumption patterns through interactive monthly, city-wise, seasonal and correlation charts.
+- **ML Lab:** Displays model evaluation results and allows users to generate live AC consumption predictions.
+- **AI Assistant:** Answers electricity-related questions using the project's knowledge base through the RAG API.
+- **About:** Introduces the project, its objectives, technologies, team contributions and limitations.
+
+### Interface Design
+
+The website uses a consistent green color scheme, reusable cards, icons, interactive charts and responsive layouts. Previously entered information and generated results are preserved when users switch between website sections during the same session.
+
+### Backend Integration
+
+The frontend communicates with FastAPI through the Vite development proxy. Existing budget assessment, appliance management and optimization endpoints are reused alongside the billing prediction, AC prediction and RAG endpoints.
+
+### Verification
+
+The frontend was checked for budget assessment, appliance optimization, model predictions, AI Assistant responses, navigation state preservation and responsive layouts. Code quality and production build verification were performed using npm run lint and npm run build.
+
+The AI Assistant requires a locally configured Groq API key. The actual key must not be included in the GitHub repository.

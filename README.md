@@ -551,3 +551,30 @@ See [Website Insights Documentation](docs/website_insights.md).
 - Dataset findings represent the analyzed households rather than all Pakistani households.
 - RAG-generated answers may contain inaccuracies.
 - External AI service availability and usage limits may affect the assistant.
+
+
+## Complete Website Interface
+
+UnitGuard PK provides five integrated website sections:
+
+| Section | Functionality |
+|---|---|
+| Dashboard | Electricity budget assessment, consumption forecasts and optimized usage plans |
+| Energy Insights | Interactive visualization of historical electricity consumption patterns |
+| ML Lab | Model performance comparison and live AC consumption prediction |
+| AI Assistant | Knowledge-based electricity guidance using RAG |
+| About | Project overview, technologies, team contributions and limitations |
+
+The frontend uses React, Vite, Recharts, Lucide React and responsive CSS. Navigation preserves previously entered information and generated results during the current session.
+
+### Frontend Verification
+
+Run the following commands from the frontend directory:
+
+```bash
+npm ci
+npm run lint
+npm run build
+```
+
+During local development, the Vite proxy connects the frontend to the FastAPI backend. Production deployment configuration is handled separately.

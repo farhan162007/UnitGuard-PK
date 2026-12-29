@@ -1,7 +1,7 @@
 
 import {
   Database, Brain, Calculator, Bot,
-  Code, Github, Users
+  Code, ExternalLink, Users
 } from "lucide-react";
 
 const features = [
@@ -163,7 +163,7 @@ function About() {
           target="_blank"
           rel="noreferrer"
         >
-          <Github size={19} /> Explore the GitHub Repository
+          <ExternalLink size={19} /> Explore the GitHub Repository
         </a>
       </section>
     </>
