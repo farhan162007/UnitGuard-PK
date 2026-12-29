@@ -1,0 +1,86 @@
+
+{
+    "dataset": {
+        "name": "Residential Energy and Weather Data - Pakistan",
+        "source": "LUMS",
+        "originalHouseholds": 59,
+        "analyzedHouseholds": 57,
+        "cities": 6,
+        "totalDailyRecords": 21500,
+        "validDailyRecords": 18578,
+        "averageDailyUnits": 17.94,
+        "medianDailyUnits": 12.30
+    },
+    "monthlyConsumption": [
+        {"month": "Jan", "units": 12.09},
+        {"month": "Feb", "units": 10.42},
+        {"month": "Mar", "units": 10.72},
+        {"month": "Apr", "units": 13.57},
+        {"month": "May", "units": 24.21},
+        {"month": "Jun", "units": 30.02},
+        {"month": "Jul", "units": 29.56},
+        {"month": "Aug", "units": 22.65},
+        {"month": "Sep", "units": 23.03},
+        {"month": "Oct", "units": 17.41},
+        {"month": "Nov", "units": 11.36},
+        {"month": "Dec", "units": 11.11}
+    ],
+    "cityConsumption": [
+        {"city": "Lahore", "units": 25.70},
+        {"city": "Karachi", "units": 23.15},
+        {"city": "Multan", "units": 18.14},
+        {"city": "Peshawar", "units": 16.43},
+        {"city": "Islamabad", "units": 14.87},
+        {"city": "Skardu", "units": 6.14}
+    ],
+    "seasonalConsumption": [
+        {"season": "Winter", "units": 11.23},
+        {"season": "Spring", "units": 15.99},
+        {"season": "Summer", "units": 27.39},
+        {"season": "Autumn", "units": 17.30}
+    ],
+    "correlations": [
+        {"factor": "Temperature", "correlation": 0.475},
+        {"factor": "AC count", "correlation": 0.428},
+        {"factor": "Fan count", "correlation": 0.342},
+        {"factor": "House area", "correlation": 0.274},
+        {"factor": "Room count", "correlation": 0.252},
+        {"factor": "Refrigerator count", "correlation": 0.247},
+        {"factor": "Residents", "correlation": 0.006},
+        {"factor": "Humidity", "correlation": -0.025}
+    ],
+    "billingModel": {
+        "name": "Improved Linear Regression",
+        "baseline": "Daily Average",
+        "trainingRecords": 19346,
+        "validationRecords": 7020,
+        "chronologicalTestRecords": 4717,
+        "unseenTestRecords": 9156,
+        "chronological": [
+            {"method": "Baseline", "mae": 70.5493, "rmse": 125.6041, "r2": 0.8373},
+            {"method": "ML Model", "mae": 70.9401, "rmse": 119.2335, "r2": 0.8534}
+        ],
+        "unseen": [
+            {"method": "Baseline", "mae": 47.8193, "rmse": 88.2770, "r2": 0.8589},
+            {"method": "ML Model", "mae": 48.8104, "rmse": 86.3218, "r2": 0.8651}
+        ]
+    },
+    "acModel": {
+        "name": "Linear Regression",
+        "baseline": "Previous Day",
+        "totalRecords": 28740,
+        "households": 39,
+        "trainingRecords": 12703,
+        "validationRecords": 5543,
+        "chronologicalTestRecords": 5300,
+        "unseenTestRecords": 5194,
+        "chronological": [
+            {"method": "Baseline", "mae": 1.1663, "rmse": 2.3107, "r2": 0.7330},
+            {"method": "ML Model", "mae": 1.2213, "rmse": 2.1327, "r2": 0.7726}
+        ],
+        "unseen": [
+            {"method": "Baseline", "mae": 1.2279, "rmse": 2.7631, "r2": 0.8014},
+            {"method": "ML Model", "mae": 1.2022, "rmse": 2.4228, "r2": 0.8473}
+        ]
+    }
+}
