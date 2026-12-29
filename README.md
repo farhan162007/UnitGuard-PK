@@ -145,6 +145,11 @@ and development environment setup.
 - [x] Practical feasibility analysis
 - [x] Revised electricity consumption estimation
 - [x] Automated optimizer testing
+- [x] Standalone AC data extraction
+- [x] AC data preprocessing and daily aggregation
+- [x] AC feature engineering
+- [x] AC model training and evaluation
+- [x] AC prediction module and automated testing
 
 ## Datasets
 
@@ -351,3 +356,21 @@ electricity consumption forecast.
 
 The trained model is stored in `models/billing_model.joblib`.
 The prediction function is implemented in `src/prediction.py`.
+
+### AC Electricity Consumption Prediction
+
+UnitGuard PK includes an appliance-level Linear Regression model trained using historical AC consumption data from the LUMS residential energy dataset.
+
+The final dataset contains 28,740 daily records across 39 households.
+
+| Evaluation Dataset | MAE | RMSE | R2 |
+|---|---:|---:|---:|
+| Validation | 2.0123 | 3.5192 | 0.7482 |
+| Chronological test | 1.2213 | 2.1327 | 0.7726 |
+| Unseen households | 1.2022 | 2.4228 | 0.8473 |
+
+The model provides an additional next-day AC consumption forecast when historical readings are available. The Previous Day baseline remains the default historical forecasting method.
+
+Wattage-based estimation is used when historical readings are unavailable.
+
+For detailed results, see [Model Evaluation](docs/model_evaluation.md).
