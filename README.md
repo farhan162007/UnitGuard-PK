@@ -151,6 +151,15 @@ and development environment setup.
 - [x] AC model training and evaluation
 - [x] AC prediction module and automated testing
 
+- [x] React frontend initialization
+- [x] Electricity budget input form
+- [x] FastAPI frontend integration
+- [x] Green/Red assessment dashboard
+- [x] Functional appliance plan maker
+- [x] Detailed optimization report
+- [x] Recharts consumption visualization
+- [x] Frontend production build
+
 ## Datasets
 
 UnitGuard PK uses two complementary datasets.
@@ -409,3 +418,56 @@ The model provides an additional next-day AC consumption forecast when historica
 Wattage-based estimation is used when historical readings are unavailable.
 
 For detailed results, see [Model Evaluation](docs/model_evaluation.md).
+
+
+
+## React Frontend
+
+UnitGuard PK provides a responsive electricity management
+dashboard developed using React, Vite and Recharts.
+
+### Frontend Features
+
+- Electricity budget input form
+- Green, Red and Pending assessment signals
+- Projected electricity consumption
+- Remaining units and allowed daily consumption
+- Conditional appliance plan maker
+- Appliance category and specification selection
+- Custom wattage and quantity inputs
+- Essential appliance protection
+- Minimum usage hour constraints
+- Optimized appliance recommendations
+- Electricity savings and feasibility report
+- Consumption comparison charts
+
+### Run the Application Locally
+
+Start the backend from the repository root with the Python
+virtual environment activated:
+
+```bash
+python -m uvicorn app:app --reload
+```
+
+Start the frontend in a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: http://localhost:5173/
+
+Backend API documentation: http://127.0.0.1:8000/docs
+
+### Production Build
+
+```bash
+cd frontend
+npm run build
+```
+
+For more information, see
+[Frontend Documentation](docs/frontend_documentation.md).
