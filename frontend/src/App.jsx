@@ -1,205 +1,90 @@
 
 import { useState } from "react";
-import PlanMaker from "./PlanMaker";
+import {
+  Zap, LayoutDashboard, ChartNoAxesCombined,
+  FlaskConical, Bot, Info, Leaf
+} from "lucide-react";
+
+import Dashboard from "./Dashboard";
+import EnergyInsights from "./EnergyInsights";
+import MLLab from "./MLLab";
+import AIAssistant from "./AIAssistant";
+import About from "./About";
 import "./App.css";
 
+const pages = [
+  { name: "Dashboard", icon: LayoutDashboard, component: Dashboard },
+  { name: "Energy Insights", icon: ChartNoAxesCombined, component: EnergyInsights },
+  { name: "ML Lab", icon: FlaskConical, component: MLLab },
+  { name: "AI Assistant", icon: Bot, component: AIAssistant },
+  { name: "About", icon: Info, component: About }
+];
+
 function App() {
-  const [target, setTarget] = useState("");
-  const [consumed, setConsumed] = useState("");
-  const [days, setDays] = useState("");
-  const [cycle, setCycle] = useState("30");
-  const [message, setMessage] = useState("");
-  const [result, setResult] = useState(null);
-  const [budget, setBudget] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState("Dashboard");
+  const [visited, setVisited] = useState(["Dashboard"]);
 
-  async function assessBudget(event) {
-    event.preventDefault();
-    setMessage("");
-    setResult(null);
-    setBudget(null);
+  function openPage(name) {
+    setPage(name);
 
-    const data = {
-      target_units: Number(target),
-      consumed_units: Number(consumed),
-      days_passed: Number(days),
-      billing_days: Number(cycle)
-    };
-
-    if (data.days_passed > data.billing_days) {
-      setMessage("Days passed cannot exceed the billing cycle.");
-      return;
+    if (!visited.includes(name)) {
+      setVisited(old => [...old, name]);
     }
-
-    if (data.days_passed === 0 && data.consumed_units > 0) {
-      setMessage("Consumed units must be zero on day zero.");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const response = await fetch("/api/budget/assess", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-      });
-
-      const output = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          typeof output.detail === "string"
-            ? output.detail
-            : "Invalid budget details."
-        );
-      }
-
-      setResult(output);
-      setBudget(data);
-    } catch (error) {
-      setMessage(error.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function formatUnits(value) {
-    return value == null ? "—" : value.toFixed(2);
   }
 
   return (
     <>
-      <header>
-        <h1>⚡ UnitGuard PK</h1>
-        <p>Intelligent Electricity Management</p>
+      <header className="site-header">
+        <div className="header-inner">
+          <div className="brand">
+            <div className="brand-icon"><Zap size={25} /></div>
+
+            <div>
+              <h1>UnitGuard PK</h1>
+              <p>Intelligent Energy Management</p>
+            </div>
+          </div>
+
+          <div className="header-tag">
+            <Leaf size={17} /> Smarter Energy
+          </div>
+        </div>
+
+        <nav className="navigation" aria-label="Main navigation">
+          {pages.map(({ name, icon: Icon }) => (
+            <button
+              key={name}
+              type="button"
+              className={page === name ? "nav-button active" : "nav-button"}
+              aria-current={page === name ? "page" : undefined}
+              onClick={() => openPage(name)}
+            >
+              <Icon size={18} /> {name}
+            </button>
+          ))}
+        </nav>
       </header>
 
       <main>
-        <h2>Electricity Dashboard</h2>
-
-        <p className="description">
-          Monitor your electricity consumption and stay
-          within your monthly target.
-        </p>
-
-        <section className="card">
-          <h3>Budget Assessment</h3>
-
-          <form onSubmit={assessBudget}>
-            <div className="form-grid">
-              <label>
-                Target Units (kWh)
-                <input
-                  type="number"
-                  min="0.01"
-                  step="any"
-                  value={target}
-                  onChange={e => setTarget(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Consumed Units (kWh)
-                <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={consumed}
-                  onChange={e => setConsumed(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Days Passed
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  value={days}
-                  onChange={e => setDays(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Billing Cycle (Days)
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={cycle}
-                  onChange={e => setCycle(e.target.value)}
-                  required
-                />
-              </label>
+        {pages.map(({ name, component: Component }) => (
+          visited.includes(name) && (
+            <div key={name} hidden={page !== name}>
+              <Component />
             </div>
-
-            <button type="submit" disabled={loading}>
-              {loading ? "Assessing..." : "Assess Budget"}
-            </button>
-
-            {message && <p className="error">{message}</p>}
-          </form>
-        </section>
-
-        <section className="card">
-          <h3>Consumption Forecast</h3>
-
-          {result ? (
-            <>
-              <p className={`signal ${result.signal.toLowerCase()}`}>
-                {result.signal}
-              </p>
-
-              <div className="form-grid">
-                <div className="metric">
-                  Projected Consumption
-                  <strong>
-                    {formatUnits(result.projected_units)} kWh
-                  </strong>
-                </div>
-
-                <div className="metric">
-                  Target Units
-                  <strong>
-                    {formatUnits(result.target_units)} kWh
-                  </strong>
-                </div>
-
-                <div className="metric">
-                  Remaining Units
-                  <strong>
-                    {formatUnits(result.remaining_units)} kWh
-                  </strong>
-                </div>
-
-                <div className="metric">
-                  Allowed Daily Units
-                  <strong>
-                    {formatUnits(result.allowed_daily_units)} kWh
-                  </strong>
-                </div>
-              </div>
-
-              <p>{result.message}</p>
-            </>
-          ) : (
-            <p>Your predicted consumption will appear here.</p>
-          )}
-        </section>
-
-        {result?.show_plan_maker && (
-          <PlanMaker budget={budget} />
-        )}
+          )
+        ))}
       </main>
 
       <footer>
-        UnitGuard PK | Electricity Management System
+        <strong>UnitGuard PK</strong>
+        <p>Data-driven electricity management for Pakistani households.</p>
+        <a
+          href="https://github.com/farhan162007/UnitGuard-PK"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View GitHub Repository
+        </a>
       </footer>
     </>
   );
