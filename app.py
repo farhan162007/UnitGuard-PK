@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from src.budget_assessment import assess_budget
 from src.appliance_manager import load_appliances
 from src.plan_optimizer import generate_optimized_plan
+from src.prediction import predict_consumption
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -117,3 +118,31 @@ def optimize_plan(data: PlanRequest):
             status_code=500,
             detail="Unable to generate optimization plan."
         )
+
+@app.post("/predict/billing")
+def billing_prediction(data: BudgetRequest):
+    try:
+        result = assess_budget(
+            data.target_units,
+            data.consumed_units,
+            data.days_passed,
+            data.billing_days
+        )
+
+        prediction = predict_consumption(
+            data.consumed_units,
+            data.days_passed,
+            data.billing_days
+        )
+
+        return {
+            "baseline_prediction": result["projected_units"],
+            "ml_prediction": prediction,
+            "signal": result["signal"]
+        }
+
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    except FileNotFoundError:
+        raise HTTPException(status_code=503, detail="ML model unavailable")
