@@ -130,11 +130,14 @@ def billing_prediction(data: BudgetRequest):
             data.billing_days
         )
 
-        prediction = predict_consumption(
-            data.consumed_units,
-            data.days_passed,
-            data.billing_days
-        )
+        try:
+            prediction = predict_consumption(
+                data.consumed_units,
+                data.days_passed,
+                data.billing_days
+            )
+        except FileNotFoundError:
+            prediction = None
 
         return {
             "baseline_prediction": result["projected_units"],
