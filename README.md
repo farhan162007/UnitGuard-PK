@@ -150,6 +150,10 @@ and development environment setup.
 - [x] AC feature engineering
 - [x] AC model training and evaluation
 - [x] AC prediction module and automated testing
+- [x] Billing consumption prediction API
+- [x] AC consumption prediction API
+- [x] Missing-model fallback handling
+- [x] Automated ML API testing
 
 - [x] React frontend initialization
 - [x] Electricity budget input form
@@ -471,3 +475,23 @@ npm run build
 
 For more information, see
 [Frontend Documentation](docs/frontend_documentation.md).
+## Machine Learning API Integration
+
+UnitGuard PK provides two machine learning prediction endpoints through FastAPI.
+
+| Endpoint | Purpose |
+|---|---|
+| POST /predict/billing | Predict final billing-cycle consumption |
+| POST /predict/ac | Predict next-day AC consumption |
+
+Both endpoints provide a baseline prediction and an additional ML forecast when the trained model is available.
+
+The daily-average baseline remains the primary method for electricity budget assessment. The AC prediction model is an experimental forecasting feature and is separate from appliance usage optimization.
+
+Missing model files are handled through baseline fallback.
+
+The ML prediction endpoints are covered by 11 automated API tests.
+
+For request examples and response details, see [API Documentation](docs/api_documentation.md).
+
+For model performance and limitations, see [Model Evaluation](docs/model_evaluation.md).
