@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import PlanMaker from "./PlanMaker";
 import "./App.css";
 
 function App() {
@@ -9,12 +10,14 @@ function App() {
   const [cycle, setCycle] = useState("30");
   const [message, setMessage] = useState("");
   const [result, setResult] = useState(null);
+  const [budget, setBudget] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function assessBudget(event) {
     event.preventDefault();
     setMessage("");
     setResult(null);
+    setBudget(null);
 
     const data = {
       target_units: Number(target),
@@ -55,6 +58,7 @@ function App() {
       }
 
       setResult(output);
+      setBudget(data);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -190,12 +194,7 @@ function App() {
         </section>
 
         {result?.show_plan_maker && (
-          <section className="card">
-            <h3>Smart Usage Plan</h3>
-            <p>
-              An optimized appliance usage plan is recommended.
-            </p>
-          </section>
+          <PlanMaker budget={budget} />
         )}
       </main>
 

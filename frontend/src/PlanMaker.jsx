@@ -1,0 +1,282 @@
+
+import { useEffect, useState } from "react";
+
+function PlanMaker({ budget }) {
+  const [appliances, setAppliances] = useState([]);
+  const [category, setCategory] = useState("");
+  const [id, setId] = useState("");
+  const [hours, setHours] = useState("");
+  const [quantity, setQuantity] = useState("1");
+  const [watts, setWatts] = useState("");
+  const [minimum, setMinimum] = useState("0");
+  const [essential, setEssential] = useState(false);
+  const [selected, setSelected] = useState([]);
+  const [plan, setPlan] = useState(null);
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/appliances")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Unable to load appliances.");
+        }
+        return response.json();
+      })
+      .then(data => setAppliances(data.appliances))
+      .catch(error => setMessage(error.message));
+  }, []);
+
+  const categories = [
+    ...new Set(appliances.map(item => item.category))
+  ].sort();
+
+  const filtered = appliances.filter(
+    item => item.category === category
+  );
+
+  function addAppliance(event) {
+    event.preventDefault();
+    setMessage("");
+    setPlan(null);
+
+    if (!essential && Number(minimum) > Number(hours)) {
+      setMessage("Minimum hours cannot exceed usage hours.");
+      return;
+    }
+
+    const appliance = appliances.find(
+      item => item.appliance_id === id
+    );
+
+    if (!appliance) {
+      setMessage("Please select an appliance.");
+      return;
+    }
+
+    const item = {
+      appliance_id: id,
+      appliance_name: appliance.appliance_name,
+      hours: Number(hours),
+      quantity: Number(quantity),
+      custom_watts: watts === "" ? null : Number(watts),
+      essential: essential,
+      min_hours: essential ? Number(hours) : Number(minimum),
+      power_watts: watts === ""
+        ? appliance.power_watts
+        : Number(watts)
+    };
+
+    setSelected([...selected, item]);
+    setHours("");
+    setWatts("");
+    setMinimum("0");
+    setQuantity("1");
+    setEssential(false);
+  }
+
+  function removeAppliance(index) {
+    setSelected(selected.filter((_, i) => i !== index));
+    setPlan(null);
+    setMessage("");
+  }
+
+  async function generatePlan() {
+    setLoading(true);
+    setMessage("");
+    setPlan(null);
+
+    try {
+      const response = await fetch("/api/plan/optimize", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ...budget,
+          selected_appliances: selected
+        })
+      });
+
+      const output = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof output.detail === "string"
+            ? output.detail
+            : "Unable to generate plan."
+        );
+      }
+
+      setPlan(output);
+      console.log(output);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="card">
+      <h3>Smart Usage Plan</h3>
+
+      <form onSubmit={addAppliance}>
+        <div className="form-grid">
+          <label>
+            Category
+            <select
+              value={category}
+              onChange={e => {
+                setCategory(e.target.value);
+                setId("");
+              }}
+              required
+            >
+              <option value="">Select category</option>
+              {categories.map(name => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Appliance
+            <select
+              value={id}
+              onChange={e => setId(e.target.value)}
+              required
+            >
+              <option value="">Select appliance</option>
+              {filtered.map(item => (
+                <option
+                  key={item.appliance_id}
+                  value={item.appliance_id}
+                >
+                  {item.appliance_name} ({item.power_watts} W)
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Daily Usage Hours
+            <input
+              type="number"
+              min="0"
+              max="24"
+              step="any"
+              value={hours}
+              onChange={e => setHours(e.target.value)}
+              required
+            />
+          </label>
+
+          <label>
+            Quantity
+            <input
+              type="number"
+              min="1"
+              step="1"
+              value={quantity}
+              onChange={e => setQuantity(e.target.value)}
+              required
+            />
+          </label>
+
+          <label>
+            Custom Wattage (Optional)
+            <input
+              type="number"
+              min="0.01"
+              step="any"
+              value={watts}
+              onChange={e => setWatts(e.target.value)}
+            />
+          </label>
+
+          <label>
+            Minimum Usage Hours
+            <input
+              type="number"
+              min="0"
+              max="24"
+              step="any"
+              value={minimum}
+              onChange={e => setMinimum(e.target.value)}
+              disabled={essential}
+              required
+            />
+          </label>
+        </div>
+
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={essential}
+            onChange={e => setEssential(e.target.checked)}
+          />
+          Essential appliance
+        </label>
+
+        <button type="submit" disabled={loading}>
+          Add Appliance
+        </button>
+      </form>
+
+      {selected.map((item, index) => (
+        <div className="appliance-row" key={index}>
+          <div>
+            <strong>{item.appliance_name}</strong>
+            <p>
+              {item.hours} hours | Quantity: {item.quantity}
+              {" | "}
+              {item.essential ? "Essential" : "Flexible"}
+            </p>
+            <p>
+              {(item.power_watts * item.hours *
+                item.quantity / 1000).toFixed(2)} kWh/day
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="remove-button"
+            disabled={loading}
+            onClick={() => removeAppliance(index)}
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+
+      <button
+        type="button"
+        disabled={selected.length === 0 || loading}
+        onClick={generatePlan}
+      >
+        {loading ? "Generating..." : "Generate Plan"}
+      </button>
+
+      {message && <p className="error">{message}</p>}
+
+      {plan && (
+        <div className="metric">
+          <p>{plan.message}</p>
+          <strong>
+            Revised consumption:
+            {" "}
+            {plan.revised_final_units?.toFixed(2)} kWh
+          </strong>
+          <p>
+            {plan.target_met
+              ? "Target achieved by estimated plan."
+              : "Target cannot be achieved with these constraints."}
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default PlanMaker;
