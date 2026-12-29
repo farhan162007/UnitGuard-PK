@@ -30,17 +30,21 @@ usage, and manage their electricity unit targets.
 - FastAPI
 - React
 - Git and GitHub
+- Vite and Recharts
+- LangChain
+- Sentence Transformers
+- FAISS
+- GroqCloud (GPT-OSS-20B)
+- Pytest
 
 ## Planned Data Sources
 
 - LUMS Residential Energy and Weather Data Pakistan (REWD-P)
-- NEECA appliance consumption calculator
 - K-Electric energy consumption calculator
 
-LUMS data will be used for machine learning experiments.
-NEECA and K-Electric references will support appliance
-specifications and electricity consumption estimates.
+LUMS data is used for exploratory data analysis and machine learning experiments. K-Electric is the primary reference source for appliance specifications and electricity consumption estimates.
 
+NEECA was investigated as a potential supplementary source, but its interactive appliance calculator was unavailable during data collection.
 ## Installation
 
 ### Prerequisites
@@ -138,7 +142,7 @@ and development environment setup.
 - [x] Automated budget assessment testing
 - [x] Automated plan preparation testing
 - [x] SciPy-based appliance usage optimization
-- [ ] Machine learning prediction integration
+- [x] Machine learning prediction integration
 - [x] SciPy appliance usage optimization
 - [x] Essential appliance protection
 - [x] Minimum usage constraints
@@ -163,6 +167,15 @@ and development environment setup.
 - [x] Detailed optimization report
 - [x] Recharts consumption visualization
 - [x] Frontend production build
+- [x] RAG knowledge base preparation
+- [x] Document loading and chunking
+- [x] Pretrained sentence embeddings
+- [x] FAISS semantic retrieval
+- [x] LangChain answer generation
+- [x] RAG source citations
+- [x] RAG API integration and automated testing
+- [x] Website EDA and ML performance summaries
+- [x] RAG documentation
 
 ## Datasets
 
@@ -236,10 +249,11 @@ For detailed information, see:
 | Appliance Manager | Appliance selection, power ratings and consumption estimation | Completed |
 | Budget Assessment | Consumption projection and target assessment | Completed |
 | Plan Preparation | Protected consumption and theoretical feasibility analysis | Completed |
-| Plan Optimizer | Constrained appliance usage reduction using SciPy | Pending |
-| ML Prediction | Machine learning-based consumption prediction | Pending |
+| Plan Optimizer | Constrained appliance usage reduction using SciPy | Completed |
+| ML Prediction | Machine learning-based consumption prediction | Completed |
+| RAG Assistant | Knowledge-based question answering and source retrieval | Completed |
 
-The current application uses a mathematical baseline for budget assessment. Machine learning predictions and practical optimization will be integrated in subsequent development stages.
+The application uses a mathematical baseline for primary budget assessment, SciPy for constrained appliance usage optimization and trained machine learning models for additional consumption forecasts. The RAG assistant provides knowledge-based answers to electricity-related questions.
 
 ## Automated Testing
 
@@ -265,6 +279,8 @@ python -m pytest tests/test_appliance_manager.py tests/test_budget_assessment.py
 
 The household electricity dataset has been analyzed to identify consumption patterns and prepare supervised learning examples for billing-cycle prediction.
 
+**Current testing status:** 203 automated tests passed successfully.
+
 ### Data Science Progress
 
 | Component | Status |
@@ -276,8 +292,8 @@ The household electricity dataset has been analyzed to identify consumption patt
 | Billing-cycle feature engineering | Completed |
 | Feature validation | Completed |
 | Preliminary baseline evaluation | Completed |
-| Machine learning model training | Pending |
-| AC-specific model development | Pending |
+| Machine learning model training | Completed |
+| AC-specific model development | Completed |
 
 ### Engineered Billing Dataset
 
@@ -296,7 +312,7 @@ The household electricity dataset has been analyzed to identify consumption patt
 | RMSE | 119.38 kWh |
 | R² | 0.8366 |
 
-These results represent the mathematical baseline evaluated across the complete engineered dataset. Machine learning models have not yet been trained or evaluated on held-out data.
+These results represent the mathematical baseline evaluated across the complete engineered dataset. These preliminary baseline results were calculated across the complete engineered dataset. Subsequent machine learning experiments used separate training, validation, chronological test and unseen-household test datasets. See `docs/model_evaluation.md` for independent evaluation results.
 
 ### Data Science Implementation Files
 
@@ -342,7 +358,10 @@ and reports the remaining shortfall.
 
 Implementation: `src/plan_optimizer.py`
 
-Testing: `tests/test_plan_optimizer.py`
+Testing: `python -m pytest -q`
+
+The test suite covers budget assessment, appliance management,
+optimization, ML predictions, API integration and RAG error handling.
 
 Appliance consumption estimates are based on power ratings
 and usage hours. Actual electricity consumption may vary.
@@ -395,6 +414,9 @@ Interactive documentation: http://127.0.0.1:8000/docs
 | GET | /appliances/categories |
 | GET | /appliances |
 | POST | /plan/optimize |
+| POST | /predict/billing |
+| POST | /predict/ac |
+| POST | /rag/ask |
 
 Detailed documentation is available in [API Documentation](docs/api_documentation.md).
 
@@ -495,3 +517,37 @@ The ML prediction endpoints are covered by 11 automated API tests.
 For request examples and response details, see [API Documentation](docs/api_documentation.md).
 
 For model performance and limitations, see [Model Evaluation](docs/model_evaluation.md).
+
+## RAG Assistant
+
+UnitGuard PK includes a knowledge-based assistant developed using LangChain, Sentence Transformers, FAISS and GPT-OSS-20B through GroqCloud.
+
+The assistant retrieves relevant information from the project knowledge base and generates answers with source references.
+
+### RAG Configuration
+
+Create a free GroqCloud API key at https://console.groq.com/keys.
+
+Copy `.env.example` to `.env` and set the GROQ_API_KEY environment variable.
+
+Never commit the actual API key to GitHub.
+
+The embedding model is downloaded automatically during its first use. Answer generation requires internet connectivity.
+
+For implementation details, see [RAG Documentation](docs/rag_documentation.md).
+
+## Website Energy Insights and ML Lab
+
+The project includes structured EDA and ML evaluation summaries in `frontend/src/data/projectInsights.json`.
+
+These summaries support monthly consumption trends, city comparisons, seasonal analysis, correlation visualizations and model performance comparisons.
+
+See [Website Insights Documentation](docs/website_insights.md).
+
+## Project Limitations
+
+- Electricity consumption estimates may differ from actual usage.
+- Machine learning models do not consistently outperform their baselines across all evaluation metrics.
+- Dataset findings represent the analyzed households rather than all Pakistani households.
+- RAG-generated answers may contain inaccuracies.
+- External AI service availability and usage limits may affect the assistant.
