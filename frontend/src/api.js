@@ -1,4 +1,3 @@
-
 export async function postAPI(endpoint, data) {
   const response = await fetch(`/api${endpoint}`, {
     method: "POST",
@@ -8,13 +7,13 @@ export async function postAPI(endpoint, data) {
     body: JSON.stringify(data)
   });
 
-  const output = await response.json();
+  const output = await response.json().catch(() => null);
 
-  if (!response.ok) {
+  if (!response.ok || output === null) {
     throw new Error(
-      typeof output.detail === "string"
+      output?.detail && typeof output.detail === "string"
         ? output.detail
-        : "Unable to complete the request."
+        : `Server unavailable or invalid response (${response.status}). Please try again.`
     );
   }
 
