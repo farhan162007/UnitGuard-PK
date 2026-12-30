@@ -93,7 +93,7 @@ The updated lightweight RAG system successfully passed the following local tests
 
 Automated API tests use mocked assistant responses to verify request validation, response structure and error handling without consuming Groq API allowance.
 
-Production memory stability will be verified after redeployment.
+The lightweight RAG implementation was successfully deployed on Render. Online testing confirmed that document retrieval, answer generation, source references and out-of-scope question handling were working correctly.
 
 ## Limitations
 
