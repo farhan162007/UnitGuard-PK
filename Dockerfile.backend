@@ -7,8 +7,6 @@ ENV PYTHONDONTWRITEBYTECODE=1
 
 COPY requirements-production.txt .
 
-RUN pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-
 RUN pip install --no-cache-dir -r requirements-production.txt
 
 COPY app.py .
