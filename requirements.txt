@@ -16,8 +16,6 @@ openpyxl
 langchain
 langchain-core
 langchain-text-splitters
-langchain-huggingface
-sentence-transformers
 faiss-cpu
 langchain-groq
 python-dotenv

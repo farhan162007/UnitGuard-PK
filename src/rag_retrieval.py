@@ -1,49 +1,47 @@
-
-import faiss
-import numpy as np
 from functools import lru_cache
+from sklearn.feature_extraction.text import TfidfVectorizer
+import numpy as np
+import faiss
 
-from src.rag_documents import (
-    load_documents,
-    split_documents,
-    get_embeddings
-)
+from src.rag_documents import load_documents, split_documents
 
 
 @lru_cache(maxsize=1)
 def build_vector_store():
     chunks = split_documents(load_documents())
-    model = get_embeddings()
 
-    vectors = model.embed_documents(
-        [chunk.page_content for chunk in chunks]
+    texts = [chunk.page_content for chunk in chunks]
+
+    vectorizer = TfidfVectorizer(
+        stop_words="english",
+        ngram_range=(1, 2)
     )
 
-    vectors = np.array(vectors, dtype="float32")
+    vectors = vectorizer.fit_transform(texts)
+    vectors = vectors.toarray().astype("float32")
 
     index = faiss.IndexFlatIP(vectors.shape[1])
     index.add(vectors)
 
-    return index, chunks, model
+    return index, chunks, vectorizer
 
 
 def retrieve_documents(question, k=3):
-    index, chunks, model = build_vector_store()
+    index, chunks, vectorizer = build_vector_store()
 
-    vector = np.array(
-        [model.embed_query(question)],
-        dtype="float32"
-    )
+    query = vectorizer.transform([question])
+    query = query.toarray().astype("float32")
 
-    scores, indices = index.search(vector, min(k, len(chunks)))
+    scores, indices = index.search(query, min(k, len(chunks)))
 
     results = []
 
     for score, i in zip(scores[0], indices[0]):
-        results.append({
-            "content": chunks[i].page_content,
-            "source": chunks[i].metadata["source"],
-            "score": float(score)
-        })
+        if i >= 0 and score > 0:
+            results.append({
+                "content": chunks[i].page_content,
+                "source": chunks[i].metadata["source"],
+                "score": float(score)
+            })
 
     return results
