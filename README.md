@@ -1,11 +1,8 @@
-
 # UnitGuard PK
 
 ## Intelligent Electricity Consumption and Budget Optimization System
 
-UnitGuard PK is a data science project designed to help Pakistani
-households monitor electricity consumption, predict billing-cycle
-usage, and manage their electricity unit targets.
+UnitGuard PK is a data science project designed to help Pakistani households monitor electricity consumption, predict billing-cycle usage, and manage their electricity unit targets.
 
 ## Planned Features
 
@@ -32,7 +29,7 @@ usage, and manage their electricity unit targets.
 - Git and GitHub
 - Vite and Recharts
 - LangChain
-- Sentence Transformers
+- Scikit-learn TF-IDF
 - FAISS
 - GroqCloud (GPT-OSS-20B)
 - Pytest
@@ -45,6 +42,7 @@ usage, and manage their electricity unit targets.
 LUMS data is used for exploratory data analysis and machine learning experiments. K-Electric is the primary reference source for appliance specifications and electricity consumption estimates.
 
 NEECA was investigated as a potential supplementary source, but its interactive appliance calculator was unavailable during data collection.
+
 ## Installation
 
 ### Prerequisites
@@ -91,8 +89,7 @@ The project uses separate development branches:
 - feature/data-ml: Data science and machine learning.
 - feature/app-optimization: Application and optimization.
 
-Changes are reviewed and integrated into main through
-pull requests.
+Changes are reviewed and integrated into main through pull requests.
 
 ## Team Responsibilities
 
@@ -112,20 +109,18 @@ pull requests.
 - Usage optimization
 - Backend and frontend development
 
-Both teammates contribute to testing, documentation,
-integration and deployment.
+Both teammates contribute to testing, documentation, integration and deployment.
 
 ## Project Status
 
-Day 1: Repository initialization, dependency configuration,
-and development environment setup.
+Day 1: Repository initialization, dependency configuration, and development environment setup.
+
 - [x] Final dataset documentation
 - [x] Household energy data preprocessing
 - [x] Weather data preprocessing
 - [x] Household metadata preprocessing
 - [x] Dataset integration and validation
 - [x] Candidate ML dataset preparation
-
 - [x] Appliance selection and category filtering
 - [x] Appliance consumption estimation
 - [x] Custom wattage support
@@ -158,7 +153,6 @@ and development environment setup.
 - [x] AC consumption prediction API
 - [x] Missing-model fallback handling
 - [x] Automated ML API testing
-
 - [x] React frontend initialization
 - [x] Electricity budget input form
 - [x] FastAPI frontend integration
@@ -169,13 +163,19 @@ and development environment setup.
 - [x] Frontend production build
 - [x] RAG knowledge base preparation
 - [x] Document loading and chunking
-- [x] Pretrained sentence embeddings
-- [x] FAISS semantic retrieval
+- [x] Lightweight TF-IDF text vectorization
+- [x] FAISS similarity-based retrieval
 - [x] LangChain answer generation
 - [x] RAG source citations
 - [x] RAG API integration and automated testing
 - [x] Website EDA and ML performance summaries
 - [x] RAG documentation
+- [x] Lightweight RAG implementation
+- [x] TF-IDF retrieval testing
+- [x] Lightweight RAG answer generation testing
+- [x] Production dependency optimization
+- [x] Updated RAG documentation
+- [ ] Lightweight RAG production verification
 
 ## Datasets
 
@@ -212,10 +212,7 @@ Source: https://ke.com.pk/energy-conservation/energy-consumption-calculator/
 
 Raw datasets are maintained locally and excluded from the repository.
 
-The processed appliance reference dataset
-(`data/reference/appliance_specifications.csv`) is included for academic
-project reproducibility. Reference values are attributed to K-Electric.
-Redistribution permission has not been independently confirmed.
+The processed appliance reference dataset (`data/reference/appliance_specifications.csv`) is included for academic project reproducibility. Reference values are attributed to K-Electric. Redistribution permission has not been independently confirmed.
 
 ### Processed Dataset Summary
 
@@ -233,14 +230,13 @@ The integrated dataset covers 59 households across six Pakistani cities. The can
 Raw and processed LUMS datasets are maintained locally and excluded from GitHub. They can be regenerated using `notebooks/02_data_preprocessing.ipynb`.
 
 For detailed preprocessing methodology and data quality findings, see the [Dataset Description](docs/dataset_description.md).
+
 For detailed information, see:
 
 - [LUMS Dataset Description](docs/dataset_description.md)
 - [Appliance Reference Sources](docs/appliance_reference_sources.md)
 - [Appliance Manager Documentation](docs/appliance_manager.md)
-
 - [System Workflow](docs/system_workflow.md)
-
 
 ## Application Modules
 
@@ -275,6 +271,7 @@ python -m pytest tests/test_appliance_manager.py tests/test_budget_assessment.py
 ```
 
 **Current testing status:** 131 automated application tests passed successfully.
+
 ## Exploratory Data Analysis and Feature Engineering
 
 The household electricity dataset has been analyzed to identify consumption patterns and prepare supervised learning examples for billing-cycle prediction.
@@ -312,7 +309,7 @@ The household electricity dataset has been analyzed to identify consumption patt
 | RMSE | 119.38 kWh |
 | R² | 0.8366 |
 
-These results represent the mathematical baseline evaluated across the complete engineered dataset. These preliminary baseline results were calculated across the complete engineered dataset. Subsequent machine learning experiments used separate training, validation, chronological test and unseen-household test datasets. See `docs/model_evaluation.md` for independent evaluation results.
+These results represent the mathematical baseline evaluated across the complete engineered dataset. Subsequent machine learning experiments used separate training, validation, chronological test and unseen-household test datasets. See `docs/model_evaluation.md` for independent evaluation results.
 
 ### Data Science Implementation Files
 
@@ -324,12 +321,9 @@ These results represent the mathematical baseline evaluated across the complete 
 
 For detailed dataset information, see [Dataset Description](docs/dataset_description.md).
 
-
 ## Appliance Usage Optimization
 
-UnitGuard PK uses SciPy linear programming to generate
-personalized electricity-saving plans when projected
-consumption exceeds the user's target.
+UnitGuard PK uses SciPy linear programming to generate personalized electricity-saving plans when projected consumption exceeds the user's target.
 
 The optimizer considers:
 
@@ -340,12 +334,9 @@ The optimizer considers:
 - Required daily electricity savings.
 - Protected unaccounted electricity consumption.
 
-The objective is to achieve the required electricity savings
-while minimizing total appliance usage reduction hours.
+The objective is to achieve the required electricity savings while minimizing total appliance usage reduction hours.
 
-If the target cannot be achieved within the specified
-constraints, the system recommends maximum feasible savings
-and reports the remaining shortfall.
+If the target cannot be achieved within the specified constraints, the system recommends maximum feasible savings and reports the remaining shortfall.
 
 ### Optimization Outputs
 
@@ -360,15 +351,13 @@ Implementation: `src/plan_optimizer.py`
 
 Testing: `python -m pytest -q`
 
-The test suite covers budget assessment, appliance management,
-optimization, ML predictions, API integration and RAG error handling.
+The test suite covers budget assessment, appliance management, optimization, ML predictions, API integration and RAG error handling.
 
-Appliance consumption estimates are based on power ratings
-and usage hours. Actual electricity consumption may vary.
+Appliance consumption estimates are based on power ratings and usage hours. Actual electricity consumption may vary.
+
 ## Billing Cycle Prediction Model
 
-Four machine learning model configurations were evaluated
-using household-based and chronological dataset splitting.
+Four machine learning model configurations were evaluated using household-based and chronological dataset splitting.
 
 | Model | Validation MAE | RMSE | R² |
 |---|---:|---:|---:|
@@ -378,17 +367,13 @@ using household-based and chronological dataset splitting.
 | Gradient Boosting | 108.1941 | 216.2723 | 0.7274 |
 | Improved Linear Regression | 85.1860 | 150.9774 | 0.8671 |
 
-Improved Linear Regression was selected as the final ML model.
-It achieved lower RMSE and higher R² than the baseline on
-both independent test datasets, but slightly higher MAE.
+Improved Linear Regression was selected as the final ML model. It achieved lower RMSE and higher R² than the baseline on both independent test datasets, but slightly higher MAE.
 
-The daily-average baseline remains the primary budget
-assessment method. The trained model provides an additional
-electricity consumption forecast.
+The daily-average baseline remains the primary budget assessment method. The trained model provides an additional electricity consumption forecast.
 
 The trained model is stored in `models/billing_model.joblib`.
-The prediction function is implemented in `src/prediction.py`.
 
+The prediction function is implemented in `src/prediction.py`.
 
 ## Backend API
 
@@ -427,13 +412,14 @@ python -m pytest tests/test_api.py -q
 ```
 
 The API integration test suite contains 20 automated tests.
+
 ### AC Electricity Consumption Prediction
 
 UnitGuard PK includes an appliance-level Linear Regression model trained using historical AC consumption data from the LUMS residential energy dataset.
 
 The final dataset contains 28,740 daily records across 39 households.
 
-| Evaluation Dataset | MAE | RMSE | R2 |
+| Evaluation Dataset | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Validation | 2.0123 | 3.5192 | 0.7482 |
 | Chronological test | 1.2213 | 2.1327 | 0.7726 |
@@ -445,12 +431,9 @@ Wattage-based estimation is used when historical readings are unavailable.
 
 For detailed results, see [Model Evaluation](docs/model_evaluation.md).
 
-
-
 ## React Frontend
 
-UnitGuard PK provides a responsive electricity management
-dashboard developed using React, Vite and Recharts.
+UnitGuard PK provides a responsive electricity management dashboard developed using React, Vite and Recharts.
 
 ### Frontend Features
 
@@ -469,8 +452,7 @@ dashboard developed using React, Vite and Recharts.
 
 ### Run the Application Locally
 
-Start the backend from the repository root with the Python
-virtual environment activated:
+Start the backend from the repository root with the Python virtual environment activated:
 
 ```bash
 python -m uvicorn app:app --reload
@@ -495,8 +477,8 @@ cd frontend
 npm run build
 ```
 
-For more information, see
-[Frontend Documentation](docs/frontend_documentation.md).
+For more information, see [Frontend Documentation](docs/frontend_documentation.md).
+
 ## Machine Learning API Integration
 
 UnitGuard PK provides two machine learning prediction endpoints through FastAPI.
@@ -520,19 +502,29 @@ For model performance and limitations, see [Model Evaluation](docs/model_evaluat
 
 ## RAG Assistant
 
-UnitGuard PK includes a knowledge-based assistant developed using LangChain, Sentence Transformers, FAISS and GPT-OSS-20B through GroqCloud.
+UnitGuard PK includes a knowledge-based assistant developed using Scikit-learn TF-IDF, FAISS, LangChain and GPT-OSS-20B through GroqCloud.
 
 The assistant retrieves relevant information from the project knowledge base and generates answers with source references.
 
+### Lightweight RAG Implementation
+
+The original Sentence Transformers embedding model was replaced with TF-IDF to reduce deployment memory requirements.
+
+The updated implementation removes the need for PyTorch and external embedding model downloads while preserving knowledge-based retrieval and answer generation.
+
+Both trained electricity prediction models remain unchanged.
+
 ### RAG Configuration
 
-Create a free GroqCloud API key at https://console.groq.com/keys.
+Create a GroqCloud API key at https://console.groq.com/keys.
 
-Copy `.env.example` to `.env` and set the GROQ_API_KEY environment variable.
+Copy `.env.example` to `.env` and set the `GROQ_API_KEY` environment variable.
+
+For online deployment, configure the API key through the hosting platform's environment variables.
 
 Never commit the actual API key to GitHub.
 
-The embedding model is downloaded automatically during its first use. Answer generation requires internet connectivity.
+The TF-IDF vectorizer and FAISS index are prepared automatically during the first request. Answer generation requires internet connectivity.
 
 For implementation details, see [RAG Documentation](docs/rag_documentation.md).
 
@@ -550,8 +542,8 @@ See [Website Insights Documentation](docs/website_insights.md).
 - Machine learning models do not consistently outperform their baselines across all evaluation metrics.
 - Dataset findings represent the analyzed households rather than all Pakistani households.
 - RAG-generated answers may contain inaccuracies.
+- TF-IDF retrieval depends on word matching and may be less effective at understanding synonyms and semantic relationships.
 - External AI service availability and usage limits may affect the assistant.
-
 
 ## Complete Website Interface
 
