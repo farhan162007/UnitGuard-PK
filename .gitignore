@@ -74,3 +74,4 @@ data/raw/*
 # Processed LUMS datasets
 data/processed/*
 !data/processed/.gitkeep
+.env
