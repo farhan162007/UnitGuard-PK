@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PlanReport from "./PlanReport";
 
-function PlanMaker({ budget }) {
+function PlanMaker({ budget, active }) {
   const [appliances, setAppliances] = useState([]);
   const [category, setCategory] = useState("");
   const [id, setId] = useState("");
@@ -18,23 +18,19 @@ function PlanMaker({ budget }) {
 
   useEffect(() => {
     fetch("/api/appliances")
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load appliances.");
         }
         return response.json();
       })
-      .then(data => setAppliances(data.appliances))
-      .catch(error => setMessage(error.message));
+      .then((data) => setAppliances(data.appliances))
+      .catch((error) => setMessage(error.message));
   }, []);
 
-  const categories = [
-    ...new Set(appliances.map(item => item.category))
-  ].sort();
+  const categories = [...new Set(appliances.map((item) => item.category))].sort();
 
-  const filtered = appliances.filter(
-    item => item.category === category
-  );
+  const filtered = appliances.filter((item) => item.category === category);
 
   function addAppliance(event) {
     event.preventDefault();
@@ -46,9 +42,7 @@ function PlanMaker({ budget }) {
       return;
     }
 
-    const appliance = appliances.find(
-      item => item.appliance_id === id
-    );
+    const appliance = appliances.find((item) => item.appliance_id === id);
 
     if (!appliance) {
       setMessage("Please select an appliance.");
@@ -63,9 +57,7 @@ function PlanMaker({ budget }) {
       custom_watts: watts === "" ? null : Number(watts),
       essential: essential,
       min_hours: essential ? Number(hours) : Number(minimum),
-      power_watts: watts === ""
-        ? appliance.power_watts
-        : Number(watts)
+      power_watts: watts === "" ? appliance.power_watts : Number(watts),
     };
 
     setSelected([...selected, item]);
@@ -91,22 +83,20 @@ function PlanMaker({ budget }) {
       const response = await fetch("/api/plan/optimize", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...budget,
           selected_appliances: selected,
-          strategy: strategy
-        })
+          strategy: strategy,
+        }),
       });
 
       const output = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          typeof output.detail === "string"
-            ? output.detail
-            : "Unable to generate plan."
+          typeof output.detail === "string" ? output.detail : "Unable to generate plan.",
         );
       }
 
@@ -120,7 +110,12 @@ function PlanMaker({ budget }) {
 
   return (
     <section className="card">
-      <h3>Smart Usage Plan</h3>
+      <span className="eyebrow">Savings planner</span>
+      <h3>Build a daily usage plan</h3>
+      <p>
+        Choose appliances one at a time. Essential appliances keep all their hours. For others, set
+        the least time you need each day.
+      </p>
 
       <form onSubmit={addAppliance}>
         <div className="form-grid">
@@ -128,14 +123,14 @@ function PlanMaker({ budget }) {
             Category
             <select
               value={category}
-              onChange={e => {
+              onChange={(e) => {
                 setCategory(e.target.value);
                 setId("");
               }}
               required
             >
               <option value="">Select category</option>
-              {categories.map(name => (
+              {categories.map((name) => (
                 <option key={name}>{name}</option>
               ))}
             </select>
@@ -143,18 +138,12 @@ function PlanMaker({ budget }) {
 
           <label>
             Appliance
-            <select
-              value={id}
-              onChange={e => setId(e.target.value)}
-              required
-            >
+            <select value={id} onChange={(e) => setId(e.target.value)} required>
               <option value="">Select appliance</option>
-              {filtered.map(item => (
-                <option
-                  key={item.appliance_id}
-                  value={item.appliance_id}
-                >
-                  {item.appliance_name} ({item.power_watts} W)
+              {filtered.map((item) => (
+                <option key={item.appliance_id} value={item.appliance_id}>
+                  {item.appliance_name} · {item.specification} · {item.technology} (
+                  {item.power_watts} W)
                 </option>
               ))}
             </select>
@@ -168,7 +157,7 @@ function PlanMaker({ budget }) {
               max="24"
               step="any"
               value={hours}
-              onChange={e => setHours(e.target.value)}
+              onChange={(e) => setHours(e.target.value)}
               required
             />
           </label>
@@ -180,19 +169,19 @@ function PlanMaker({ budget }) {
               min="1"
               step="1"
               value={quantity}
-              onChange={e => setQuantity(e.target.value)}
+              onChange={(e) => setQuantity(e.target.value)}
               required
             />
           </label>
 
           <label>
-            Custom Wattage (Optional)
+            Custom power (W, optional)
             <input
               type="number"
               min="0.01"
               step="any"
               value={watts}
-              onChange={e => setWatts(e.target.value)}
+              onChange={(e) => setWatts(e.target.value)}
             />
           </label>
 
@@ -204,7 +193,7 @@ function PlanMaker({ budget }) {
               max="24"
               step="any"
               value={minimum}
-              onChange={e => setMinimum(e.target.value)}
+              onChange={(e) => setMinimum(e.target.value)}
               disabled={essential}
               required
             />
@@ -215,7 +204,7 @@ function PlanMaker({ budget }) {
           <input
             type="checkbox"
             checked={essential}
-            onChange={e => setEssential(e.target.checked)}
+            onChange={(e) => setEssential(e.target.checked)}
           />
           Essential appliance
         </label>
@@ -232,12 +221,10 @@ function PlanMaker({ budget }) {
             <p>
               {item.hours} hours | Quantity: {item.quantity}
               {" | "}
-              {item.essential ? "Essential" : "Flexible"}
+              {item.essential ? "Essential" : `Flexible · minimum ${item.min_hours} h`} ·{" "}
+              {item.power_watts} W
             </p>
-            <p>
-              {(item.power_watts * item.hours *
-                item.quantity / 1000).toFixed(2)} kWh/day
-            </p>
+            <p>{((item.power_watts * item.hours * item.quantity) / 1000).toFixed(2)} kWh/day</p>
           </div>
 
           <button
@@ -257,19 +244,15 @@ function PlanMaker({ budget }) {
           <select
             value={strategy}
             disabled={loading}
-            onChange={e => {
+            onChange={(e) => {
               setStrategy(e.target.value);
               setPlan(null);
               setMessage("");
             }}
           >
-            <option value="balanced">
-              Balanced Reduction (Recommended)
-            </option>
+            <option value="balanced">Balanced Reduction (Recommended)</option>
 
-            <option value="minimum_hours">
-              Minimum Hours Reduction
-            </option>
+            <option value="minimum_hours">Minimum Hours Reduction</option>
           </select>
         </label>
       </div>
@@ -280,17 +263,17 @@ function PlanMaker({ budget }) {
           : "Prioritizes higher-power appliances to minimize total reduction hours."}
       </p>
 
-      <button
-        type="button"
-        disabled={selected.length === 0 || loading}
-        onClick={generatePlan}
-      >
+      <button type="button" disabled={selected.length === 0 || loading} onClick={generatePlan}>
         {loading ? "Generating..." : "Generate Plan"}
       </button>
 
-      {message && <p className="error">{message}</p>}
+      {message && (
+        <p className="error" role="alert">
+          {message}
+        </p>
+      )}
 
-      {plan && <PlanReport plan={plan} />}
+      {active && plan && <PlanReport plan={plan} />}
     </section>
   );
 }

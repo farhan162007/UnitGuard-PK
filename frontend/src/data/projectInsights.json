@@ -76,11 +76,13 @@
         "unseenTestRecords": 5194,
         "chronological": [
             {"method": "Baseline", "mae": 1.1663, "rmse": 2.3107, "r2": 0.7330},
-            {"method": "ML Model", "mae": 1.2213, "rmse": 2.1327, "r2": 0.7726}
+            {"method": "ML Model", "mae": 1.2213, "rmse": 2.1327, "r2": 0.7726},
+            {"method": "Previous Week", "mae": 1.2948, "rmse": 2.3900, "r2": 0.7144}
         ],
         "unseen": [
             {"method": "Baseline", "mae": 1.2279, "rmse": 2.7631, "r2": 0.8014},
-            {"method": "ML Model", "mae": 1.2022, "rmse": 2.4228, "r2": 0.8473}
+            {"method": "ML Model", "mae": 1.2022, "rmse": 2.4228, "r2": 0.8473},
+            {"method": "Previous Week", "mae": 1.2957, "rmse": 2.5960, "r2": 0.8247}
         ]
     }
 }

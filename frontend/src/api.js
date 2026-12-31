@@ -2,9 +2,9 @@ export async function postAPI(endpoint, data) {
   const response = await fetch(`/api${endpoint}`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
   });
 
   const output = await response.json().catch(() => null);
@@ -13,7 +13,7 @@ export async function postAPI(endpoint, data) {
     throw new Error(
       output?.detail && typeof output.detail === "string"
         ? output.detail
-        : `Server unavailable or invalid response (${response.status}). Please try again.`
+        : `Server unavailable or invalid response (${response.status}). Please try again.`,
     );
   }
 
@@ -26,12 +26,15 @@ export async function streamAnswer(question, signal, onEvent) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question }),
-    signal
+    signal,
   });
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new Error(typeof error?.detail === "string" ? error.detail :
-      `Assistant unavailable (${response.status}). Please try again.`);
+    throw new Error(
+      typeof error?.detail === "string"
+        ? error.detail
+        : `Assistant unavailable (${response.status}). Please try again.`,
+    );
   }
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let pending = "";
@@ -49,8 +52,12 @@ export async function streamAnswer(question, signal, onEvent) {
         if (kind === "error") throw new Error(payload);
         if (kind === "done") return;
         if (kind === "delta" && typeof payload === "string") onEvent(kind, payload);
-        else if (kind === "sources" && Array.isArray(payload) &&
-          payload.every(source => typeof source === "string")) onEvent(kind, payload);
+        else if (
+          kind === "sources" &&
+          Array.isArray(payload) &&
+          payload.every((source) => typeof source === "string")
+        )
+          onEvent(kind, payload);
         else throw new Error("Unexpected assistant response.");
       }
     }

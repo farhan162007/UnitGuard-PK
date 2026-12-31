@@ -1,0 +1,147 @@
+{
+  "distribution": [
+    [
+      "Lower quartile",
+      6.93
+    ],
+    [
+      "Median",
+      12.3
+    ],
+    [
+      "Household mean",
+      17.34
+    ],
+    [
+      "Daily mean",
+      17.94
+    ],
+    [
+      "Upper quartile",
+      23.88
+    ]
+  ],
+  "maximum": 167.48,
+  "standardDeviation": 16.42,
+  "audit": [
+    [
+      "All days",
+      21500
+    ],
+    [
+      "Complete",
+      18912
+    ],
+    [
+      "Eligible",
+      18578
+    ]
+  ],
+  "weatherDays": 3114,
+  "missingFeatures": 7,
+  "zeroDays": 334,
+  "noAC": 6.09,
+  "channels": 99,
+  "combined": 9,
+  "channelHomes": 43,
+  "completeHomes": 42,
+  "acRecords": [
+    [
+      "All AC days",
+      36199
+    ],
+    [
+      "Complete",
+      31241
+    ],
+    [
+      "Quality checked",
+      31234
+    ],
+    [
+      "Model ready",
+      28740
+    ]
+  ],
+  "acUsage": [
+    [
+      "Median",
+      0.1255
+    ],
+    [
+      "Mean",
+      2.6854
+    ]
+  ],
+  "acZeros": 15,
+  "billingModel": [
+    [
+      "Daily Average Baseline",
+      86.1594,
+      157.0483,
+      0.8562
+    ],
+    [
+      "Linear Regression",
+      87.5532,
+      152.6761,
+      0.8641
+    ],
+    [
+      "Random Forest",
+      119.1343,
+      227.296,
+      0.6989
+    ],
+    [
+      "Gradient Boosting",
+      108.1941,
+      216.2723,
+      0.7274
+    ],
+    [
+      "Improved Linear Regression",
+      85.186,
+      150.9774,
+      0.8671
+    ]
+  ],
+  "acModel": [
+    [
+      "Previous Day",
+      1.8787,
+      3.607,
+      0.7354
+    ],
+    [
+      "Linear Regression",
+      2.0123,
+      3.5192,
+      0.7482
+    ],
+    [
+      "Improved Linear Regression",
+      2.0338,
+      3.568,
+      0.7411
+    ],
+    [
+      "Gradient Boosting",
+      2.2448,
+      3.7743,
+      0.7103
+    ],
+    [
+      "Previous Week",
+      2.2616,
+      4.1286,
+      0.6534
+    ],
+    [
+      "Random Forest",
+      2.3644,
+      3.8479,
+      0.6989
+    ]
+  ]
+}

@@ -1,76 +1,78 @@
-
-import {
-  Database, Brain, Calculator, Bot,
-  Code, ExternalLink, Users
-} from "lucide-react";
+import { Database, Brain, Calculator, Bot, ExternalLink, Users } from "lucide-react";
 
 const features = [
   {
     title: "Data Science",
     icon: Database,
-    text: "Household energy data cleaning, analysis and visualization."
+    text: "Household energy data cleaning, analysis and visualization.",
   },
   {
     title: "Machine Learning",
     icon: Brain,
-    text: "Evaluated billing-cycle and historical AC prediction models."
+    text: "Evaluated billing-cycle and historical AC prediction models.",
   },
   {
     title: "Smart Optimization",
     icon: Calculator,
-    text: "Constrained appliance usage recommendations using SciPy."
+    text: "Constrained appliance usage recommendations using SciPy.",
   },
   {
     title: "RAG Assistant",
     icon: Bot,
-    text: "Knowledge-based answers using semantic document retrieval."
-  }
+    text: "Knowledge-based answers using TF-IDF document retrieval.",
+  },
 ];
 
 const technologies = [
-  "Python", "Pandas", "NumPy", "Matplotlib",
-  "Seaborn", "Scikit-learn", "SciPy", "FastAPI",
-  "React", "Vite", "Recharts", "LangChain",
-  "FAISS", "Sentence Transformers", "GroqCloud",
-  "Pytest", "Git", "GitHub"
+  "Python",
+  "Pandas",
+  "NumPy",
+  "Matplotlib",
+  "Seaborn",
+  "Scikit-learn",
+  "SciPy",
+  "FastAPI",
+  "React",
+  "Vite",
+  "Recharts",
+  "LangChain",
+  "FAISS",
+  "TF-IDF",
+  "GroqCloud",
+  "Pytest",
+  "Git",
+  "GitHub",
 ];
 
 function About() {
   return (
     <>
-      <section className="hero">
+      <section className="landscape">
         <div>
           <span className="eyebrow">INTRODUCTION TO DATA SCIENCE</span>
           <h2>About UnitGuard PK</h2>
-          <p>
-            Intelligent Electricity Consumption and
-            Budget Optimization System.
-          </p>
-        </div>
-
-        <div className="hero-art">
-          <Code size={100} strokeWidth={1.2} />
+          <p>Intelligent Electricity Consumption and Budget Optimization System.</p>
         </div>
       </section>
 
       <section className="card">
         <h3>Our Purpose</h3>
         <p>
-          UnitGuard PK is an academic data science project
-          designed to help Pakistani households understand
-          their electricity consumption and manage unit targets.
+          UnitGuard PK is an academic data science project designed to help Pakistani households
+          understand their electricity consumption and manage unit targets.
         </p>
         <p>
-          It combines mathematical calculations, machine learning,
-          appliance optimization and knowledge-based AI in a
-          single electricity management application.
+          It combines mathematical calculations, machine learning, appliance optimization and
+          knowledge-based AI in a single electricity management application.
         </p>
       </section>
 
-      <div className="dashboard-grid">
+      <div className="features">
         {features.map(({ title, icon: Icon, text }) => (
           <section className="card feature-card" key={title}>
-            <div className="stat-icon"><Icon size={23} /></div>
+            <div className="stat-icon">
+              <Icon size={23} />
+            </div>
             <h3>{title}</h3>
             <p>{text}</p>
           </section>
@@ -80,7 +82,7 @@ function About() {
       <section className="card">
         <h3>Technology Stack</h3>
         <div className="technology-list">
-          {technologies.map(name => (
+          {technologies.map((name) => (
             <span key={name}>{name}</span>
           ))}
         </div>
@@ -95,8 +97,8 @@ function About() {
             <h4>Teammate A</h4>
             <strong>Data Science and Machine Learning</strong>
             <p>
-              Data preprocessing, EDA, model training,
-              evaluation, prediction APIs and RAG development.
+              Data preprocessing, EDA, model training, evaluation, prediction APIs and RAG
+              development.
             </p>
           </div>
 
@@ -105,16 +107,14 @@ function About() {
             <h4>Teammate B</h4>
             <strong>Application and Optimization</strong>
             <p>
-              Appliance references, budget assessment,
-              constrained optimization, API integration
-              and frontend development.
+              Appliance references, budget assessment, constrained optimization, API integration and
+              frontend development.
             </p>
           </div>
         </div>
 
         <p className="description">
-          Both teammates contribute to testing,
-          documentation, integration and deployment.
+          Both teammates contribute to testing, documentation, integration and deployment.
         </p>
       </section>
 
@@ -142,8 +142,8 @@ function About() {
         </p>
 
         <p className="description">
-          The project uses attributed appliance reference values.
-          Redistribution permission has not been independently confirmed.
+          The project uses attributed appliance reference values. Redistribution permission has not
+          been independently confirmed.
         </p>
       </section>
 

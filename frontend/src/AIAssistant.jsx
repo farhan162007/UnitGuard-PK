@@ -7,7 +7,7 @@ const suggestions = [
   "How can I stay within my electricity target?",
   "How does UnitGuard protect essential appliances?",
   "How does the AC prediction model work?",
-  "Which city had the highest average consumption?"
+  "Which city had the highest average consumption?",
 ];
 
 const Answer = memo(function Answer({ item }) {
@@ -18,9 +18,11 @@ const Answer = memo(function Answer({ item }) {
       <Markdown skipHtml disallowedElements={["img", "a"]} unwrapDisallowed>
         {item.text}
       </Markdown>
-      {item.sources.length > 0 && <div className="sources">
-        <BookOpen size={16}/> Retrieved from {item.sources.join(" · ")}
-      </div>}
+      {item.sources.length > 0 && (
+        <div className="sources">
+          <BookOpen size={16} /> Retrieved from {item.sources.join(" · ")}
+        </div>
+      )}
       <small role="status" className={item.error ? "error" : ""}>
         {item.error || item.status}
       </small>
@@ -48,15 +50,21 @@ export default function AIAssistant() {
     const controller = new AbortController();
     active.current = controller;
     follow.current = true;
-    setQuestion("");
-    const item = { question: clean, text: "", sources: [], busy: true, status: "Looking up sources…" };
+    if (input === question) setQuestion("");
+    const item = {
+      question: clean,
+      text: "",
+      sources: [],
+      busy: true,
+      status: "Looking up sources…",
+    };
     const initial = { ...item };
-    setMessages(old => [...old, initial]);
+    setMessages((old) => [...old, initial]);
     let timer;
     function publish() {
       timer = null;
       const snapshot = { ...item };
-      setMessages(old => [...old.slice(0, -1), snapshot]);
+      setMessages((old) => [...old.slice(0, -1), snapshot]);
     }
     try {
       await streamAnswer(clean, controller.signal, (kind, payload) => {
@@ -67,8 +75,11 @@ export default function AIAssistant() {
       });
       item.status = "Complete";
     } catch (error) {
-      item.error = controller.signal.aborted ? "Stopped by you." :
-        error instanceof TypeError ? "Connection lost. Please retry." : error.message;
+      item.error = controller.signal.aborted
+        ? "Stopped by you."
+        : error instanceof TypeError
+          ? "Connection lost. Please retry."
+          : error.message;
       if (item.text) item.error += " Answer is partial.";
     } finally {
       clearTimeout(timer);
@@ -78,47 +89,86 @@ export default function AIAssistant() {
     }
   }
 
-  return <>
-    <section className="page-intro">
-      <span className="eyebrow">Project knowledge base</span>
-      <h2>AI Assistant</h2>
-      <p>Ask about electricity use, savings or the research. Include all details in each question.</p>
-    </section>
-    <section className="card chat">
-      {last ? <>
-        <button className="quiet" disabled={loading} onClick={() => setMessages([])}>
-          <Trash2 size={16}/> Clear conversation
-        </button>
-        <div className="conversation" tabIndex={0} ref={log} onScroll={({currentTarget: box}) => {
-          follow.current = box.scrollHeight - box.clientHeight - box.scrollTop < 60;
-        }}>
-          {messages.map((item, i) => <Answer key={i} item={item}/>)}
-        </div>
-        {last.error && <button className="quiet" onClick={() => ask(last.question)}>
-          <RotateCcw size={16}/> Retry
-        </button>}
-      </> : <>
-        <h3>Start with a question</h3>
-        <div className="form-grid">
-          {suggestions.map(text => <button className="quiet" key={text} onClick={() => ask(text)}>{text}</button>)}
-        </div>
-      </>}
-      <form onSubmit={e => {e.preventDefault(); ask(question);}}>
-        <textarea aria-label="Question" placeholder="Ask UnitGuard…" rows={3} maxLength={500}
-          value={question} onChange={e => setQuestion(e.target.value)}
-          onKeyDown={e => {
-            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              ask(question);
-            }
-          }}/>
-        <div className="row">
-          <small>{question.length}/500 · Check AI answers against sources.</small>
-          {loading ? <button key="stop" type="button" onClick={() => active.current?.abort()}>
-            <Square size={15}/> Stop
-          </button> : <button key="send" disabled={!question.trim()}><Send size={16}/> Send</button>}
-        </div>
-      </form>
-    </section>
-  </>;
+  return (
+    <>
+      <section className="page-intro">
+        <span className="eyebrow">Project knowledge base</span>
+        <h2>AI Assistant</h2>
+        <p>
+          Ask about electricity use, savings or the research. Each question goes to Groq separately.
+          Leave out personal details.
+        </p>
+      </section>
+      <section className="card chat">
+        {last ? (
+          <>
+            <button className="quiet" disabled={loading} onClick={() => setMessages([])}>
+              <Trash2 size={16} /> Clear conversation
+            </button>
+            <div
+              className="conversation"
+              tabIndex={0}
+              ref={log}
+              onScroll={({ currentTarget: box }) => {
+                follow.current = box.scrollHeight - box.clientHeight - box.scrollTop < 60;
+              }}
+            >
+              {messages.map((item, i) => (
+                <Answer key={i} item={item} />
+              ))}
+            </div>
+            {last.error && (
+              <button className="quiet" onClick={() => ask(last.question)}>
+                <RotateCcw size={16} /> Retry
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <h3>Start with a question</h3>
+            <div className="form-grid">
+              {suggestions.map((text) => (
+                <button className="quiet" key={text} onClick={() => ask(text)}>
+                  {text}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(question);
+          }}
+        >
+          <textarea
+            aria-label="Question"
+            placeholder="Ask UnitGuard…"
+            rows={3}
+            maxLength={500}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                ask(question);
+              }
+            }}
+          />
+          <div className="row">
+            <small>{question.length}/500 · Check AI answers against sources.</small>
+            {loading ? (
+              <button key="stop" type="button" onClick={() => active.current?.abort()}>
+                <Square size={15} /> Stop
+              </button>
+            ) : (
+              <button key="send" disabled={!question.trim()}>
+                <Send size={16} /> Send
+              </button>
+            )}
+          </div>
+        </form>
+      </section>
+    </>
+  );
 }

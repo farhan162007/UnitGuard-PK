@@ -1,14 +1,11 @@
-import {
-  BarChart, Bar, XAxis, YAxis,
-  Tooltip, ResponsiveContainer, Cell
-} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 
 function PlanReport({ plan }) {
   const budget = plan.budget_assessment;
 
   if (!plan.plan_required) {
     return (
-      <div className="plan-report">
+      <div className="plan-report" role="status">
         <h3>Optimization Report</h3>
         <p>No optimization plan is required.</p>
       </div>
@@ -19,18 +16,18 @@ function PlanReport({ plan }) {
     {
       name: "Original",
       units: plan.planning_projected_units,
-      color: "#dc6a6a"
+      color: "#bb5137",
     },
     {
       name: "Target",
       units: budget.target_units,
-      color: "#94a3b8"
+      color: "#507493",
     },
     {
       name: "Optimized",
       units: plan.revised_final_units,
-      color: "#16805b"
-    }
+      color: "#327c60",
+    },
   ];
 
   function format(value) {
@@ -38,14 +35,12 @@ function PlanReport({ plan }) {
   }
 
   return (
-    <div className="plan-report">
+    <div className="plan-report" role="status">
       <h3>Optimization Report</h3>
 
       <p>
         <strong>Strategy: </strong>
-        {plan.strategy === "balanced"
-          ? "Balanced Reduction"
-          : "Minimum Hours Reduction"}
+        {plan.strategy === "balanced" ? "Balanced Reduction" : "Minimum Hours Reduction"}
       </p>
 
       <p className={`signal ${plan.target_met ? "green" : "red"}`}>
@@ -56,40 +51,37 @@ function PlanReport({ plan }) {
 
       <div className="form-grid">
         <div className="metric">
-          Original Projection
-          <strong>
-            {format(plan.planning_projected_units)} kWh
-          </strong>
+          Planning projection
+          <strong>{format(plan.planning_projected_units)} kWh</strong>
         </div>
 
         <div className="metric">
           Revised Projection
-          <strong>
-            {format(plan.revised_final_units)} kWh
-          </strong>
+          <strong>{format(plan.revised_final_units)} kWh</strong>
         </div>
 
         <div className="metric">
           Daily Savings
-          <strong>
-            {format(plan.total_daily_savings)} kWh
-          </strong>
+          <strong>{format(plan.total_daily_savings)} kWh</strong>
         </div>
 
         <div className="metric">
           Total Remaining Savings
-          <strong>
-            {format(plan.total_remaining_savings)} kWh
-          </strong>
+          <strong>{format(plan.total_remaining_savings)} kWh</strong>
         </div>
       </div>
 
-      <p>
-        Remaining excess:
-        {" "}
-        {format(plan.final_excess_units)} kWh
-      </p>
+      <p>Remaining excess: {format(plan.final_excess_units)} kWh</p>
 
+      <p>
+        Revised daily use · {format(plan.revised_daily_units)} kWh. Protected use includes{" "}
+        {format(plan.unaccounted_daily_units)} kWh/day outside your list.
+      </p>
+      {plan.selection_exceeds_average && (
+        <p className="insight-note">
+          Your appliances exceed your past average, so this plan starts from their higher estimate.
+        </p>
+      )}
       <h4>Consumption Comparison (kWh)</h4>
 
       <ResponsiveContainer width="100%" height={280}>
@@ -97,8 +89,8 @@ function PlanReport({ plan }) {
           <XAxis dataKey="name" />
           <YAxis />
           <Tooltip />
-          <Bar dataKey="units" name="Consumption (kWh)">
-            {chartData.map(item => (
+          <Bar isAnimationActive={false} dataKey="units" name="Consumption (kWh)">
+            {chartData.map((item) => (
               <Cell key={item.name} fill={item.color} />
             ))}
           </Bar>
@@ -112,17 +104,9 @@ function PlanReport({ plan }) {
           <div>
             <strong>{item.appliance_name}</strong>
 
-            <p>
-              {item.essential
-                ? "Essential - Protected"
-                : "Flexible Appliance"}
-            </p>
+            <p>{item.essential ? "Essential - Protected" : "Flexible Appliance"}</p>
 
-            <p>
-              Daily savings:
-              {" "}
-              {format(item.daily_savings)} kWh
-            </p>
+            <p>Daily savings: {format(item.daily_savings)} kWh</p>
           </div>
 
           <strong>
@@ -136,8 +120,7 @@ function PlanReport({ plan }) {
       <p>{plan.message}</p>
 
       <p className="description">
-        Estimates assume constant appliance power.
-        Actual electricity consumption may vary.
+        Estimates assume constant appliance power. Actual electricity consumption may vary.
       </p>
     </div>
   );

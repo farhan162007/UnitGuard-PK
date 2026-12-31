@@ -75,3 +75,5 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 .env
+# Optional local research aggregates
+frontend/src/data/localResearch.json
