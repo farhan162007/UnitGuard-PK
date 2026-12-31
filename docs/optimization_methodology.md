@@ -1,8 +1,8 @@
-\# Dual-Strategy Appliance Optimization
+# Dual-Strategy Appliance Optimization
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -10,9 +10,9 @@ UnitGuard PK provides two appliance optimization strategies to help users achiev
 
 
 
-\- Balanced Reduction
+- Balanced Reduction
 
-\- Minimum Hours Reduction
+- Minimum Hours Reduction
 
 
 
@@ -20,7 +20,7 @@ Both strategies use mathematical calculations rather than machine learning.
 
 
 
-\## Common Calculations
+## Common Calculations
 
 
 
@@ -36,13 +36,13 @@ Where:
 
 
 
-\- P = appliance power in watts.
+- P = appliance power in watts.
 
-\- Q = appliance quantity.
+- Q = appliance quantity.
 
-\- H = daily operating hours.
+- H = daily operating hours.
 
-\- E = daily electricity consumption in kWh.
+- E = daily electricity consumption in kWh.
 
 
 
@@ -74,7 +74,7 @@ The achievable savings are the smaller value between required savings and maximu
 
 
 
-\## Strategy 1: Balanced Reduction
+## Strategy 1: Balanced Reduction
 
 
 
@@ -118,7 +118,7 @@ Balanced Reduction is the default strategy in the website interface.
 
 
 
-\## Strategy 2: Minimum Hours Reduction
+## Strategy 2: Minimum Hours Reduction
 
 
 
@@ -166,7 +166,7 @@ Minimum Hours Reduction remains the default for API requests that do not specify
 
 
 
-\## Independent Mathematical Verification
+## Independent Mathematical Verification
 
 
 
@@ -179,13 +179,9 @@ The required daily savings were set to 3 kWh.
 
 
 | Appliance | Power (W) | Current Hours | Minimum Hours | Maximum Savings (kWh) |
-
 |---|---:|---:|---:|---:|
-
 | AC | 1200 | 5 | 2 | 3.6 |
-
 | Fan | 100 | 10 | 2 | 0.8 |
-
 | TV | 200 | 5 | 1 | 0.8 |
 
 
@@ -198,18 +194,14 @@ Reduction ratio = 3 / 5.2 = 0.576923.
 
 
 
-\### Results
+### Results
 
 
 
 | Appliance | Balanced Recommended Hours | Minimum Hours Strategy |
-
 |---|---:|---:|
-
 | AC | 3.2692 | 2.5000 |
-
 | Fan | 5.3846 | 10.0000 |
-
 | TV | 2.6923 | 5.0000 |
 
 
@@ -222,29 +214,22 @@ The balanced strategy distributes reductions across all three flexible appliance
 
 
 
-\## Strategy Comparison
+## Strategy Comparison
 
 
 
 | Property | Balanced Reduction | Minimum Hours Reduction |
-
 |---|---|---|
-
 | Method | Proportional calculation | Linear programming |
-
 | Main objective | Distribute available flexibility proportionally | Minimize total reduction hours |
-
 | Essential appliance protection | Yes | Yes |
-
 | Minimum usage protection | Yes | Yes |
-
 | Maximum feasible savings | Same | Same |
-
 | Machine learning required | No | No |
 
 
 
-\## Infeasible Targets
+## Infeasible Targets
 
 
 
@@ -256,35 +241,35 @@ Previously consumed electricity cannot be reversed.
 
 
 
-\## Limitations
+## Limitations
 
 
 
-\- Appliance electricity consumption is estimated using constant power ratings.
+- Appliance electricity consumption is estimated using constant power ratings.
 
-\- Actual consumption may vary with appliance efficiency and operating conditions.
+- Actual consumption may vary with appliance efficiency and operating conditions.
 
-\- Balanced Reduction does not directly measure household comfort.
+- Balanced Reduction does not directly measure household comfort.
 
-\- Equal proportional reductions do not necessarily represent equal inconvenience.
+- Equal proportional reductions do not necessarily represent equal inconvenience.
 
-\- Minimum usage hours depend on user-provided preferences.
+- Minimum usage hours depend on user-provided preferences.
 
-\- Machine learning forecasts are separate from appliance optimization.
-
-
-
-\## Implementation
+- Machine learning forecasts are separate from appliance optimization.
 
 
 
-\- Optimization: `src/plan\_optimizer.py`
+## Implementation
 
-\- API integration: `app.py`
 
-\- Strategy selection: `frontend/src/PlanMaker.jsx`
 
-\- Optimization report: `frontend/src/PlanReport.jsx`
+- Optimization: `src/plan_optimizer.py`
 
-\- Automated testing: `tests/test\_dual\_optimization.py`
+- API integration: `app.py`
+
+- Strategy selection: `frontend/src/PlanMaker.jsx`
+
+- Optimization report: `frontend/src/PlanReport.jsx`
+
+- Automated testing: `tests/test_dual_optimization.py`
 
