@@ -1,3 +1,4 @@
+import math
 from scipy.optimize import linprog
 from src.appliance_manager import (
     validate_power,
@@ -37,7 +38,10 @@ def optimize_appliances(
                 "Minimum hours cannot exceed current hours."
             )
 
-        powers.append(power * quantity / 1000)
+        total_kw = power * quantity / 1000
+        if not math.isfinite(total_kw):
+            raise ValueError("Combined power is too large.")
+        powers.append(total_kw)
 
         max_reduction = 0 if essential else hours - minimum
         bounds.append((0, max_reduction))

@@ -107,3 +107,9 @@ The lightweight RAG implementation was successfully deployed on Render. Online t
 - Questions and retrieved context are transmitted to the external LLM provider.
 - Users should not submit sensitive personal information.
 - The assistant does not replace official electricity billing information or professional advice.
+
+## Progressive answers in the review branch
+
+Both endpoints reuse retrieval, the context-only instruction, model settings and filenames. The browser uses Fetch POST to read [SSE events](api_documentation.md#post-ragstream). FastAPI runs preparation in a worker thread before sending headers. LangChain streams Groq messages asynchronously. Only a nonempty response with provider finish reason `stop` completes successfully. Closing the iterator on cancellation releases the active generation path. A request already accepted by the provider may still count toward usage.
+
+React batches updates at approximately 60 ms, renders Markdown without raw HTML, remote images or active links, and follows output while the reader is near the bottom. A retry is a separate question. Retrieved files are context, not per-claim evidence. Live verification of these changes is pending. Earlier deployment checks cover the original implementation.

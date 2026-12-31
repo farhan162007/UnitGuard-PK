@@ -1,15 +1,40 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import PlanReport from "./PlanReport";
 
-function PlanMaker({ budget }) {
-  const [appliances, setAppliances] = useState([]);
-  const [category, setCategory] = useState("");
-  const [id, setId] = useState("");
-  const [hours, setHours] = useState("");
-  const [quantity, setQuantity] = useState("1");
-  const [watts, setWatts] = useState("");
-  const [minimum, setMinimum] = useState("0");
-  const [essential, setEssential] = useState(false);
+import { Minus, Plus, Trash2, CircleCheck, TriangleAlert } from "lucide-react";
+import ApplianceIcon from "./ApplianceIcon";
+import ApplianceEditor from "./ApplianceEditor";
+import { validQuantity, requestRow, preview, dailyUnits } from "./planner";
+import { postAPI } from "./api";
+const fmt = (n) => Number(n.toFixed(2));
+export default function Planner({ result, active, openPage }) {
+  return (
+    <>
+      <section className="page-intro">
+        <h2>Make a savings plan</h2>
+        <p>Keep essentials running. Reduce flexible usage.</p>
+      </section>
+      {result?.show_plan_maker ? (
+        <PlanMaker result={result} active={active} />
+      ) : (
+        <section className="card">
+          <h3>{result?.signal === "Green" ? "Within target" : "Check your billing details"}</h3>
+          <p>
+            {result?.message} The optimizer is available during an active cycle with a forecast
+            above target.
+          </p>
+          <button onClick={() => openPage("Dashboard")}>Return to Dashboard</button>
+        </section>
+      )}
+    </>
+  );
+}
+function PlanMaker({ result, active }) {
+  const nextId = useRef(1);
+  const [editing, setEditing] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  const { target_units, consumed_units, billing_days, days_passed, projected_units } = result;
+  const [appliances, setAppliances] = useState(null);
   const [selected, setSelected] = useState([]);
   const [plan, setPlan] = useState(null);
   const [message, setMessage] = useState("");
@@ -17,99 +42,71 @@ function PlanMaker({ budget }) {
   const [strategy, setStrategy] = useState("balanced");
 
   useEffect(() => {
-    fetch("/api/appliances")
-      .then(response => {
+    const controller = new AbortController();
+    fetch("/api/appliances", { signal: controller.signal })
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load appliances.");
         }
         return response.json();
       })
-      .then(data => setAppliances(data.appliances))
-      .catch(error => setMessage(error.message));
-  }, []);
+      .then((data) => {
+        setAppliances(data.appliances);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAppliances([]);
+      });
+    return () => controller.abort();
+  }, [attempt]);
 
-  const categories = [
-    ...new Set(appliances.map(item => item.category))
-  ].sort();
-
-  const filtered = appliances.filter(
-    item => item.category === category
-  );
-
-  function addAppliance(event) {
-    event.preventDefault();
-    setMessage("");
+  function update(rows) {
+    setSelected(rows);
     setPlan(null);
-
-    if (!essential && Number(minimum) > Number(hours)) {
-      setMessage("Minimum hours cannot exceed usage hours.");
-      return;
-    }
-
-    const appliance = appliances.find(
-      item => item.appliance_id === id
+    setMessage("");
+  }
+  function save(item) {
+    const row = { ...item, rowId: editing === "new" ? nextId.current : editing };
+    const rows =
+      editing === "new" ? [...selected, row] : selected.map((a) => (a.rowId === editing ? row : a));
+    if (!preview(rows, result))
+      return "Check quantities and power. The estimate is outside the supported range.";
+    if (editing === "new") nextId.current++;
+    update(rows);
+    setEditing(null);
+  }
+  function change(rowId, patch) {
+    // A manual adjustment to a recommendation should keep the other displayed hours.
+    const rows =
+      plan && patch.planned != null && patch.essential == null
+        ? selected.map((row, index) => ({
+            ...row,
+            planned: plan.appliances[index].recommended_hours,
+          }))
+        : selected;
+    update(rows.map((a) => (a.rowId === rowId ? { ...a, ...patch } : a)));
+  }
+  function editor(item) {
+    return (
+      <ApplianceEditor
+        appliances={appliances}
+        item={item}
+        onSave={save}
+        cancel={() => setEditing(null)}
+      />
     );
-
-    if (!appliance) {
-      setMessage("Please select an appliance.");
-      return;
-    }
-
-    const item = {
-      appliance_id: id,
-      appliance_name: appliance.appliance_name,
-      hours: Number(hours),
-      quantity: Number(quantity),
-      custom_watts: watts === "" ? null : Number(watts),
-      essential: essential,
-      min_hours: essential ? Number(hours) : Number(minimum),
-      power_watts: watts === ""
-        ? appliance.power_watts
-        : Number(watts)
-    };
-
-    setSelected([...selected, item]);
-    setHours("");
-    setWatts("");
-    setMinimum("0");
-    setQuantity("1");
-    setEssential(false);
   }
-
-  function removeAppliance(index) {
-    setSelected(selected.filter((_, i) => i !== index));
-    setPlan(null);
-    setMessage("");
-  }
-
   async function generatePlan() {
     setLoading(true);
     setMessage("");
-    setPlan(null);
-
     try {
-      const response = await fetch("/api/plan/optimize", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          ...budget,
-          selected_appliances: selected,
-          strategy: strategy
-        })
+      const output = await postAPI("/plan/optimize", {
+        target_units,
+        consumed_units,
+        days_passed,
+        billing_days,
+        strategy,
+        selected_appliances: selected.map(requestRow),
       });
-
-      const output = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          typeof output.detail === "string"
-            ? output.detail
-            : "Unable to generate plan."
-        );
-      }
-
       setPlan(output);
     } catch (error) {
       setMessage(error.message);
@@ -118,181 +115,341 @@ function PlanMaker({ budget }) {
     }
   }
 
+  const estimate = preview(selected, result);
+  const before = plan?.planning_projected_units ?? estimate?.before;
+  const savings = plan?.total_remaining_savings ?? estimate?.savings;
+  const after = plan?.revised_final_units ?? estimate?.after;
+  const met = plan?.target_met ?? (result.target_achievable && after <= target_units + 1e-6);
   return (
-    <section className="card">
-      <h3>Smart Usage Plan</h3>
-
-      <form onSubmit={addAppliance}>
-        <div className="form-grid">
-          <label>
-            Category
-            <select
-              value={category}
-              onChange={e => {
-                setCategory(e.target.value);
-                setId("");
-              }}
-              required
-            >
-              <option value="">Select category</option>
-              {categories.map(name => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Appliance
-            <select
-              value={id}
-              onChange={e => setId(e.target.value)}
-              required
-            >
-              <option value="">Select appliance</option>
-              {filtered.map(item => (
-                <option
-                  key={item.appliance_id}
-                  value={item.appliance_id}
-                >
-                  {item.appliance_name} ({item.power_watts} W)
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Daily Usage Hours
-            <input
-              type="number"
-              min="0"
-              max="24"
-              step="any"
-              value={hours}
-              onChange={e => setHours(e.target.value)}
-              required
-            />
-          </label>
-
-          <label>
-            Quantity
-            <input
-              type="number"
-              min="1"
-              step="1"
-              value={quantity}
-              onChange={e => setQuantity(e.target.value)}
-              required
-            />
-          </label>
-
-          <label>
-            Custom Wattage (Optional)
-            <input
-              type="number"
-              min="0.01"
-              step="any"
-              value={watts}
-              onChange={e => setWatts(e.target.value)}
-            />
-          </label>
-
-          <label>
-            Minimum Usage Hours
-            <input
-              type="number"
-              min="0"
-              max="24"
-              step="any"
-              value={minimum}
-              onChange={e => setMinimum(e.target.value)}
-              disabled={essential}
-              required
-            />
-          </label>
-        </div>
-
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={essential}
-            onChange={e => setEssential(e.target.checked)}
-          />
-          Essential appliance
-        </label>
-
-        <button type="submit" disabled={loading}>
-          Add Appliance
-        </button>
-      </form>
-
-      {selected.map((item, index) => (
-        <div className="appliance-row" key={index}>
-          <div>
-            <strong>{item.appliance_name}</strong>
-            <p>
-              {item.hours} hours | Quantity: {item.quantity}
-              {" | "}
-              {item.essential ? "Essential" : "Flexible"}
-            </p>
-            <p>
-              {(item.power_watts * item.hours *
-                item.quantity / 1000).toFixed(2)} kWh/day
-            </p>
+    <>
+      <section className="card strip">
+        {[
+          ["Forecast", projected_units],
+          ["Target", target_units],
+          ["Required savings", result.projected_excess],
+        ].map(([name, value]) => (
+          <div key={name}>
+            {name}
+            <strong>{fmt(value)} kWh</strong>
           </div>
-
-          <button
-            type="button"
-            className="remove-button"
-            disabled={loading}
-            onClick={() => removeAppliance(index)}
-          >
-            Remove
+        ))}
+      </section>
+      <div className="planner">
+        <section className="card">
+          <div className="row">
+            <h3>Appliance usage plan</h3>
+            <p>Set daily usage hours for each appliance.</p>
+          </div>
+          <fieldset disabled={loading}>
+            {!appliances ? (
+              <p role="status">Loading appliance specifications…</p>
+            ) : !appliances.length ? (
+              <p role="alert">
+                Unable to load appliances.{" "}
+                <button
+                  onClick={() => {
+                    setAppliances(null);
+                    setAttempt(attempt + 1);
+                  }}
+                >
+                  Retry
+                </button>
+              </p>
+            ) : !selected.length && editing === null ? (
+              <div className="empty-plan">
+                <h4>No appliances added</h4>
+                <p>Add the devices you use to estimate daily consumption and plan savings.</p>
+              </div>
+            ) : null}
+            {selected.length > 0 && (
+              <div className="appliances headings">
+                <span>Appliance</span>
+                <span>Watts each</span>
+                <span>Quantity</span>
+                <span>
+                  Current
+                  <br />
+                  daily hours
+                </span>
+                <span>
+                  {plan ? "Suggested" : "Planned"}
+                  <br />
+                  daily hours
+                </span>
+                <span>
+                  Essential
+                  <br />
+                  lock
+                </span>
+                <span />
+              </div>
+            )}
+            {selected.map((a, i) => {
+              const id = a.rowId;
+              if (editing === id) return <div key={id}>{editor(a)}</div>;
+              const recommended = plan?.appliances[i]?.recommended_hours;
+              const planned = recommended ?? a.planned;
+              const setHours = (value) =>
+                change(id, { planned: Math.max(a.min_hours, Math.min(a.hours, Number(value))) });
+              const qty = Number(a.quantity);
+              return (
+                <fieldset className="appliances" key={id} disabled={editing !== null}>
+                  <button
+                    className="text-button"
+                    onClick={() => setEditing(id)}
+                    title="Edit appliance"
+                  >
+                    <ApplianceIcon item={a} />
+                    <span>
+                      {a.appliance_name}
+                      <small>Edit</small>
+                    </span>
+                  </button>
+                  <span>
+                    {a.power_watts} W<small>{a.custom_watts ? "Custom" : "Each"}</small>
+                  </span>
+                  <div className="quantity">
+                    <small>Quantity</small>
+                    <div>
+                      <button
+                        className="text-button"
+                        aria-label={"Decrease quantity of " + a.appliance_name}
+                        disabled={qty <= 1}
+                        onClick={() => change(id, { quantity: qty - 1 })}
+                      >
+                        <Minus size={15} />
+                      </button>
+                      <input
+                        aria-label={a.appliance_name + " quantity"}
+                        type="number"
+                        min="1"
+                        max={Number.MAX_SAFE_INTEGER}
+                        step="1"
+                        required
+                        value={a.quantity}
+                        aria-invalid={!validQuantity(a.quantity)}
+                        onChange={(e) => change(id, { quantity: e.target.value })}
+                      />
+                      <button
+                        className="text-button"
+                        aria-label={"Increase quantity of " + a.appliance_name}
+                        disabled={qty >= Number.MAX_SAFE_INTEGER}
+                        onClick={() => change(id, { quantity: qty + 1 })}
+                      >
+                        <Plus size={15} />
+                      </button>
+                    </div>
+                  </div>
+                  <span>
+                    <small className="mobile-only">Current</small>
+                    {a.hours} h
+                    {a.min_hours > 0 && !a.essential && <small>Min {a.min_hours} h</small>}
+                  </span>
+                  <fieldset disabled={a.essential} className="hours">
+                    <small className="mobile-only">{plan ? "Suggested" : "Planned"} hours</small>
+                    <div>
+                      <button
+                        className="text-button"
+                        aria-label={"Decrease " + a.appliance_name}
+                        onClick={() => setHours(planned - 1)}
+                      >
+                        <Minus />
+                      </button>
+                      <input
+                        type="number"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") e.currentTarget.blur();
+                        }}
+                        aria-label={a.appliance_name + " planned hours"}
+                        min={a.min_hours}
+                        max={a.hours}
+                        step="any"
+                        key={planned}
+                        defaultValue={fmt(planned)}
+                        onBlur={(e) => {
+                          const n = Math.max(
+                            a.min_hours,
+                            Math.min(a.hours, Number(e.target.value)),
+                          );
+                          e.target.value = fmt(n);
+                          if (n !== fmt(planned)) setHours(n);
+                        }}
+                      />
+                      <button
+                        className="text-button"
+                        aria-label={"Increase " + a.appliance_name}
+                        onClick={() => setHours(planned + 1)}
+                      >
+                        <Plus />
+                      </button>
+                    </div>
+                    <input
+                      type="range"
+                      style={{
+                        "--position":
+                          (a.hours === a.min_hours
+                            ? 100
+                            : (100 * (planned - a.min_hours)) / (a.hours - a.min_hours)) + "%",
+                      }}
+                      aria-label={a.appliance_name + " hours slider"}
+                      min={a.min_hours}
+                      max={a.hours}
+                      step="any"
+                      value={planned}
+                      onChange={(e) => setHours(Number(e.target.valueAsNumber.toFixed(2)))}
+                    />
+                  </fieldset>
+                  <label>
+                    <input
+                      type="checkbox"
+                      aria-label={"Lock " + a.appliance_name}
+                      checked={a.essential}
+                      onChange={() => change(id, { essential: !a.essential, planned: a.hours })}
+                    />{" "}
+                    <span>Essential</span>
+                  </label>
+                  <button
+                    className="text-button trash"
+                    aria-label={"Remove " + a.appliance_name}
+                    onClick={() => update(selected.filter((row) => row.rowId !== id))}
+                  >
+                    <Trash2 />
+                  </button>
+                </fieldset>
+              );
+            })}
+            {editing === "new" && editor(null)}
+            {editing === null && appliances?.length > 0 && (
+              <div className="row add">
+                <button className="quiet" onClick={() => setEditing("new")}>
+                  <Plus size={17} />
+                  Add appliance
+                </button>
+                {selected.length > 0 && <small>Power is per device. Select a name to edit.</small>}
+              </div>
+            )}
+            {selected.length > 0 && !estimate && (
+              <p role="alert" className="error">
+                Enter a positive whole quantity and check the power range.
+              </p>
+            )}
+          </fieldset>
+        </section>
+        <section className="card savings">
+          <h3>Plan &amp; savings</h3>
+          {estimate && !plan && (
+            <small>Manual preview · Generate a plan for recommendations.</small>
+          )}
+          {estimate ? (
+            <>
+              <div className="bars">
+                {[
+                  ["Before (forecast)", before],
+                  ["After (revised)", after],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <span>{label}</span>
+                    <i style={{ width: (100 * value) / (before || 1) + "%" }} />
+                    {fmt(value)} kWh
+                  </div>
+                ))}
+              </div>
+              <div className="totals">
+                <div>
+                  Revised forecast<strong>{fmt(after)} kWh</strong>
+                </div>
+                <div>
+                  Estimated savings<strong>{fmt(savings)} kWh</strong>
+                </div>
+              </div>
+              <div className="row outcome" role="status">
+                {met ? <CircleCheck /> : <TriangleAlert />}
+                {met ? "Within target" : "Above target"}
+                <small>Target: {target_units} kWh</small>
+              </div>
+              {before > projected_units + 1e-6 && (
+                <p>
+                  Appliance use exceeds your past average. The plan starts at {fmt(before)} kWh.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="no-estimate">
+              Add an appliance with a valid quantity to see your savings estimate.
+            </p>
+          )}
+          <fieldset disabled={loading || editing !== null}>
+            <legend>Strategy</legend>
+            {[
+              [
+                "balanced",
+                "Balanced (recommended)",
+                "Spread reductions across flexible appliances.",
+              ],
+              [
+                "minimum_hours",
+                "Minimum-hours",
+                "Minimize hours cut by reducing high-power use first.",
+              ],
+            ].map(([value, label, help]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="strategy"
+                  checked={strategy === value}
+                  onChange={() => {
+                    setStrategy(value);
+                    setPlan(null);
+                  }}
+                />
+                <span>
+                  {label}
+                  <small>{help}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <button disabled={loading || !estimate || editing !== null} onClick={generatePlan}>
+            {loading ? "Generating…" : "Generate plan"}
           </button>
-        </div>
-      ))}
-
-      <div className="form-grid">
-        <label>
-          Optimization Strategy
-          <select
-            value={strategy}
-            disabled={loading}
-            onChange={e => {
-              setStrategy(e.target.value);
-              setPlan(null);
-              setMessage("");
-            }}
-          >
-            <option value="balanced">
-              Balanced Reduction (Recommended)
-            </option>
-
-            <option value="minimum_hours">
-              Minimum Hours Reduction
-            </option>
-          </select>
-        </label>
+          {message && (
+            <p className="error" role="alert">
+              {message}
+            </p>
+          )}
+        </section>
       </div>
-
-      <p className="description">
-        {strategy === "balanced"
-          ? "Distributes reductions proportionally across flexible appliances."
-          : "Prioritizes higher-power appliances to minimize total reduction hours."}
-      </p>
-
-      <button
-        type="button"
-        disabled={selected.length === 0 || loading}
-        onClick={generatePlan}
-      >
-        {loading ? "Generating..." : "Generate Plan"}
-      </button>
-
-      {message && <p className="error">{message}</p>}
-
-      {plan && <PlanReport plan={plan} />}
-    </section>
+      {estimate && (
+        <section className="card mix">
+          <p>
+            Appliance mix · {fmt(estimate.total)} kWh/day.{" "}
+            {plan
+              ? "Optimizer recommendations below."
+              : "Manual preview. Generate a plan to replace planned hours with recommendations using current hours, minimums and locks."}
+          </p>
+          {selected.map((a) => {
+            const units = dailyUnits(a);
+            return (
+              <div className="appliance-row" key={a.rowId}>
+                <div>
+                  {a.appliance_name} × {a.quantity}
+                  <div className="mini-bar">
+                    <div
+                      style={{ width: (estimate.total ? (100 * units) / estimate.total : 0) + "%" }}
+                    />
+                  </div>
+                </div>
+                <span>{fmt(units)} kWh/day</span>
+              </div>
+            );
+          })}
+        </section>
+      )}
+      {active && plan && (
+        <section className="card">
+          <PlanReport plan={plan} />
+        </section>
+      )}
+    </>
   );
 }
-
-export default PlanMaker;
