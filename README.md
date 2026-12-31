@@ -690,13 +690,14 @@ UnitGuard PK provides a responsive website developed using React, Vite, Recharts
 
 | Section | Functionality |
 |---|---|
-| Dashboard | Electricity budget assessment, consumption forecasts and appliance optimization |
+| Dashboard | Electricity budget assessment and consumption forecasts |
+| Appliance Planner | Editable hours, essential locks, optimization and savings reports |
 | Energy Insights | Interactive historical electricity consumption visualizations |
 | ML Lab | Model evaluation and live AC consumption prediction |
 | AI Assistant | Knowledge-based electricity guidance |
-| About | Project overview, technologies, team contributions and limitations |
+| About & Sources | Project overview, technologies, team contributions and limitations |
 
-### Dashboard Features
+### Dashboard and Appliance Planner Features
 
 - Electricity budget input form.
 - Green, Red and Pending signals.
@@ -711,7 +712,7 @@ UnitGuard PK provides a responsive website developed using React, Vite, Recharts
 - Detailed electricity savings report.
 - Consumption comparison charts.
 
-The Plan Maker provides a strategy dropdown before the Generate Plan button.
+The Plan Maker provides strategy radio buttons before the Generate Plan button.
 
 Balanced Reduction is selected by default.
 

@@ -4,26 +4,50 @@
 
 The clean task branch `work` started at `3d577a1`, verified against the fetched `enhancement/platform-improvements` tip and the commit behind `v1.0-submitted`. Review changes against that enhancement branch. The original history, team credits, models, datasets and evaluation methods are preserved. No merge, submission, Render change or deployment was performed.
 
-## Interface revision
+## Final frontend revision
 
-The second review started on `review/unitguard-platform` at `872ea00`, matching the fetched head of draft PR #22. Its base remains `enhancement/platform-improvements`. The initial release and the checks performed during the first review are distinguished below.
+Work continued from the verified draft PR #22 head `ad6cd55` on `review/unitguard-platform`, based on `enhancement/platform-improvements`. The three final reference screens supersede the earlier light interface. The backend, model files, API contracts, training results and aggregate export are unchanged in this revision.
 
 ### Design and typography
 
-The reference dashboard inspired the joined consumption chart, status column and compact navigation. The two editorial references informed the high-contrast headings, italic emphasis and clean secondary type. The interface uses an original layout and electricity-specific measures.
+At 1344 × 756 the layout uses a 225 px fixed sidebar, 46 px header, 22 px horizontal inset, 9 px panel corners and narrow gutters. Navigation collapses on smaller screens. The same navigation appears on every page, including AI Assistant. Keyboard focus is visible. Text, icons and solid or dashed lines distinguish states and forecast phases.
 
-| Role | Treatment |
+| Role | CSS colours |
 |---|---|
-| Text, brand and cycle outlook | Midnight navy #192537 |
-| Consumption pace and primary action | Gold #FFBF2F |
-| Target pace, progress, retained hours and historical baseline | Teal #197E74 and #268979 |
-| Projected use and fitted model comparisons | Periwinkle #A69DEA and #7768C8 |
-| ML endpoint in the dashboard comparison, warnings and excess | Coral #DB6F49 with text labels and dark warning text |
-| Surface and background | White, porcelain #F5F4EE and pale yellow #FFEFC4 |
+| Canvas, navigation, panels, raised surfaces | #0C0D0F, #111214, #17181A, #212225 |
+| Borders and grid | #303134, #2A2B2E |
+| Primary and supporting text | #EDEDEE, #B0B0B5 |
+| Action, series, warning text and active tint | #B71C20, #CB272B, #F46B70, #35171B |
 
-Instrument Serif regular and italic provide condensed display headings. DM Sans supplies controls and secondary titles. Manrope remains the functional reading face. These are openly licensed substitutes for the reference styles. The two added dependencies are `@fontsource/instrument-serif` and `@fontsource-variable/dm-sans`. Fontsource package licences and included copyright notices were checked for all three families (SIL Open Font License 1.1). The build serves Latin WOFF2 locally with swap fallbacks. See `frontend/public/font-licenses.txt`. No new charting or Python packages were required.
+The reference images had no embedded font identifiers or accessible pixel files for sampling. Colours were matched visually. Roboto Slab provides the slab serifs and sturdy numerals, while Inter matches the compact labels and controls. The locally served Latin variable fonts use `@fontsource-variable/roboto-slab` (Apache 2.0) and `@fontsource-variable/inter` (SIL OFL 1.1). They replace the previous three font packages. See `frontend/public/font-licenses.txt`. No additional chart or backend dependencies.
 
-- **Dashboard** opens on a labelled editable example calculated via the normal APIs. Enter my readings clears it. The chart uses a constant daily rate and marks the entered checkpoint. Bars do not represent recorded daily readings. The dial measures consumption against the target. A separate track shows elapsed time. Compare checks used units, the target, baseline and available model output. Plan bars show shares of selected consumption and hours retained. Balanced remains the UI default. The API still defaults to minimum hours.
+- **Dashboard** starts with 160 kWh on day 20 of 30 against 200 kWh. The API supplies the assessment and ML estimate. The single reading anchors a straight estimated history and a dashed baseline projection. Compare retains the bar comparison. Enter my readings and the meter guide are below the compact form.
+- **Appliance Planner** is a separate destination sharing the assessment. Select an appliance name to edit or remove it. Add appliance opens category, specification, current hours, minimum, quantity, watts and essential controls. The labelled demo uses catalogue ratings and editable hours. Personal assessments start empty. Sliders preview the hours you choose. The preview uses the higher of selected use and historical average, protecting any unlisted use. Generate plan replaces manual hours with API recommendations and a detailed report. The UI defaults to Balanced and the omitted API strategy remains Minimum Hours. The demo gives 199 kWh before optimization and 200 kWh after Balanced, unlike the illustrative mockup.
+- **Energy Insights** uses `InsightsOverview.jsx` with notebook 03 monthly daily means, seasonal means and city means from `projectInsights.json`. The season control filters the monthly line. The city selector highlights its full-period bar. Counts refer to the 57 eligible homes unless local coverage supports a city count. Dated readings, hourly profiles and whole-home appliance shares are unavailable in the saved summaries and exporter. AC channel data cannot establish such shares. The explorer and educational sections follow.
+
+### Final verification
+
+- Chromium rendered all six pages locally through `production:production_app` on port 3000. Compared the first three visually against the references at 1344 × 756. Corrected summary height, chart callouts, axis contrast and slider tracks. All six pages also fit 768, 390 and 320 px widths without page overflow.
+- Checked Green, Red, Pending, cycle end, Compare, both strategies, locked refrigerator, minimum hours, infeasibility, custom watts and quantity, city and season controls and ML comparison. A mocked provider verified progressive Markdown, cancellation, retry, sources and blocked unsafe markup. An initial connection attempt preceded server readiness. Retesting after readiness passed.
+- `python -m pytest -q` passed 238 tests. Frontend lint, all 3 Node tests and production build passed. No new Docker, live Groq, original LUMS, public preview or Render checks. Windows commands below were documented from the project setup and tested using Linux equivalents.
+
+### Windows CMD review from a fresh directory
+
+```cmd
+git clone --branch review/unitguard-platform --single-branch https://github.com/farhan162007/UnitGuard-PK.git
+cd UnitGuard-PK
+py -3.12 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements-production.txt
+cd frontend
+call npm ci
+call npm run build
+cd ..
+python -m uvicorn production:production_app --host 127.0.0.1 --port 3000
+```
+
+Open http://127.0.0.1:3000 at 100% zoom. Compare the three main screens at 1344 × 756, then switch to a phone width. Use the full requirements file for Python tests. Live assistant generation requires a private Groq key.
+
 - **Energy Insights** starts with the sample scope. Explore by offers 18 choices. Controls include month focus, season selection, city checkboxes, group statistics, a matrix focus variable, reset, data tables, CSV and enlargement where applicable. Guided sections below cover cleaning, spread and AC selection. The page explains missing local summaries in place. Separate month and city summaries cannot support a city-by-month filter.
 - **ML Lab** has two live prediction forms, a metric-specific comparison and a training section. Validation tables remain separate from test scores. Lower MAE means a smaller typical absolute miss. Squaring errors gives large misses more influence in RMSE. R² measures explained variation. Billing ML loses on both test MAEs. AC ML beats the previous-day baseline on unseen-home MAE but loses on later dates. Both models improve RMSE and R² against the default in those tests.
 - **AI Assistant** retains the actual streaming route and safe Markdown. **About** uses an editorial project introduction, team credits, data sources and limitations.
@@ -80,7 +104,7 @@ Missing files are reported and available analyses still load. A failed validatio
 
 The exporter uses the processed candidates directly. Missing attributes are excluded from the relevant group or pair. Bands start at the labelled lower bound (5 °C, 10 percentage points, 5 marla). Counts use discrete levels. The AC distribution uses complete channel-days before household-history checks. Quartiles and whiskers use the conventional 1.5 IQR rule. No individual outlier markers, IDs or dates are exported. Nonempty bins and groups below five homes are withheld. This is a disclosure precaution, not a licence to publish. Rounded bin boundaries are for display. Weather associations and appliance ownership cannot establish causation.
 
-## Revision verification
+## Previous revision verification
 
 | Check | Outcome |
 |---|---|
@@ -98,7 +122,7 @@ The exporter uses the processed candidates directly. Missing attributes are excl
 - `frontend/src/api.js` decodes UTF-8 across arbitrary reads and checks terminal events. `AIAssistant.jsx` uses AbortController, an in-flight guard, batched rendering, retry and scroll-follow. Raw HTML, active links and external images are disabled. Sources describe retrieval, not verification of every claim.
 - Dashboard and AC forms previously kept old results after inputs changed. They now invalidate results on edits and lock inputs during calculation. Completed cycles display actual use. Forecast charts extend the domain to include high targets. Inactive charts no longer measure hidden containers.
 - `src/plan_preparation.py` now rejects projection overflow before JSON serialization. A finite daily estimate times a very long cycle reproduced a server error. `src/plan_optimizer.py` rejects power × quantity overflow even at zero hours. Ordinary formulas and defaults are unchanged. Balanced is the UI default and minimum hours is the omitted API default.
-- `App.jsx`, `ForecastChart.jsx`, the page components, CSS, `assets/grid.svg` and the lockfile implement the redesign. Lazy loading reduced the initial JS bundle from roughly 699 kB before splitting to 236 kB minified. Added react-markdown and locally served Manrope through @fontsource-variable/manrope. No additional Python dependencies or embedding models.
+- `App.jsx`, `ForecastChart.jsx`, the page components, CSS, `assets/grid.svg` and the lockfile implement the redesign. Lazy loading reduced the initial JS bundle from roughly 699 kB before splitting to 236 kB minified. This earlier revision added react-markdown and Manrope. The final font selection is documented above. No additional Python dependencies or embedding models.
 - About and system workflow documentation previously described obsolete semantic embeddings. Both now reflect TF-IDF and FAISS. Earlier deployment notes apply to the original platform.
 
 ## First review verification
@@ -131,7 +155,7 @@ cd ..
 python -m uvicorn production:production_app --port 8000
 ```
 
-Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Check the preloaded example. Expect Red, 50 kWh left and 5 kWh/day allowed. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Season, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
+Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Check the preloaded example. Expect Red, 40 kWh left and 4 kWh/day allowed. Open the planner and remove the four demo appliances. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Season, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
 
 ```sh
 curl -N -H 'Content-Type: application/json' -d '{"question":"How are essential appliances protected?"}' http://127.0.0.1:8000/api/rag/stream

@@ -1,6 +1,6 @@
 export const example = {
   target_units: "200",
-  consumed_units: "150",
+  consumed_units: "160",
   days_passed: "20",
   billing_days: "30",
 };

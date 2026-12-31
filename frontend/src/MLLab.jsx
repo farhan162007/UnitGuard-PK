@@ -222,7 +222,7 @@ function MLLab({ openPage, active }) {
                 {active && (
                   <ResponsiveContainer width="100%" height={204}>
                     <BarChart data={results}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid stroke="var(--grid)" />
                       <XAxis dataKey="method" />
                       <YAxis domain={metric === "r2" ? [0, 1] : [0, "auto"]} />
                       <Tooltip />
@@ -239,10 +239,10 @@ function MLLab({ openPage, active }) {
                             key={row.method}
                             fill={
                               row.method === "Baseline"
-                                ? "#197e74"
+                                ? "#bc2226"
                                 : row.method === "ML Model"
-                                  ? "#7768c8"
-                                  : "#d4911a"
+                                  ? "#aaa9ae"
+                                  : "#ef8487"
                             }
                           />
                         ))}

@@ -1,3 +1,4 @@
+import InsightsOverview from "./InsightsOverview";
 import { useState } from "react";
 import { ArrowDown, RotateCcw, FileChartColumn } from "lucide-react";
 import data from "./data/projectInsights.json";
@@ -196,8 +197,8 @@ function Matrix() {
                     style={{
                       backgroundColor:
                         n == null
-                          ? "#eee"
-                          : `rgba(${n < 0 ? "217,104,73" : "34,155,138"},${Math.abs(n) * 0.6 + 0.07})`,
+                          ? "#272728"
+                          : `rgba(${n < 0 ? "160,160,166" : "198,36,41"},${Math.abs(n) * 0.6 + 0.07})`,
                     }}
                   >
                     {n ?? "—"}
@@ -529,15 +530,12 @@ export default function EnergyInsights({ active }) {
   return (
     <>
       <section className="page-intro">
-        <span className="eyebrow">LUMS · Residential Energy and Weather Data</span>
-        <h2>
-          Energy <em>Insights</em>
-        </h2>
+        <h2>Understand electricity use</h2>
         <p>
-          Explore {fmt(d.validDailyRecords)} household-days from {d.analyzedHouseholds} homes in{" "}
-          {d.cities} cities. This sample cannot represent all of Pakistan.
+          LUMS REWD-P dataset · {fmt(d.validDailyRecords)} household-days across {d.cities} cities
         </p>
       </section>
+      {active && <InsightsOverview coverage={local["City coverage"]} />}
       <nav className="topics" aria-label="Research sections">
         {[
           ["explorer", "Explorer"],

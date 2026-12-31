@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Bar,
+  Cell,
   ComposedChart,
   Line,
   XAxis,
@@ -9,21 +10,20 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   ReferenceLine,
-  Cell,
+  ReferenceDot,
 } from "recharts";
 
-function ForecastChart({ result, ml, loading }) {
+export default function ForecastChart({ result, ml }) {
   const [compare, setCompare] = useState(false);
   const {
     days_passed: day,
     billing_days: days,
-    average_daily_units: pace,
     consumed_units: used,
     target_units: target,
-    projected_units: projected,
+    projected_units: forecast,
   } = result;
   const count = Math.min(days, 36);
-  // Long custom cycles use checkpoints. Always include the actual meter reading.
+  // Cap long cycles and always include the actual reading.
   const checkpoints = [
     ...new Set([
       ...Array.from({ length: count }, (_, i) => Math.round(((i + 1) * days) / count)),
@@ -32,113 +32,147 @@ function ForecastChart({ result, ml, loading }) {
   ].sort((a, b) => a - b);
   const data = compare
     ? [
-        { label: "Used", amount: used, color: "#ffbd2e" },
-        { label: "Target", amount: target, color: "#25867c" },
-        ...(days > day ? [{ label: "Baseline", amount: projected, color: "#9189d9" }] : []),
-        ...(ml == null ? [] : [{ label: "ML", amount: ml, color: "#db6f49" }]),
+        { label: "Used", amount: used },
+        { label: "Target", amount: target },
+        ...(days > day ? [{ label: "Baseline", amount: forecast }] : []),
+        ...(ml == null ? [] : [{ label: "ML", amount: ml }]),
       ]
     : checkpoints.map((d) => ({
         label: d,
-        amount: d === day ? used : d * pace,
-        goal: (d / days) * target,
-        color: d <= day ? "#ffbf2f" : "#a69dea",
+        estimated: d <= day ? (used * d) / day : null,
+        projection: d > day ? (forecast * d) / days : d === day ? used : null,
       }));
+  const label = (value, position) => ({
+    value,
+    position,
+    fill: "#eee",
+    fontSize: 11,
+    stroke: "#191a1c",
+    strokeWidth: 4,
+    paintOrder: "stroke",
+  });
+  function callout(text, above, right) {
+    return ({ viewBox: { x, y, width, height } }) => (
+      <text
+        x={x + width / 2 + (right ? -6 : 6)}
+        y={y + height / 2 + (above ? -11 : 19)}
+        textAnchor={right ? "end" : "start"}
+        fill="#eee"
+        fontSize="11"
+        stroke="#17181a"
+        strokeWidth="4"
+        paintOrder="stroke"
+      >
+        {text}
+      </text>
+    );
+  }
   return (
     <>
-      <div className="row plot-head">
-        <h3>
-          Consumption <small>kWh</small>
-        </h3>
-        <div className="switch">
-          <button aria-pressed={!compare} onClick={() => setCompare(false)}>
-            By day
-          </button>
-          <button aria-pressed={compare} onClick={() => setCompare(true)}>
-            Compare
-          </button>
-        </div>
+      <div className="row">
+        <h3>Cumulative electricity consumption</h3>
+        <button className="text-button" aria-pressed={compare} onClick={() => setCompare(!compare)}>
+          {compare ? "By day" : "Compare"}
+        </button>
       </div>
-      <ResponsiveContainer width="100%" height={211}>
-        <ComposedChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid vertical={false} strokeDasharray="3 4" stroke="#d9d9d5" />
+      <p>
+        {compare
+          ? "Cycle totals and usage so far (kWh)"
+          : "Estimated history at average pace and projected usage to the end of the billing cycle"}
+      </p>
+      <ResponsiveContainer width="100%" height={243}>
+        <ComposedChart data={data} margin={{ top: 22, right: 9, left: 0, bottom: 9 }}>
+          <CartesianGrid stroke="var(--grid)" />
           <XAxis
             dataKey="label"
-            interval={0}
-            axisLine={false}
-            tickLine={false}
             fontSize={11}
-            tickFormatter={(n) =>
-              compare || days < 10 || n === 1 || (n % 5 === 0 && n <= days - 3) || n === days
-                ? n
-                : ""
+            tickSize={4}
+            height={39}
+            minTickGap={4}
+            label={
+              compare ? undefined : { value: "Billing day", position: "insideBottom", fontSize: 11 }
             }
           />
-          <YAxis width={38} tickLine={false} axisLine={false} fontSize={11} />
+          <YAxis
+            width={55}
+            tickCount={8}
+            fontSize={11}
+            label={{
+              value: compare ? "Units (kWh)" : "Cumulative units (kWh)",
+              angle: -90,
+              position: "insideLeft",
+              style: { textAnchor: "middle" },
+              fontSize: 11,
+            }}
+            domain={[0, (max) => (Math.max(max, target) * 7) / 6]}
+          />
           <Tooltip
-            cursor={{ fill: "#19253709" }}
-            labelFormatter={(n) =>
-              compare
-                ? n
-                : `Day ${n} · ${n === day ? "Entered reading" : n < day ? "Average pace" : "Projection"}`
-            }
-            formatter={(v, name) => [v.toFixed(2) + " kWh", name]}
+            labelFormatter={(n) => (compare ? n : "Day " + n)}
+            formatter={(v, n) => [v.toFixed(2) + " kWh", n]}
           />
-          <Bar
-            dataKey="amount"
-            name={compare ? "Units" : "Cumulative use"}
-            isAnimationActive={false}
-            maxBarSize={compare ? 61 : 14}
-            radius={[3, 3, 0, 0]}
-          >
-            {data.map((item) => (
-              <Cell key={item.label} fill={item.color} />
-            ))}
-          </Bar>
-          {!compare && (
-            <Line
-              dataKey="goal"
-              name="Target pace"
-              isAnimationActive={false}
-              stroke="#167a70"
-              strokeWidth={2}
-              dot={false}
-            />
+          {compare ? (
+            <Bar dataKey="amount" name="Units" isAnimationActive={false} maxBarSize={65}>
+              {data.map((d, i) => (
+                <Cell key={d.label} fill={["#bb2428", "#929296", "#f16b70", "#e7c3c3"][i]} />
+              ))}
+            </Bar>
+          ) : (
+            <>
+              <ReferenceLine
+                y={target}
+                stroke="#aaa"
+                label={label("Target: " + target + " kWh", "insideTopLeft")}
+              />
+              <Line
+                dataKey="estimated"
+                name="Average pace"
+                stroke="var(--series)"
+                strokeWidth={2.5}
+                dot={false}
+                isAnimationActive={false}
+              />
+              <Line
+                dataKey="projection"
+                name="Projection"
+                stroke="var(--series)"
+                strokeDasharray="4 4"
+                strokeWidth={2.5}
+                dot={false}
+                isAnimationActive={false}
+              />
+              <ReferenceDot
+                x={day}
+                y={used}
+                r={4}
+                stroke="var(--series)"
+                fill="var(--series)"
+                label={callout(
+                  "Day " + day + ": " + used + " kWh",
+                  used < target * 0.18,
+                  day > days * 0.72,
+                )}
+              />
+              {days > day && forecast > 0 && (
+                <ReferenceDot
+                  x={days}
+                  y={forecast}
+                  r={4}
+                  stroke="var(--series)"
+                  fill="var(--series)"
+                  label={callout("Forecast: " + Number(forecast.toFixed(2)) + " kWh", true, true)}
+                />
+              )}
+            </>
           )}
-          {!compare && <ReferenceLine x={day} stroke="#283043" strokeDasharray="3 4" />}
         </ComposedChart>
       </ResponsiveContainer>
-      <div className="legend">
-        {compare ? (
-          <span>Cycle totals compared with the reading so far</span>
-        ) : (
-          <>
-            <span className="used-key">Average pace</span>
-            <span className="projected-key">Projection</span>
-            <span className="goal-key">Target pace</span>
-            <span className="day-key">Day {day} reading</span>
-          </>
-        )}
-      </div>
-      <div className="forecast-note">
-        {days === day ? (
-          "Cycle complete · Actual total"
-        ) : (
-          <>
-            Baseline <b>{projected.toFixed(2)} kWh</b> <span> / </span> ML{" "}
-            <b>{loading ? "calculating…" : ml == null ? "unavailable" : ml.toFixed(2) + " kWh"}</b>
-          </>
-        )}
-        <details>
-          <summary>How it works</summary>
-          <p>
-            Only day {day} is an entered total. Bars show cumulative use at your average rate,
-            including estimates for earlier days. The line spreads your target evenly across the
-            cycle. The baseline sets the status. Compare also shows the trained estimate for active
-            28, 30 or 31-day cycles when available.
-          </p>
-        </details>
-      </div>
+      {!compare && (
+        <div className="legend">
+          <span>Estimated consumption</span>
+          {days > day && <span>Projected consumption</span>}
+          <span>Target ({target} kWh)</span>
+        </div>
+      )}
     </>
   );
 }
-export default ForecastChart;

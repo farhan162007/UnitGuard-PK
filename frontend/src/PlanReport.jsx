@@ -16,17 +16,17 @@ function PlanReport({ plan }) {
     {
       name: "Original",
       units: plan.planning_projected_units,
-      color: "#bb5137",
+      color: "#9c9ca1",
     },
     {
       name: "Target",
       units: budget.target_units,
-      color: "#507493",
+      color: "#efd3d3",
     },
     {
       name: "Optimized",
       units: plan.revised_final_units,
-      color: "#327c60",
+      color: "#bf252a",
     },
   ];
 
@@ -98,7 +98,7 @@ function PlanReport({ plan }) {
       </ResponsiveContainer>
 
       <h4>Appliance recommendations</h4>
-      <small>Original → recommended hours per day. Teal shows the share kept.</small>
+      <small>Original → recommended hours per day. The bar shows the share kept.</small>
 
       {plan.appliances.map((item, index) => (
         <div className="appliance-row" key={index}>

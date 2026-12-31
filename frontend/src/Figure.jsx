@@ -12,7 +12,7 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
-const colors = ["#197e74", "#c65a37", "#7167bf", "#d5940d"];
+const colors = ["#cf2b30", "#ba2125", "#c12529", "#db4349"];
 const daily = "kWh/day";
 export function Figure({
   title,
@@ -57,7 +57,7 @@ export function Figure({
           layout={upright ? "horizontal" : "vertical"}
           margin={{ right: 16, top: 8 }}
         >
-          <CartesianGrid stroke="#dbe4e0" horizontal={upright} vertical={!upright} />
+          <CartesianGrid stroke="var(--grid)" horizontal={upright} vertical={!upright} />
           {upright ? (
             <XAxis dataKey="label" minTickGap={12} />
           ) : (
@@ -68,8 +68,8 @@ export function Figure({
           ) : (
             <YAxis dataKey="label" type="category" width={117} interval={0} />
           )}
-          {signed && <ReferenceLine x={0} stroke="#153e46" />}
-          <Tooltip cursor={{ fill: "#eef3ee" }} />
+          {signed && <ReferenceLine x={0} stroke="#ccc" />}
+          <Tooltip cursor={{ fill: "#ffffff0a" }} />
           {trend ? (
             <Area
               isAnimationActive={false}

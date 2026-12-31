@@ -5,9 +5,9 @@
   margin-bottom: 22px;
 }
 .topics a {
-  color: #24344b;
+  color: var(--text);
   text-decoration: none;
-  font: 600 14px "DM Sans";
+  font: 600 14px Inter;
 }
 .topics a:hover {
   text-decoration: underline;
@@ -30,7 +30,7 @@
   min-width: 0;
 }
 .explorer aside {
-  background: #f5f4ef;
+  background: var(--raised);
   border: 0;
   border-radius: 9px;
   padding: 21px;
@@ -49,21 +49,21 @@
 .explorer p,
 .study p {
   font-size: 0.96rem;
-  color: #485363;
+  color: var(--muted);
 }
 .highlight,
 .association {
   margin-top: 18px;
-  border-top: 1px solid #d7d7ce;
+  border-top: 1px solid var(--line);
   padding-top: 18px;
 }
 .highlight strong {
   display: block;
-  font: 500 33px "DM Sans";
+  font: 500 33px Inter;
   letter-spacing: -1px;
 }
 .highlight strong small {
-  font: 500 14px "DM Sans";
+  font: 500 14px Inter;
   letter-spacing: 0;
 }
 figure {
@@ -96,14 +96,14 @@ figure details {
 .study {
   padding: 26px 28px;
   margin: 18px 0;
-  background: #ffffffbe;
+  background: var(--paper);
   border-radius: 13px;
   scroll-margin-top: 12px;
 }
 .study .display,
 .lab .display,
 .about-grid .display {
-  font-size: clamp(32px, 3vw, 44px);
+  font-size: 23px;
   margin-bottom: 24px;
 }
 .study .split {
@@ -111,7 +111,7 @@ figure details {
   gap: 55px;
 }
 .study:nth-of-type(even) {
-  background: #ffffff88;
+  background: var(--paper);
 }
 .study label,
 .plot label {
@@ -139,28 +139,28 @@ figure details {
   position: absolute;
 }
 .iqr {
-  background: #c8c2ff;
+  background: #af2529;
   inset-block: 0;
-  border: 1px solid #7064b5;
+  border: 1px solid #d1363a;
 }
 .mid {
   top: -5px;
   bottom: -5px;
-  border-left: 3px solid #192537;
+  border-left: 3px solid #ddd;
 }
 .whisker {
   inset: 20% 0;
-  border-inline: 2px solid #192537;
+  border-inline: 2px solid #ddd;
 }
 .whisker:before {
   content: "";
   position: absolute;
   top: 50%;
   width: 100%;
-  border-top: 1px solid #192537;
+  border-top: 1px solid #ddd;
 }
 .spectrum {
-  background: linear-gradient(90deg, #db7455, #eeeeda 50%, #288f80);
+  background: linear-gradient(90deg, #888, #292929 50%, #b82025);
   height: 15px;
   margin: 20px 0 5px;
 }
@@ -168,13 +168,13 @@ figure details {
   position: absolute;
   top: -6px;
   bottom: -6px;
-  border-left: 4px solid #192537;
+  border-left: 4px solid #ddd;
   box-shadow: 0 0 0 2px white;
 }
 .missing {
   display: flex;
   gap: 13px;
-  background: #fff4d3;
+  background: var(--tint);
   padding: 18px;
   margin: 18px 0;
   overflow-wrap: anywhere;
@@ -202,7 +202,7 @@ figure details {
 }
 .matrix td[data-focused="true"] {
   font-weight: 800;
-  box-shadow: inset 0 0 0 1px #192537;
+  box-shadow: inset 0 0 0 1px #ddd;
 }
 .lab-controls {
   display: flex;
@@ -217,7 +217,7 @@ figure details {
   margin: 16px 0;
 }
 .lab-error small {
-  font: 500 15px "DM Sans";
+  font: 500 15px Inter;
 }
 .lab .form-grid {
   margin: 15px 0;
@@ -280,5 +280,85 @@ figure details {
   }
   .lab-controls label {
     width: 100%;
+  }
+}
+.summary,
+.charts,
+.analysis,
+.filters {
+  display: grid;
+  gap: 15px;
+}
+.summary {
+  margin: -4px 0 22px;
+}
+.filters {
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 28px;
+  padding: 10px 18px;
+  align-items: center;
+  font-size: 13px;
+}
+.filters > div {
+  border-left: 1px solid var(--line);
+  padding-left: 25px;
+  font: 400 17px Slab;
+  color: var(--muted);
+}
+.filters strong {
+  font: 600 30px Inter;
+  color: #e94449;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.analysis {
+  grid-template-columns: minmax(0, 1.84fr) minmax(310px, 1fr);
+}
+.summary h3 {
+  font-size: 18px;
+}
+.summary p {
+  font-size: 13px;
+  margin: 3px 0 5px;
+}
+.charts .card,
+.analysis .card {
+  padding: 11px 15px;
+}
+.notes h3 {
+  background: var(--tint);
+  display: flex;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 4px;
+}
+.notes svg {
+  color: var(--accent);
+}
+.notes p {
+  margin: 11px 0;
+  color: var(--text);
+}
+.notes small {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+@media (max-width: 850px) {
+  .analysis,
+  .charts {
+    grid-template-columns: 100%;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .filters > div {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
   }
 }
