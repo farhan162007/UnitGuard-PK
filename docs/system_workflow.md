@@ -65,7 +65,10 @@ When the budget assessment generates a red signal during an active billing cycle
 
 The plan preparation module calculates the required daily savings, protected consumption and available electricity budget.
 
-The optimization module then uses SciPy's `linprog()` function to determine the recommended reduction in appliance usage.
+The optimizer supports two strategies: Balanced Reduction,
+which uses proportional mathematical calculations, and
+Minimum Hours Reduction, which uses SciPy's `linprog()`
+function for constrained linear programming.
 
 ### Optimization Constraints
 
@@ -74,10 +77,19 @@ The optimization module then uses SciPy's `linprog()` function to determine the 
 - Recommended usage cannot fall below the user's specified minimum usage hours.
 - Unaccounted household consumption remains protected.
 
-### Optimization Objective
+### Optimization Strategies
 
-The objective is to minimize total appliance usage reduction hours while achieving the required daily electricity savings, where possible.
+Balanced Reduction distributes usage reductions proportionally
+across available flexible appliance hours.
 
+Minimum Hours Reduction uses SciPy linear programming to
+minimize total appliance usage reduction hours.
+
+Both strategies respect essential appliance protection,
+minimum usage hours and required electricity savings.
+
+See [Optimization Methodology](optimization_methodology.md)
+for mathematical details.
 ### Infeasible Targets
 
 If the required savings exceed the maximum permitted savings, the optimizer generates the best feasible plan and reports the remaining shortfall.
