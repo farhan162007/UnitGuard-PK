@@ -77,3 +77,5 @@ data/processed/*
 .env
 # Optional local research aggregates
 frontend/src/data/localResearch.json
+
+frontend/src/data/localResearch.tmp

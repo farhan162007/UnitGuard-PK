@@ -143,5 +143,90 @@
       3.8479,
       0.6989
     ]
+  ],
+  "acCities": [
+    [
+      "Lahore",
+      27
+    ],
+    [
+      "Karachi",
+      23
+    ],
+    [
+      "Peshawar",
+      21
+    ],
+    [
+      "Multan",
+      19
+    ],
+    [
+      "Islamabad",
+      9
+    ],
+    [
+      "Skardu",
+      0
+    ]
+  ],
+  "checks": [
+    [
+      "Incomplete days",
+      2588
+    ],
+    [
+      "No valid power",
+      640
+    ],
+    [
+      "Zero days",
+      334
+    ],
+    [
+      "Negative readings",
+      0
+    ],
+    [
+      "Duplicate dates",
+      0
+    ]
+  ],
+  "files": [
+    [
+      "Original files",
+      69
+    ],
+    [
+      "Unique files",
+      59
+    ],
+    [
+      "Eligible homes",
+      57
+    ]
+  ],
+  "billingWindows": [
+    [
+      "Fixed windows",
+      41550
+    ],
+    [
+      "Continuous runs",
+      45950
+    ]
+  ],
+  "billingCycles": 1606,
+  "excluded": 5711,
+  "preliminary": [
+    60.62,
+    119.38,
+    0.8366
+  ],
+  "acSample": [
+    525600,
+    25395,
+    0.018568,
+    2.10955
   ]
 }

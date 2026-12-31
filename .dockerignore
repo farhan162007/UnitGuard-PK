@@ -22,3 +22,4 @@ reports
 .idea
 *.log
 frontend/src/data/localResearch.json
+frontend/src/data/localResearch.tmp
