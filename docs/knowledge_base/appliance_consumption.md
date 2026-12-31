@@ -1,5 +1,3 @@
-
-
 \# Appliance Consumption and Optimization Guide
 
 
@@ -171,4 +169,54 @@ are approximate.
 \- https://ke.com.pk/energy-conservation/energy-consumption-calculator/
 
 
+
+\## Dual-Strategy Appliance Optimization
+
+
+
+UnitGuard PK offers two appliance optimization strategies.
+
+
+
+\### Balanced Reduction
+
+
+
+Balanced Reduction distributes electricity-saving recommendations proportionally across the available flexible usage hours of selected appliances.
+
+
+
+It is the recommended and default strategy on the website. It avoids concentrating all required reductions on a single high-power appliance when other flexible appliances are available.
+
+
+
+\### Minimum Hours Reduction
+
+
+
+Minimum Hours Reduction uses SciPy linear programming to minimize the total number of appliance usage hours removed while achieving the required electricity savings.
+
+
+
+It generally prioritizes appliances with higher effective power ratings because they save more electricity per hour of reduced usage.
+
+
+
+\### Common Rules
+
+
+
+Both strategies protect essential appliances, respect minimum usage hours, consider appliance quantities and custom wattages, and aim to achieve the required daily electricity savings.
+
+
+
+If the target is not achievable, both strategies recommend maximum feasible savings and report the remaining shortfall.
+
+
+
+Neither strategy requires machine learning. The trained electricity prediction models provide separate consumption forecasts.
+
+
+
+Balanced Reduction does not guarantee equal household comfort, and actual electricity savings may differ from estimated savings.
 
