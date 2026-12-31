@@ -191,6 +191,8 @@ def ac_prediction(data: ACPredictionRequest):
 def ask_rag(data: RAGRequest):
     try:
         return answer_question(data.question.strip())
+    except MissingCredentials:
+        raise HTTPException(503, "The assistant is not configured on this server.")
 
     except ValueError as error:
         raise HTTPException(422, str(error))

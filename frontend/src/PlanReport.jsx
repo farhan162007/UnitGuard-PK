@@ -103,7 +103,12 @@ function PlanReport({ plan }) {
       {plan.appliances.map((item, index) => (
         <div className="appliance-row" key={index}>
           <div>
-            <strong>{item.appliance_name}</strong>
+            <strong>
+              {item.appliance_name} × {item.quantity}
+            </strong>
+            <p>
+              {item.power_watts} W each · {format(item.daily_units)} kWh/day before reductions
+            </p>
             <div className="mini-bar">
               <div
                 style={{

@@ -83,3 +83,10 @@ def test_rag_errors(error, status, monkeypatch):
 
     assert response.status_code == status
     assert response.json()["detail"]
+
+
+def test_missing_credentials_is_service_unavailable(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    response = client.post("/rag/ask", json={"question": "How do I save energy?"})
+    assert response.status_code == 503
+    assert "GROQ_API_KEY" not in response.text

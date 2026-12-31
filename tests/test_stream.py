@@ -68,3 +68,13 @@ def test_cancel_after_first_delta():
         await events.aclose()
         assert model.closed
     asyncio.run(run())
+
+
+def test_unsupported_question_has_no_invented_context(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "mock")
+    monkeypatch.setattr(rag_assistant, "ChatGroq", lambda **kwargs: FakeModel())
+    _, messages, sources = rag_assistant.prepare_answer("Xyzzqv?")
+    assert sources == []
+    assert "context is insufficient" in messages[0].content
+    assert "Do not invent facts, statistics or electricity prices" in messages[0].content
+    assert "Source:" not in messages[1].content
