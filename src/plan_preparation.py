@@ -1,3 +1,4 @@
+import math
 
 from src.budget_assessment import assess_budget
 
@@ -104,6 +105,9 @@ def prepare_plan(target_units, consumed_units, days_passed,
         budget["consumed_units"]
         + planning_daily_units * remaining_days
     )
+
+    if not math.isfinite(planning_projected_units):
+        raise ValueError("Planning projection is too large.")
 
     # Calculate minimum theoretical final consumption
     minimum_final_units = (
