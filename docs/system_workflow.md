@@ -181,19 +181,19 @@ The assistant follows these steps:
 
 1. Loads the knowledge base documents.
 2. Divides documents into smaller chunks of up to 800 characters with a 100-character overlap.
-3. Generates normalized 384-dimensional embeddings using the pretrained All-MiniLM-L6-v2 model.
-4. Stores document embeddings in an in-memory FAISS index.
-5. Converts the user's question into an embedding.
-6. Retrieves the three most relevant document chunks.
+3. Fits normalized TF-IDF vectors over single words and pairs.
+4. Stores document vectors in an in-memory FAISS index.
+5. Converts the user's question into a vector using the fitted vocabulary.
+6. Retrieves up to three chunks with positive similarity.
 7. Combines the retrieved context and question using LangChain.
 8. Generates an answer using GPT-OSS-20B through GroqCloud.
 9. Returns the generated answer and retrieved source filenames.
 
-The vector index and embedding model are cached to reduce repeated processing.
+The vector index and vectorizer are cached to reduce repeated processing.
 
 ### API Integration
 
-The RAG assistant is accessible through the FastAPI endpoint `POST /rag/ask`.
+The RAG assistant is accessible through the FastAPI endpoints `POST /rag/ask` (complete JSON) and `POST /rag/stream` (retrieved sources followed by text and a terminal event).
 
 The endpoint validates user questions and handles invalid inputs, provider errors, connection failures and API usage limits.
 
@@ -245,8 +245,8 @@ For further information, see [Website Insights Documentation](website_insights.m
 | `src/plan_optimizer.py` | Constrained appliance usage optimization |
 | `src/prediction.py` | Billing-cycle machine learning prediction |
 | `src/appliance_prediction.py` | Next-day AC consumption prediction |
-| `src/rag_documents.py` | Document loading, chunking and embeddings |
-| `src/rag_retrieval.py` | FAISS indexing and semantic retrieval |
+| `src/rag_documents.py` | Document loading and chunking |
+| `src/rag_retrieval.py` | TF-IDF and FAISS retrieval |
 | `src/rag_assistant.py` | LangChain answer generation and source references |
 | `app.py` | FastAPI endpoints and module integration |
 | `frontend/src/data/projectInsights.json` | EDA and ML performance summaries |

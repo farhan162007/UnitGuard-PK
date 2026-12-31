@@ -7,7 +7,7 @@ UnitGuard PK is an Introduction to Data Science semester project designed to hel
 
 The system combines data analysis, machine learning, mathematical optimization and Retrieval-Augmented Generation (RAG) to provide electricity consumption insights and personalized usage recommendations.
 
-**Live Website:** YOUR_LIVE_WEBSITE_URL
+[Platform review, test results and local setup](docs/platform_enhancement_report.md)
 
 **GitHub Repository:** https://github.com/farhan162007/UnitGuard-PK
 
@@ -633,6 +633,7 @@ The project uses FastAPI to connect the application modules with the frontend.
 | POST | /predict/billing | Billing-cycle consumption prediction |
 | POST | /predict/ac | Next-day AC consumption prediction |
 | POST | /rag/ask | Knowledge-based AI assistant |
+| POST | /rag/stream | Progressive answers and retrieved filenames (SSE) |
 
 ### Optimization Strategy Parameter
 
@@ -747,6 +748,8 @@ Navigation preserves previously entered information and generated results during
 For additional information, see [Frontend Documentation](docs/frontend_documentation.md).
 
 ## 14. RAG-Based AI Assistant
+
+The review branch adds progressive responses, cancellation, retry and safe Markdown. Run `node --test` from `frontend` for the three browser-stream parser tests. The six Energy Insights topics, local aggregate export, verification steps and limitations are described in the [platform enhancement report](docs/platform_enhancement_report.md). Historical deployment results below refer to the original release.
 
 UnitGuard PK includes a Retrieval-Augmented Generation assistant that answers electricity-related questions using the project's knowledge base.
 
@@ -1074,7 +1077,8 @@ The automated test suite covers:
 |---|---:|
 | Existing automated test suite | 203 |
 | Additional dual-strategy tests | 13 |
-| Total automated tests | 216 |
+| Streaming, planning and export regressions | 17 |
+| Total Python tests | 233 |
 
 Run the complete test suite:
 
@@ -1133,7 +1137,6 @@ The latest production verification status is recorded in the project completion 
 
 ### Live Website
 
-YOUR_LIVE_WEBSITE_URL
 
 The application is hosted on Render. Initial requests may take longer if the hosting service has entered an inactive state.
 

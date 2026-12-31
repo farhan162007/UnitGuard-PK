@@ -23,7 +23,10 @@ consumption and generate optimized appliance usage plans.
 
 | File | Responsibility |
 |---|---|
-| src/App.jsx | Budget form and assessment dashboard |
+| src/App.jsx | Navigation and page state |
+| src/Dashboard.jsx and src/ForecastChart.jsx | Cycle inputs, meter and projections |
+| src/EnergyInsights.jsx and src/MLLab.jsx | Aggregate analysis and model comparison |
+| src/AIAssistant.jsx and src/api.js | Safe Markdown and POST streaming |
 | src/PlanMaker.jsx | Appliance selection and plan generation |
 | src/PlanReport.jsx | Optimization report and charts |
 | src/App.css | Component styling |
@@ -51,6 +54,8 @@ All these files are located inside the frontend directory.
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | /budget/assess | Budget assessment |
+| POST | /predict/billing and /predict/ac | Live forecasts |
+| POST | /rag/stream | Assistant events |
 | GET | /appliances | Retrieve appliance reference data |
 | POST | /plan/optimize | Generate optimized usage plan |
 
@@ -83,7 +88,7 @@ Open a separate terminal and start React:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -104,11 +109,9 @@ Appliance energy estimates assume constant rated power.
 Actual electricity consumption may vary.
 
 The Vite proxy is intended for local development.
-Production API routing will be configured during deployment.
+The production FastAPI wrapper mounts the backend at /api.
 
-The current frontend displays baseline budget assessments.
-Additional ML forecasts will be integrated after the ML API
-changes are merged.
+The daily average determines the signal. During supported cycles the trained forecast appears alongside it.
 
 
 ## Complete Website Interface
@@ -125,7 +128,7 @@ The UnitGuard PK frontend has been extended into a complete, responsive website 
 
 ### Interface Design
 
-The website uses a consistent green color scheme, reusable cards, icons, interactive charts and responsive layouts. Previously entered information and generated results are preserved when users switch between website sections during the same session.
+The interface uses a petrol meter, amber actions, labelled statuses and interactive charts with aggregate tables in Energy Insights. See the [review guide](platform_enhancement_report.md). Previously entered information and generated results are preserved when users switch between website sections during the same session.
 
 ### Backend Integration
 

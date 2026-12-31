@@ -455,7 +455,7 @@ footer {
   .dashboard-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .card,
+  .card:not(.feature-card),
   .meter {
     padding: 24px;
   }

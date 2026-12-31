@@ -102,3 +102,7 @@ Live prediction forms should continue using the existing `/predict/billing` and 
 
 No additional model training, raw dataset access or backend endpoint is required for displaying these summaries.
 
+
+## Interactive research update
+
+The client also reads `frontend/src/data/research.json` for written notebook findings and model validation tables. The original aggregates remain in `projectInsights.json`. The [analysis inventory](platform_enhancement_report.md) maps the six topics, limitations and optional local-only extraction process. No source household records are needed by the production app.

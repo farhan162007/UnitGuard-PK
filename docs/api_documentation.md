@@ -44,6 +44,7 @@ In production, API endpoints are accessed through the `/api` prefix.
 | POST | /plan/optimize | Generates an optimized electricity usage plan |
 | POST | /predict/billing | Predicts final billing-cycle consumption |
 | POST | /predict/ac | Predicts next-day AC electricity consumption |
+| POST | /rag/stream | Progressive assistant events |
 | POST | /rag/ask | Provides knowledge-based electricity guidance |
 
 ## 4. Application Information
@@ -410,6 +411,19 @@ Appliance optimization uses reference or custom power ratings, usage hours and m
 For detailed evaluation results, see [Model Evaluation](model_evaluation.md).
 
 ## 9. RAG Assistant API
+
+### POST /rag/stream
+
+Use the same JSON question as `/rag/ask` (1–500 characters, whitespace alone rejected). Production clients post to `/api/rag/stream`. Invalid input returns 422. Missing credentials or preparation failure returns 503. After HTTP 200 the response is UTF-8 `text/event-stream`. Each event ends with a blank line. Parse its data as JSON.
+
+| Event | Data |
+|---|---|
+| sources | Array of unique retrieved filenames in retrieval order |
+| delta | Generated text string, including whitespace |
+| done | null on successful completion |
+| error | Public failure message, including rate limit or truncation |
+
+Only `done` indicates success. Keep partial text on error, cancellation or unexpected EOF. Do not automatically reconnect. See [streaming checks](platform_enhancement_report.md).
 
 ### POST /rag/ask
 
