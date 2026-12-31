@@ -4,7 +4,7 @@ import numpy as np
 
 def preprocess_ac(file, channel):
     df = pd.read_csv(file, usecols=["datetime", channel])
-    df.columns = ["datetime", "power_kw"]
+    df = df.rename(columns={channel: "power_kw"})
 
     df["datetime"] = pd.to_datetime(
         df["datetime"], format="mixed", errors="coerce"

@@ -7,7 +7,7 @@ UnitGuard PK is an Introduction to Data Science semester project designed to hel
 
 The system combines data analysis, machine learning, mathematical optimization and Retrieval-Augmented Generation (RAG) to provide electricity consumption insights and personalized usage recommendations.
 
-**Live Website:** YOUR_LIVE_WEBSITE_URL
+[Platform review, test results and local setup](docs/platform_enhancement_report.md)
 
 **GitHub Repository:** https://github.com/farhan162007/UnitGuard-PK
 
@@ -633,6 +633,7 @@ The project uses FastAPI to connect the application modules with the frontend.
 | POST | /predict/billing | Billing-cycle consumption prediction |
 | POST | /predict/ac | Next-day AC consumption prediction |
 | POST | /rag/ask | Knowledge-based AI assistant |
+| POST | /rag/stream | Progressive answers and retrieved filenames (SSE) |
 
 ### Optimization Strategy Parameter
 
@@ -689,13 +690,14 @@ UnitGuard PK provides a responsive website developed using React, Vite, Recharts
 
 | Section | Functionality |
 |---|---|
-| Dashboard | Electricity budget assessment, consumption forecasts and appliance optimization |
+| Dashboard | Electricity budget assessment and consumption forecasts |
+| Appliance Planner | Editable hours, essential locks, optimization and savings reports |
 | Energy Insights | Interactive historical electricity consumption visualizations |
 | ML Lab | Model evaluation and live AC consumption prediction |
 | AI Assistant | Knowledge-based electricity guidance |
-| About | Project overview, technologies, team contributions and limitations |
+| About & Sources | Project overview, technologies, team contributions and limitations |
 
-### Dashboard Features
+### Dashboard and Appliance Planner Features
 
 - Electricity budget input form.
 - Green, Red and Pending signals.
@@ -710,7 +712,7 @@ UnitGuard PK provides a responsive website developed using React, Vite, Recharts
 - Detailed electricity savings report.
 - Consumption comparison charts.
 
-The Plan Maker provides a strategy dropdown before the Generate Plan button.
+The Plan Maker provides strategy radio buttons before the Generate Plan button.
 
 Balanced Reduction is selected by default.
 
@@ -734,19 +736,21 @@ The ML Lab presents:
 - Baseline performance comparisons.
 - Independent evaluation results.
 - MAE, RMSE and R² metrics.
-- Live next-day AC consumption prediction.
+- Live billing-cycle and next-day AC consumption predictions.
 
 The structured analysis summaries are stored in:
 
 `frontend/src/data/projectInsights.json`
 
-The website uses a consistent green color scheme, reusable cards, interactive charts and responsive layouts.
+The website combines an interactive cycle meter, a research explorer and model comparisons. Additional verified summaries are in `frontend/src/data/research.json`. See the [optional local export instructions](docs/platform_enhancement_report.md#local-export-on-windows-cmd) for distributions and grouped analysis.
 
 Navigation preserves previously entered information and generated results during the current session.
 
 For additional information, see [Frontend Documentation](docs/frontend_documentation.md).
 
 ## 14. RAG-Based AI Assistant
+
+The review branch adds progressive responses, cancellation, retry and safe Markdown. Run `node --test` from `frontend` for the three browser-stream parser tests. The 18 Energy Insights perspectives, local aggregate export, verification steps and limitations are described in the [platform enhancement report](docs/platform_enhancement_report.md). Historical deployment results below refer to the original release.
 
 UnitGuard PK includes a Retrieval-Augmented Generation assistant that answers electricity-related questions using the project's knowledge base.
 
@@ -1074,7 +1078,8 @@ The automated test suite covers:
 |---|---:|
 | Existing automated test suite | 203 |
 | Additional dual-strategy tests | 13 |
-| Total automated tests | 216 |
+| Streaming, planning and export regressions | 22 |
+| Total Python tests | 238 |
 
 Run the complete test suite:
 
@@ -1133,7 +1138,6 @@ The latest production verification status is recorded in the project completion 
 
 ### Live Website
 
-YOUR_LIVE_WEBSITE_URL
 
 The application is hosted on Render. Initial requests may take longer if the hosting service has entered an inactive state.
 

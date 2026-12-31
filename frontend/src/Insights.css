@@ -1,0 +1,364 @@
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 22px;
+}
+.topics a {
+  color: var(--text);
+  text-decoration: none;
+  font: 600 14px Inter;
+}
+.topics a:hover {
+  text-decoration: underline;
+}
+.explorer > .row,
+.lab-controls {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+.explorer > .row h3 {
+  font-size: 1.55rem;
+}
+.split {
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: 32px;
+}
+.split > * {
+  min-width: 0;
+}
+.explorer aside {
+  background: var(--raised);
+  border: 0;
+  border-radius: 9px;
+  padding: 21px;
+}
+.explorer aside label + label,
+.explorer fieldset {
+  margin-top: 16px;
+}
+.explorer aside .checkbox-label {
+  margin: 10px 0;
+}
+.explorer legend {
+  font-weight: 700;
+  font-size: 14px;
+}
+.explorer p,
+.study p {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+.highlight,
+.association {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.highlight strong {
+  display: block;
+  font: 500 33px Inter;
+  letter-spacing: -1px;
+}
+.highlight strong small {
+  font: 500 14px Inter;
+  letter-spacing: 0;
+}
+figure {
+  min-width: 0;
+}
+figure .row {
+  margin-bottom: 12px;
+}
+figure a {
+  font-size: 13px;
+}
+figure .quiet {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.axis {
+  text-align: center;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+figcaption {
+  max-width: 79ch;
+}
+figure details {
+  margin: 13px 0 0;
+  font-size: 13px;
+}
+.study {
+  padding: 26px 28px;
+  margin: 18px 0;
+  background: var(--paper);
+  border-radius: 13px;
+  scroll-margin-top: 12px;
+}
+.study .display,
+.lab .display,
+.about-grid .display {
+  font-size: 23px;
+  margin-bottom: 24px;
+}
+.study .split {
+  grid-template-columns: 1fr 1.55fr;
+  gap: 55px;
+}
+.study:nth-of-type(even) {
+  background: var(--paper);
+}
+.study label,
+.plot label {
+  display: block;
+  max-width: 320px;
+  margin-bottom: 16px;
+}
+.plot > .spread,
+.plot .association {
+  margin: 0 0 26px;
+  border-top: 0;
+}
+.plot .spread {
+  margin-top: 18px;
+}
+.box,
+.spectrum {
+  position: relative;
+  height: 40px;
+  margin: 20px 10px;
+}
+.iqr,
+.whisker,
+.mid {
+  position: absolute;
+}
+.iqr {
+  background: #af2529;
+  inset-block: 0;
+  border: 1px solid #d1363a;
+}
+.mid {
+  top: -5px;
+  bottom: -5px;
+  border-left: 3px solid #ddd;
+}
+.whisker {
+  inset: 20% 0;
+  border-inline: 2px solid #ddd;
+}
+.whisker:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px solid #ddd;
+}
+.spectrum {
+  background: linear-gradient(90deg, #888, #292929 50%, #b82025);
+  height: 15px;
+  margin: 20px 0 5px;
+}
+.spectrum span {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  border-left: 4px solid #ddd;
+  box-shadow: 0 0 0 2px white;
+}
+.missing {
+  display: flex;
+  gap: 13px;
+  background: var(--tint);
+  padding: 18px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.missing p {
+  margin: 5px 0 0;
+}
+.matrix {
+  font-size: 13px;
+}
+.matrix td,
+.matrix th {
+  padding: 8px 5px;
+}
+.matrix td {
+  border: 2px solid white;
+  text-align: center;
+  font-weight: 600;
+}
+.matrix th {
+  text-align: left;
+}
+.matrix.full th:not(:first-child) {
+  text-align: center;
+}
+.matrix td[data-focused="true"] {
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px #ddd;
+}
+.lab-controls {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.lab-controls label {
+  flex: auto;
+}
+.lab-error {
+  font-size: 38px;
+  margin: 16px 0;
+}
+.lab-error small {
+  font: 500 15px Inter;
+}
+.lab .form-grid {
+  margin: 15px 0;
+}
+.lab .chart-container {
+  margin: 12px 0;
+}
+.lab .study .split {
+  grid-template-columns: 1fr 1fr;
+}
+.lab .study h4 {
+  margin-top: 0;
+}
+.lab .study .metric {
+  margin: 12px 0;
+}
+.lab .study button {
+  margin: 5px 0;
+}
+@media (max-width: 1000px) {
+  .split,
+  .study .split,
+  .lab .study .split {
+    gap: 22px;
+  }
+  .matrix.full td:not([data-focused="true"]),
+  .matrix.full thead th:not(:first-child) {
+    display: none;
+  }
+  .matrix.full thead th:first-child {
+    display: table-cell;
+  }
+}
+@media (max-width: 800px) {
+  .split,
+  .study .split,
+  .lab .study .split {
+    grid-template-columns: 1fr;
+  }
+  .study {
+    padding: 18px;
+  }
+  .explorer aside {
+    padding: 15px;
+  }
+  .topics {
+    gap: 12px;
+  }
+  .highlight {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .highlight p {
+    margin: 0;
+  }
+  .highlight strong {
+    font-size: 20px;
+  }
+  .lab-controls label {
+    width: 100%;
+  }
+}
+.summary,
+.charts,
+.analysis,
+.filters {
+  display: grid;
+  gap: 15px;
+}
+.summary {
+  margin: -4px 0 22px;
+}
+.filters {
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 28px;
+  padding: 10px 18px;
+  align-items: center;
+  font-size: 13px;
+}
+.filters > div {
+  border-left: 1px solid var(--line);
+  padding-left: 25px;
+  font: 400 17px Slab;
+  color: var(--muted);
+}
+.filters strong {
+  font: 600 30px Inter;
+  color: #e94449;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.analysis {
+  grid-template-columns: minmax(0, 1.84fr) minmax(310px, 1fr);
+}
+.summary h3 {
+  font-size: 18px;
+}
+.summary p {
+  font-size: 13px;
+  margin: 3px 0 5px;
+}
+.charts .card,
+.analysis .card {
+  padding: 11px 15px;
+}
+.notes h3 {
+  background: var(--tint);
+  display: flex;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 4px;
+}
+.notes svg {
+  color: var(--accent);
+}
+.notes p {
+  margin: 11px 0;
+  color: var(--text);
+}
+.notes small {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+@media (max-width: 850px) {
+  .analysis,
+  .charts {
+    grid-template-columns: 100%;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .filters > div {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
+  }
+}

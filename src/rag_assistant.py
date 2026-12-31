@@ -10,12 +10,16 @@ from src.rag_retrieval import retrieve_documents
 load_dotenv()
 
 
-def answer_question(question):
+class MissingCredentials(RuntimeError):
+    pass
+
+
+def prepare_answer(question):
     if not question.strip():
         raise ValueError("Question cannot be empty.")
 
     if not os.getenv("GROQ_API_KEY"):
-        raise RuntimeError("Groq API key is missing.")
+        raise MissingCredentials("Groq API key is missing.")
 
     results = retrieve_documents(question)
 
@@ -43,16 +47,12 @@ def answer_question(question):
         max_retries=1
     )
 
-    chain = prompt | model | StrOutputParser()
+    sources = list(dict.fromkeys(r["source"] for r in results))
+    messages = prompt.format_messages(context=context, question=question)
+    return model, messages, sources
 
-    answer = chain.invoke({
-        "context": context,
-        "question": question
-    })
 
-    return {
-        "answer": answer,
-        "sources": list(dict.fromkeys(
-            r["source"] for r in results
-        ))
-    }
+def answer_question(question):
+    model, messages, sources = prepare_answer(question)
+    answer = (model | StrOutputParser()).invoke(messages)
+    return {"answer": answer, "sources": sources}

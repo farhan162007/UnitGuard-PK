@@ -23,7 +23,10 @@ consumption and generate optimized appliance usage plans.
 
 | File | Responsibility |
 |---|---|
-| src/App.jsx | Budget form and assessment dashboard |
+| src/App.jsx | Navigation and page state |
+| src/Dashboard.jsx and src/ForecastChart.jsx | Cycle inputs, meter and projections |
+| src/EnergyInsights.jsx and src/MLLab.jsx | Aggregate analysis and model comparison |
+| src/AIAssistant.jsx and src/api.js | Safe Markdown and POST streaming |
 | src/PlanMaker.jsx | Appliance selection and plan generation |
 | src/PlanReport.jsx | Optimization report and charts |
 | src/App.css | Component styling |
@@ -51,6 +54,8 @@ All these files are located inside the frontend directory.
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | /budget/assess | Budget assessment |
+| POST | /predict/billing and /predict/ac | Live forecasts |
+| POST | /rag/stream | Assistant events |
 | GET | /appliances | Retrieve appliance reference data |
 | POST | /plan/optimize | Generate optimized usage plan |
 
@@ -83,7 +88,7 @@ Open a separate terminal and start React:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -104,11 +109,9 @@ Appliance energy estimates assume constant rated power.
 Actual electricity consumption may vary.
 
 The Vite proxy is intended for local development.
-Production API routing will be configured during deployment.
+The production FastAPI wrapper mounts the backend at /api.
 
-The current frontend displays baseline budget assessments.
-Additional ML forecasts will be integrated after the ML API
-changes are merged.
+The daily average determines the signal. During supported cycles the trained forecast appears alongside it.
 
 
 ## Complete Website Interface
@@ -117,15 +120,16 @@ The UnitGuard PK frontend has been extended into a complete, responsive website 
 
 ### Website Sections
 
-- **Dashboard:** Allows users to assess their electricity consumption against a monthly target, compare baseline and machine learning predictions, and generate an optimized appliance usage plan.
+- **Dashboard:** Allows users to assess their electricity consumption against a monthly target, compare baseline and machine learning predictions, and open the planner for an active Red assessment.
+- **Appliance Planner:** Select a name to edit or remove an appliance. Adjust planned hours to preview savings. Generate plan calculates recommendations using the current hours, minimums and locks.
 - **Energy Insights:** Presents historical electricity consumption patterns through interactive monthly, city-wise, seasonal and correlation charts.
-- **ML Lab:** Displays model evaluation results and allows users to generate live AC consumption predictions.
+- **ML Lab:** Displays model evaluation results and allows users to generate live billing and AC consumption predictions.
 - **AI Assistant:** Answers electricity-related questions using the project's knowledge base through the RAG API.
-- **About:** Introduces the project, its objectives, technologies, team contributions and limitations.
+- **About & Sources:** Introduces the project, its objectives, technologies, team contributions and limitations.
 
 ### Interface Design
 
-The website uses a consistent green color scheme, reusable cards, icons, interactive charts and responsive layouts. Previously entered information and generated results are preserved when users switch between website sections during the same session.
+The dashboard begins with a labelled example. Enter my readings starts a fresh assessment. The solid line estimates prior usage at average pace. The dashed line projects the rest of the cycle. Compare shows totals. Energy Insights supports 18 perspectives and optional local aggregates. See the [review guide](platform_enhancement_report.md). Previously entered information and generated results are preserved when users switch between website sections during the same session.
 
 ### Backend Integration
 
@@ -139,7 +143,7 @@ The AI Assistant requires a locally configured Groq API key. The actual key must
 
 ## Dual-Strategy Optimization Interface
 
-The Plan Maker provides an optimization strategy dropdown
+The Plan Maker provides optimization strategy radio buttons
 before the Generate Plan button.
 
 Balanced Reduction is selected by default. Users can switch

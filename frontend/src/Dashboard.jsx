@@ -1,343 +1,274 @@
-
-import { useState } from "react";
+import { useCallback, lazy, Suspense, useEffect, useState, useRef } from "react";
 import {
-  Zap, Target, TrendingUp, CalendarDays,
-  ShieldCheck, ArrowRight, Activity
+  ArrowRight,
+  Zap,
+  Target,
+  CalendarDays,
+  TrendingUp,
+  TriangleAlert,
+  CircleCheck,
+  Calculator,
+  Info,
+  Clock,
+  CircleHelp,
+  X,
+  ArrowDownRight,
 } from "lucide-react";
-import {
-  LineChart, Line, XAxis, YAxis, Tooltip,
-  CartesianGrid, ResponsiveContainer, Legend,
-  ReferenceLine
-} from "recharts";
-import PlanMaker from "./PlanMaker";
 import { postAPI } from "./api";
+import BillingInputs from "./BillingInputs";
+import { example, blank, toBudget } from "./billing";
 
-function format(value) {
-  return value == null ? "—" : value.toFixed(2);
-}
+const ForecastChart = lazy(() => import("./ForecastChart"));
 
-function Dashboard() {
-  const [target, setTarget] = useState("");
-  const [consumed, setConsumed] = useState("");
-  const [days, setDays] = useState("");
-  const [cycle, setCycle] = useState("30");
-  const [result, setResult] = useState(null);
-  const [budget, setBudget] = useState(null);
-  const [forecast, setForecast] = useState(null);
+const format = (value) => (value == null ? "—" : Number(value.toFixed(2)).toLocaleString("en-US"));
+function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
+  const [values, setValues] = useState(example);
+
+  const [ml, setMl] = useState(null);
   const [message, setMessage] = useState("");
-  const [forecastMessage, setForecastMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const guide = useRef(null);
+  const started = useRef(false);
+  const outlook = useRef(null);
+  const firstField = useRef(null);
 
-  async function assessBudget(event) {
-    event.preventDefault();
-
-    setMessage("");
-    setForecastMessage("");
-    setResult(null);
-    setBudget(null);
-    setForecast(null);
-
-    const data = {
-      target_units: Number(target),
-      consumed_units: Number(consumed),
-      days_passed: Number(days),
-      billing_days: Number(cycle)
-    };
-
-    if (data.days_passed > data.billing_days) {
-      setMessage("Days passed cannot exceed the billing cycle.");
-      return;
-    }
-
-    if (data.days_passed === 0 && data.consumed_units > 0) {
-      setMessage("Consumed units must be zero on day zero.");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const output = await postAPI("/budget/assess", data);
-
-      setResult(output);
-      setBudget(data);
-
+  const assess = useCallback(
+    async (data, submitted = false) => {
+      setLoading(true);
+      setMessage("");
+      setResult(null);
+      setMl(null);
       try {
-        const prediction = await postAPI("/predict/billing", data);
-        setForecast(prediction);
-      } catch {
-        setForecastMessage(
-          "ML forecast unavailable. Budget assessment remains valid."
-        );
+        const output = await postAPI("/budget/assess", data);
+        setResult(output);
+        if (submitted && window.innerWidth <= 830)
+          outlook.current?.scrollIntoView({ block: "center" });
+        if (output.days_passed && output.remaining_days) {
+          const forecast = await postAPI("/predict/billing", data).catch(() => null);
+          setMl(forecast?.ml_prediction ?? null);
+        }
+      } catch (error) {
+        setMessage(error.message);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      setMessage(error.message);
-    } finally {
-      setLoading(false);
+    },
+    [setResult],
+  );
+  // The labelled example uses the same services as a household assessment.
+  useEffect(() => {
+    if (!started.current) {
+      started.current = true;
+      assess(toBudget(example));
     }
+  }, [assess]);
+  function edit(next) {
+    setValues(next);
+    setResult(null);
+    setDemo(false);
+    setMessage("");
+    setMl(null);
   }
-
-  function createChartData() {
-    if (!result || !budget || result.projected_units == null) {
-      return [];
-    }
-
-    const elapsed = budget.days_passed;
-    const total = budget.billing_days;
-    const used = budget.consumed_units;
-    const average = used / elapsed;
-    const ml = forecast?.ml_prediction;
-
-    const points = [
-      { day: 0, baseline: 0, ml: null },
-      { day: elapsed, baseline: used, ml: ml == null ? null : used }
-    ];
-
-    if (elapsed < total) {
-      points.push({
-        day: total,
-        baseline: average * total,
-        ml: ml ?? null
-      });
-    }
-
-    return points;
-  }
-
-  const metrics = [
-    { label: "Monthly target", value: budget?.target_units, icon: Target },
-    { label: "Consumed units", value: budget?.consumed_units, icon: Zap },
-    { label: "Projected usage", value: result?.projected_units, icon: TrendingUp },
-    { label: "Daily allowance", value: result?.allowed_daily_units, icon: CalendarDays }
-  ];
-
+  const red = result?.signal === "Red";
+  const ready = result?.projected_units != null;
+  const Status = red ? TriangleAlert : ready ? CircleCheck : Clock;
+  const {
+    projected_units: forecast,
+    consumed_units: used,
+    target_units: target,
+    remaining_days: left,
+    average_daily_units: pace,
+  } = result ?? {};
   return (
-    <>
-      <section className="hero">
-        <div>
-          <span className="eyebrow">
-            INTELLIGENT ELECTRICITY MANAGEMENT
-          </span>
-
-          <h2>Take control of your electricity.</h2>
-
-          <p>
-            Understand your consumption, predict your usage
-            and build a personalized electricity-saving plan.
-          </p>
-
-          <div className="hero-note">
-            <ShieldCheck size={19} />
-            Essential appliance protection
-          </div>
-        </div>
-
-        <div className="hero-art">
-          <Activity size={120} strokeWidth={1.2} />
-        </div>
+    <div className="dashboard">
+      <section className="page-intro">
+        <h2>Your electricity budget</h2>
+        <p>Plan the rest of your billing cycle</p>
       </section>
-
-      <div className="metric-grid">
-        {metrics.map(({ label, value, icon: Icon }) => (
-          <div className="stat-card" key={label}>
-            <div className="stat-icon">
-              <Icon size={21} />
-            </div>
-            <span>{label}</span>
-            <strong>{format(value)} <small>kWh</small></strong>
-          </div>
-        ))}
-      </div>
-
-      <div className="dashboard-grid">
-        <section className="card">
-          <span className="eyebrow">STEP 01</span>
-          <h3>Budget Assessment</h3>
-
-          <p className="description">
-            Enter your current billing-cycle information.
-          </p>
-
-          <form onSubmit={assessBudget}>
-            <div className="form-grid">
-              <label>
-                Target units (kWh)
-                <input
-                  type="number"
-                  min="0.01"
-                  step="any"
-                  placeholder="200"
-                  value={target}
-                  onChange={e => setTarget(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Consumed units (kWh)
-                <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  placeholder="150"
-                  value={consumed}
-                  onChange={e => setConsumed(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Days passed
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder="20"
-                  value={days}
-                  onChange={e => setDays(e.target.value)}
-                  required
-                />
-              </label>
-
-              <label>
-                Billing cycle (days)
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={cycle}
-                  onChange={e => setCycle(e.target.value)}
-                  required
-                />
-              </label>
-            </div>
-
-            <button className="primary-action" disabled={loading}>
-              {loading ? "Assessing..." : "Assess Budget"}
-              <ArrowRight size={18} />
-            </button>
-
-            {message && <p className="error" role="alert">{message}</p>}
-          </form>
-        </section>
-
-        <section className="card">
-          <span className="eyebrow">STEP 02</span>
-          <h3>Consumption Assessment</h3>
-
-          {result ? (
-            <>
-              <p className={`signal ${result.signal.toLowerCase()}`}>
-                {result.signal === "Green"
-                  ? "On track"
-                  : result.signal === "Red"
-                    ? "Over target"
-                    : "Insufficient consumption history"}
-              </p>
-
-              <div className="form-grid">
-                <div className="metric">
-                  Remaining units
-                  <strong>{format(result.remaining_units)} kWh</strong>
-                </div>
-
-                <div className="metric">
-                  Daily reduction required
-                  <strong>
-                    {format(result.required_daily_reduction)} kWh
-                  </strong>
-                </div>
-              </div>
-
-              <p>{result.message}</p>
-            </>
-          ) : (
-            <div className="empty-state">
-              <Activity size={42} />
-              <p>Your assessment will appear here.</p>
-            </div>
-          )}
-        </section>
-      </div>
-
-      {result && (
-        <section className="card">
-          <span className="eyebrow">PREDICTIVE ANALYTICS</span>
-          <h3>Billing Consumption Forecast</h3>
-
-          <div className="form-grid">
-            <div className="metric">
-              Daily-average baseline
-              <strong>{format(result.projected_units)} kWh</strong>
-            </div>
-
-            <div className="metric">
-              Additional ML forecast
+      <div className="stats">
+        {[
+          ["Target", Target, target],
+          ["Used", Zap, used],
+          ["Days left", CalendarDays, left],
+          [left === 0 ? "Cycle total" : "Forecast", TrendingUp, forecast],
+        ].map(([label, Icon, n]) => (
+          <div className="card stat" key={label}>
+            <Icon size={27} />
+            <div>
+              {label}
               <strong>
-                {forecast?.ml_prediction == null
-                  ? "Unavailable"
-                  : `${format(forecast.ml_prediction)} kWh`}
+                {format(n)}
+                {label !== "Days left" && " kWh"}
               </strong>
             </div>
           </div>
-
-          {forecastMessage && (
-            <p className="description">{forecastMessage}</p>
+        ))}
+      </div>
+      <div className="overview">
+        <section className="card timeline">
+          {ready ? (
+            active && (
+              <Suspense fallback="Loading chart…">
+                <ForecastChart result={result} ml={ml} />
+              </Suspense>
+            )
+          ) : (
+            <p role="status">
+              {loading
+                ? "Calculating usage…"
+                : result
+                  ? "Pending · Check again after the first full day."
+                  : "Enter your readings below and update the forecast."}
+            </p>
           )}
-
-          {createChartData().length > 0 && (
-            <div className="chart-container">
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={createChartData()}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="day" type="number"
-                    domain={[0, budget.billing_days]}
-                    tickFormatter={day => `Day ${day}`} />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-
-                  <ReferenceLine
-                    y={budget.target_units}
-                    stroke="#d97706"
-                    strokeDasharray="5 5"
-                    label="Target"
-                  />
-
-                  <Line
-                    dataKey="baseline"
-                    name="Baseline (kWh)"
-                    stroke="#16805b"
-                    strokeWidth={3}
-                    type="linear"
-                  />
-
-                  <Line
-                    dataKey="ml"
-                    name="ML forecast (kWh)"
-                    stroke="#0d9488"
-                    strokeDasharray="5 5"
-                    strokeWidth={3}
-                    type="linear"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+        </section>
+        <section ref={outlook} className="card outlook" aria-live="polite">
+          <div className={red ? "danger" : ""}>
+            <Status aria-label={result?.signal} />
+            <div>
+              <strong>
+                {red
+                  ? format(result.projected_excess) + " kWh over target"
+                  : ready
+                    ? "Within target"
+                    : result
+                      ? "Pending"
+                      : "Awaiting forecast"}
+              </strong>
+              <p>
+                {red && left > 0 && used < target
+                  ? "Your forecast is " +
+                    format(forecast) +
+                    " kWh, which is " +
+                    format(result.projected_excess) +
+                    " kWh (" +
+                    format((result.projected_excess / target) * 100) +
+                    "%) above your target of " +
+                    format(target) +
+                    " kWh."
+                  : result?.message || "Update your plan to see your budget status."}
+              </p>
             </div>
+          </div>
+          <div>
+            <Calculator />
+            <div>
+              <strong>
+                {left === 0 ? "Cycle complete" : format(result?.allowed_daily_units) + " kWh/day"}
+              </strong>
+              <p>{left === 0 ? "Final reading" : "remaining budget"}</p>
+            </div>
+          </div>
+          {result?.show_plan_maker ? (
+            <button onClick={() => openPage("Appliance Planner")}>
+              Create savings plan <ArrowRight size={20} />
+            </button>
+          ) : (
+            <button onClick={() => firstField.current.querySelector("input").focus()}>
+              Edit readings
+            </button>
           )}
-
-          <p className="description">
-            The chart shows an estimated consumption trajectory,
-            not measured daily readings. The mathematical baseline
-            remains the primary budget assessment method.
+        </section>
+      </div>
+      <div className="lower">
+        <section className="card inputs" ref={firstField}>
+          <h3>Update your plan</h3>
+          <p>Enter your current usage and billing details to recalculate the forecast.</p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              assess(toBudget(values), true);
+            }}
+          >
+            <fieldset disabled={loading}>
+              <BillingInputs values={values} onChange={edit} />
+              <button>{loading ? "Checking…" : "Update forecast"}</button>
+            </fieldset>
+            {message && (
+              <p className="error" role="alert">
+                {message}
+              </p>
+            )}
+          </form>
+        </section>
+        <section className="card method">
+          <h3>
+            <Info size={21} /> Forecast methodology
+          </h3>
+          <p>
+            {ready ? (
+              <>
+                Projects your total units using your average daily usage so far. {format(used)} kWh
+                ÷ {result.days_passed} days ≈ {format(pace)} kWh/day.
+                <br />
+                Forecast ≈ {format(pace)} × {result.billing_days} days = {format(forecast)} kWh.
+              </>
+            ) : (
+              "After one full day, we multiply average daily usage by the number of billing days."
+            )}
           </p>
         </section>
-      )}
-
-      {result?.show_plan_maker && (
-        <PlanMaker budget={budget} />
-      )}
-    </>
+      </div>
+      <div className="card row">
+        <div>
+          {result && (
+            <p>
+              {result.signal} · {format(Math.abs(result.remaining_units))} kWh{" "}
+              {result.remaining_units < 0 ? "over budget" : "remaining"} ·{" "}
+              {format((100 * used) / target)}% used · Day {result.days_passed} of{" "}
+              {result.billing_days}
+            </p>
+          )}
+          {ready && left > 0 && (
+            <p>
+              Baseline {format(forecast)} kWh determines status · ML{" "}
+              {loading ? "calculating…" : ml == null ? "unavailable" : format(ml) + " kWh"}{" "}
+              {red && " · Reduce by " + format(result.required_daily_reduction) + " kWh/day"}
+            </p>
+          )}
+        </div>
+        <button className="quiet" onClick={() => guide.current.showModal()}>
+          <CircleHelp size={15} />
+          Reading guide
+        </button>
+        <button
+          className="quiet"
+          disabled={loading}
+          onClick={() => {
+            if (demo) {
+              edit(blank);
+              firstField.current.querySelector("input").focus();
+            } else {
+              setValues(example);
+              setDemo(true);
+              assess(toBudget(example));
+            }
+          }}
+        >
+          {demo ? "Enter my readings" : "Use example"} <ArrowDownRight size={16} />
+        </button>
+      </div>
+      <dialog ref={guide} aria-label="Reading guide">
+        <div className="row">
+          <h3>Reading guide</h3>
+          <button className="quiet" aria-label="Close" onClick={() => guide.current.close()}>
+            <X size={17} />
+          </button>
+        </div>
+        <ol>
+          <li>Choose the total units you want to stay under this billing cycle.</li>
+          <li>
+            Subtract the opening meter reading on your bill from today’s reading on the same
+            register.
+          </li>
+          <li>Count full days since that reading. On day zero, enter zero units.</li>
+          <li>
+            Enter the number of days in the full cycle and check your budget. A Red result during
+            the cycle opens the appliance planner.
+          </li>
+        </ol>
+      </dialog>
+    </div>
   );
 }
-
 export default Dashboard;
