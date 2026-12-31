@@ -6,15 +6,15 @@
 }
 :root {
   font-family: Manrope, Arial, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
-  color: #143940;
-  background: #f6f5ee;
-  --petrol: #103d46;
-  --amber: #ffc34c;
-  --line: #d8dfd9;
-  --muted: #51676b;
-  --paper: #fffefa;
+  color: #192537;
+  background: #f5f4ee;
+  --petrol: #192537;
+  --amber: #ffbf2f;
+  --line: #e3e2dc;
+  --muted: #55606e;
+  --paper: #fff;
   font-variant-numeric: tabular-nums;
 }
 * {
@@ -36,6 +36,39 @@ fieldset {
 h1,
 h2,
 h3,
+h4 {
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+h1,
+h3,
+h4,
+button,
+summary,
+nav,
+.stat strong {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 600;
+}
+h1 {
+  font-size: 23px;
+  letter-spacing: -1.2px;
+  font-weight: 750;
+}
+h2,
+.display {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-size: clamp(40px, 4vw, 58px);
+}
+h3 {
+  font-size: 1.32rem;
+  letter-spacing: -0.035em;
+  margin: 0 0 14px;
+}
 h4 {
   line-height: 1.25;
   letter-spacing: -0.035em;
@@ -65,7 +98,7 @@ svg {
 }
 h3 svg {
   margin-right: 6px;
-  color: #267067;
+  color: #51556d;
 }
 button,
 input,
@@ -132,13 +165,13 @@ textarea {
   display: block;
   margin-top: 7px;
   background: white;
-  border: 1px solid #abbcb9;
+  border: 1px solid #c7c9ca;
   border-radius: 6px;
-  padding: 12px 13px;
+  padding: 10px 12px;
   line-height: 1.4;
   font-size: 1rem;
   font-weight: 550;
-  min-height: 48px;
+  min-height: 43px;
 }
 input::placeholder,
 textarea::placeholder {
@@ -183,4 +216,23 @@ td:first-child {
 }
 th {
   background: #eef2ee;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-display: swap;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
 }

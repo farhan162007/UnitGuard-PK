@@ -97,12 +97,23 @@ function PlanReport({ plan }) {
         </BarChart>
       </ResponsiveContainer>
 
-      <h4>Appliance Recommendations</h4>
+      <h4>Appliance recommendations</h4>
+      <small>Original → recommended hours per day. Teal shows the share kept.</small>
 
       {plan.appliances.map((item, index) => (
         <div className="appliance-row" key={index}>
           <div>
             <strong>{item.appliance_name}</strong>
+            <div className="mini-bar">
+              <div
+                style={{
+                  width:
+                    (item.original_hours
+                      ? (100 * item.recommended_hours) / item.original_hours
+                      : 0) + "%",
+                }}
+              />
+            </div>
 
             <p>{item.essential ? "Essential - Protected" : "Flexible Appliance"}</p>
 

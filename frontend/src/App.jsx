@@ -1,5 +1,14 @@
 import { lazy, Suspense, useState } from "react";
-import { Zap, LayoutDashboard, ChartNoAxesCombined, FlaskConical, Bot, Info } from "lucide-react";
+import {
+  Zap,
+  BookOpen,
+  ArrowUpRight,
+  LayoutDashboard,
+  ChartNoAxesCombined,
+  FlaskConical,
+  Bot,
+  Info,
+} from "lucide-react";
 
 import Dashboard from "./Dashboard";
 const EnergyInsights = lazy(() => import("./EnergyInsights"));
@@ -34,7 +43,9 @@ function App() {
       <header className="site-header">
         <div className="header-inner">
           <div className="brand">
-            <Zap size={33} fill="currentColor" />
+            <span className="mark">
+              <Zap size={24} fill="currentColor" />
+            </span>
             <h1>
               UnitGuard <span>PK</span>
             </h1>
@@ -52,6 +63,15 @@ function App() {
               </button>
             ))}
           </nav>
+          <a
+            className="repo"
+            href="https://github.com/farhan162007/UnitGuard-PK"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BookOpen size={17} />
+            Project docs <ArrowUpRight size={14} />
+          </a>
         </div>
       </header>
 

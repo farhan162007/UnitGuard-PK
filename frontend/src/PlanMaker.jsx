@@ -108,6 +108,8 @@ function PlanMaker({ budget, active }) {
     }
   }
 
+  const units = selected.map((item) => (item.power_watts * item.hours * item.quantity) / 1000);
+  const total = units.reduce((sum, value) => sum + value, 0);
   return (
     <section className="card">
       <span className="eyebrow">Savings planner</span>
@@ -214,17 +216,21 @@ function PlanMaker({ budget, active }) {
         </button>
       </form>
 
+      {selected.length > 0 && <h4>Appliance mix · {total.toFixed(2)} kWh/day</h4>}
       {selected.map((item, index) => (
         <div className="appliance-row" key={index}>
           <div>
             <strong>{item.appliance_name}</strong>
+            <div className="mini-bar">
+              <div style={{ width: (total ? (100 * units[index]) / total : 0) + "%" }} />
+            </div>
             <p>
               {item.hours} hours | Quantity: {item.quantity}
               {" | "}
               {item.essential ? "Essential" : `Flexible · minimum ${item.min_hours} h`} ·{" "}
               {item.power_watts} W
             </p>
-            <p>{((item.power_watts * item.hours * item.quantity) / 1000).toFixed(2)} kWh/day</p>
+            <p>{units[index].toFixed(2)} kWh/day</p>
           </div>
 
           <button

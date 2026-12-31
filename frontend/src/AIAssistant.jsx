@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { Send, BookOpen, Trash2, Square, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Send, BookOpen, Trash2, Square, RotateCcw } from "lucide-react";
 import Markdown from "react-markdown";
 import { streamAnswer } from "./api";
 
@@ -91,9 +91,11 @@ export default function AIAssistant() {
 
   return (
     <>
-      <section className="page-intro">
+      <section className="page-intro ask-title">
         <span className="eyebrow">Project knowledge base</span>
-        <h2>AI Assistant</h2>
+        <h2>
+          AI <em>Assistant</em>
+        </h2>
         <p>
           Ask about electricity use, savings or the research. Each question goes to Groq separately.
           Leave out personal details.
@@ -129,7 +131,7 @@ export default function AIAssistant() {
             <div className="form-grid">
               {suggestions.map((text) => (
                 <button className="quiet" key={text} onClick={() => ask(text)}>
-                  {text}
+                  {text} <ArrowUpRight size={17} />
                 </button>
               ))}
             </div>
