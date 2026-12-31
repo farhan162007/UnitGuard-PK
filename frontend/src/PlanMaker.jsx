@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import PlanReport from "./PlanReport";
 
@@ -15,6 +14,7 @@ function PlanMaker({ budget }) {
   const [plan, setPlan] = useState(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [strategy, setStrategy] = useState("balanced");
 
   useEffect(() => {
     fetch("/api/appliances")
@@ -95,7 +95,8 @@ function PlanMaker({ budget }) {
         },
         body: JSON.stringify({
           ...budget,
-          selected_appliances: selected
+          selected_appliances: selected,
+          strategy: strategy
         })
       });
 
@@ -249,6 +250,35 @@ function PlanMaker({ budget }) {
           </button>
         </div>
       ))}
+
+      <div className="form-grid">
+        <label>
+          Optimization Strategy
+          <select
+            value={strategy}
+            disabled={loading}
+            onChange={e => {
+              setStrategy(e.target.value);
+              setPlan(null);
+              setMessage("");
+            }}
+          >
+            <option value="balanced">
+              Balanced Reduction (Recommended)
+            </option>
+
+            <option value="minimum_hours">
+              Minimum Hours Reduction
+            </option>
+          </select>
+        </label>
+      </div>
+
+      <p className="description">
+        {strategy === "balanced"
+          ? "Distributes reductions proportionally across flexible appliances."
+          : "Prioritizes higher-power appliances to minimize total reduction hours."}
+      </p>
 
       <button
         type="button"

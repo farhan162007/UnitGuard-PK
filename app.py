@@ -1,4 +1,4 @@
-
+from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -38,6 +38,8 @@ class ApplianceRequest(BaseModel):
 
 class PlanRequest(BudgetRequest):
     selected_appliances: list[ApplianceRequest]
+    strategy: Literal["balanced", "minimum_hours"] = "minimum_hours"
+
 
 class RAGRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
@@ -114,7 +116,8 @@ def optimize_plan(data: PlanRequest):
             data.consumed_units,
             data.days_passed,
             selected,
-            data.billing_days
+            data.billing_days,
+            data.strategy
         )
 
     except ValueError as e:
@@ -125,6 +128,7 @@ def optimize_plan(data: PlanRequest):
             status_code=500,
             detail="Unable to generate optimization plan."
         )
+
 
 @app.post("/predict/billing")
 def billing_prediction(data: BudgetRequest):
@@ -156,6 +160,7 @@ def billing_prediction(data: BudgetRequest):
 
     except FileNotFoundError:
         raise HTTPException(status_code=503, detail="ML model unavailable")
+
 
 class ACPredictionRequest(BaseModel):
     month: int = Field(ge=1, le=12, strict=True)

@@ -136,3 +136,16 @@ The frontend communicates with FastAPI through the Vite development proxy. Exist
 The frontend was checked for budget assessment, appliance optimization, model predictions, AI Assistant responses, navigation state preservation and responsive layouts. Code quality and production build verification were performed using npm run lint and npm run build.
 
 The AI Assistant requires a locally configured Groq API key. The actual key must not be included in the GitHub repository.
+
+## Dual-Strategy Optimization Interface
+
+The Plan Maker provides an optimization strategy dropdown
+before the Generate Plan button.
+
+Balanced Reduction is selected by default. Users can switch
+to Minimum Hours Reduction according to their preferences.
+
+Changing the strategy clears the previous optimization report.
+
+The selected strategy is sent to the FastAPI optimization
+endpoint and displayed in the generated report.
