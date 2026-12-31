@@ -7,9 +7,11 @@ from src.appliance_manager import load_appliances
 from src.plan_optimizer import generate_optimized_plan
 from src.prediction import predict_consumption
 from src.appliance_prediction import predict_ac
-import logging
+import json
+from contextlib import aclosing
+from fastapi.responses import StreamingResponse
 from groq import RateLimitError, APIConnectionError, APIStatusError
-from src.rag_assistant import answer_question
+from src.rag_assistant import answer_question, prepare_answer, MissingCredentials
 
 app = FastAPI(
     title="UnitGuard PK",
@@ -203,5 +205,51 @@ def ask_rag(data: RAGRequest):
         raise HTTPException(502, "AI provider could not complete the request.")
 
     except Exception:
-        logging.exception("RAG request failed")
         raise HTTPException(500, "Unable to generate an answer.")
+
+def event(kind, value=None):
+    return f"event: {kind}\ndata: {json.dumps(value)}\n\n"
+
+
+async def answer_events(model, messages, sources):
+    yield event("sources", sources)
+    has_text = False
+    finish = None
+    try:
+        # Closing the iterator also releases the provider stream on cancellation.
+        async with aclosing(model.astream(messages)) as chunks:
+            async for chunk in chunks:
+                finish = chunk.response_metadata.get("finish_reason") or finish
+                if chunk.content:
+                    has_text |= bool(chunk.content.strip())
+                    yield event("delta", chunk.content)
+    except RateLimitError:
+        yield event("error", "AI usage limit reached. Try again later.")
+    except APIConnectionError:
+        yield event("error", "Connection to the AI service was lost.")
+    except Exception:
+        yield event("error", "The provider could not finish this answer.")
+    else:
+        if has_text and finish == "stop":
+            yield event("done")
+        else:
+            yield event("error", "Incomplete answer. Try a shorter question.")
+
+
+@app.post("/rag/stream", response_class=StreamingResponse)
+def stream_rag(data: RAGRequest):
+    question = data.question.strip()
+    if not question:
+        raise HTTPException(422, "Question cannot be empty.")
+    try:
+        model, messages, sources = prepare_answer(question)
+    except MissingCredentials:
+        raise HTTPException(503, "The assistant is not configured on this server.")
+    except Exception:
+        raise HTTPException(503, "Unable to prepare the assistant.")
+
+    return StreamingResponse(
+        answer_events(model, messages, sources),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no"},
+    )
