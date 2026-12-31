@@ -1,10 +1,15 @@
+
 # UnitGuard PK
 
 ### Intelligent Electricity Consumption and Budget Optimization System
 
-UnitGuard PK is a data science semester project designed to help Pakistani households monitor electricity consumption, predict billing-cycle usage and manage their electricity unit targets.
+UnitGuard PK is an Introduction to Data Science semester project designed to help Pakistani households monitor electricity consumption, predict billing-cycle usage and manage their electricity unit targets.
 
 The system combines data analysis, machine learning, mathematical optimization and Retrieval-Augmented Generation (RAG) to provide electricity consumption insights and personalized usage recommendations.
+
+**Live Website:** YOUR_LIVE_WEBSITE_URL
+
+**GitHub Repository:** https://github.com/farhan162007/UnitGuard-PK
 
 ---
 
@@ -191,6 +196,23 @@ Exploratory data analysis was performed to understand household electricity cons
 | Peshawar | 16.43 kWh |
 | Islamabad | 14.87 kWh |
 | Skardu | 6.14 kWh |
+
+### Monthly Average Daily Consumption
+
+| Month | Average Daily Consumption |
+|---|---:|
+| January | 12.09 kWh |
+| February | 10.42 kWh |
+| March | 10.72 kWh |
+| April | 13.57 kWh |
+| May | 24.21 kWh |
+| June | 30.02 kWh |
+| July | 29.56 kWh |
+| August | 22.65 kWh |
+| September | 23.03 kWh |
+| October | 17.41 kWh |
+| November | 11.36 kWh |
+| December | 11.11 kWh |
 
 ### Seasonal Average Daily Consumption
 
@@ -610,11 +632,11 @@ The project uses FastAPI to connect the application modules with the frontend.
 | POST | /plan/optimize | Generate optimized usage plan |
 | POST | /predict/billing | Billing-cycle consumption prediction |
 | POST | /predict/ac | Next-day AC consumption prediction |
-| POST | /rag/ask | Knowledge-based AI assistance |
+| POST | /rag/ask | Knowledge-based AI assistant |
 
 ### Optimization Strategy Parameter
 
-The optimization endpoint supports an optional strategy field.
+The optimization API supports an optional strategy field.
 
 | Value | Description |
 |---|---|
@@ -745,7 +767,7 @@ The knowledge base contains documents covering:
 - Machine learning models and their limitations.
 - Historical electricity consumption insights.
 
-The assistant can explain both appliance optimization strategies.
+The assistant's knowledge base includes information about both appliance optimization strategies.
 
 ### RAG Workflow
 
@@ -779,6 +801,10 @@ The updated implementation:
 - Uses FAISS similarity-based retrieval.
 - Preserves knowledge-based answer generation.
 - Returns retrieved source filenames.
+
+The TF-IDF vectorizer uses English stop-word removal and unigram and bigram features.
+
+Document vectors are converted into float32 format and stored in a FAISS inner-product index.
 
 The TF-IDF vectorizer and FAISS index are prepared automatically during the first retrieval request and cached for subsequent requests.
 
@@ -900,7 +926,7 @@ UnitGuard-PK/
 |-- README.md
 ```
 
-This structure highlights the main implementation files. Generated datasets and environment files are maintained locally.
+This structure highlights the main implementation files. Generated datasets and private environment files are maintained locally.
 
 ## 16. Installation and Local Setup
 
@@ -1007,7 +1033,7 @@ The Vite development proxy forwards frontend API requests to the FastAPI backend
 
 ### Step 8: Launch Jupyter Notebook
 
-For data science and machine learning notebooks:
+For data science and machine learning notebooks, run the following command from the repository root:
 
 ```cmd
 python -m notebook
@@ -1101,7 +1127,15 @@ The GroqCloud API key is configured through the hosting platform's environment v
 
 The original application and lightweight RAG implementation have been deployed and verified.
 
-The dual-strategy optimization enhancement has been implemented locally. Final integration, redeployment and production verification are the remaining release tasks.
+The dual-strategy optimization enhancement has been implemented and integrated into the main branch.
+
+The latest production verification status is recorded in the project completion checklist below.
+
+### Live Website
+
+YOUR_LIVE_WEBSITE_URL
+
+The application is hosted on Render. Initial requests may take longer if the hosting service has entered an inactive state.
 
 Detailed deployment information is available in [Deployment Documentation](docs/deployment_documentation.md).
 
@@ -1135,9 +1169,11 @@ The project was developed collaboratively using Git and GitHub.
 | enhancement/balanced-docs | Optimization methodology and documentation enhancement |
 | enhancement/dual-optimization | Dual-strategy optimization implementation |
 
-Development changes are reviewed and integrated into the main branch through pull requests.
+Development changes were reviewed and integrated into the main branch through pull requests.
 
-Both teammates contribute to testing, documentation, integration and deployment.
+Both teammates contributed to testing, documentation, integration and deployment.
+
+The project followed a structured development workflow covering dataset preparation, machine learning, mathematical optimization, API development, frontend development, RAG integration and production deployment.
 
 ## 21. Team Members
 
@@ -1158,6 +1194,7 @@ Responsibilities:
 - Model evaluation and prediction modules.
 - RAG knowledge base and retrieval development.
 - Independent mathematical verification.
+- Optimization methodology documentation.
 - Technical documentation.
 
 ### Muhammad Ebad Tariq
@@ -1222,7 +1259,8 @@ Both teammates collaborated on project planning, verification, documentation and
 - [x] Retrieved source references
 - [x] RAG API integration
 - [x] Lightweight production implementation
-- [x] Initial production verification
+- [x] Lightweight RAG production verification
+- [x] Dual-strategy knowledge base update
 
 ### Testing and Finalization
 
@@ -1235,10 +1273,12 @@ Both teammates collaborated on project planning, verification, documentation and
 - [x] Frontend production build
 - [x] Initial Docker deployment
 - [x] Initial live website verification
-- [ ] Dual-strategy enhancement integration
+- [x] Dual-strategy enhancement integration
 - [ ] Updated production deployment verification
 - [ ] Final repository and documentation review
 - [ ] Final project submission
+
+All planned core application features and machine learning components have been implemented. Remaining activities relate to final release verification, documentation and academic submission.
 
 ## 23. Project Limitations
 
@@ -1255,6 +1295,7 @@ Both teammates collaborated on project planning, verification, documentation and
 - RAG-generated answers may contain inaccuracies.
 - TF-IDF retrieval may be less effective at understanding synonyms and semantic relationships.
 - External AI service availability and usage limits may affect the assistant.
+- Hosting service limitations may affect response times.
 - The application does not replace official electricity billing information.
 
 ## 24. Future Improvements
@@ -1286,4 +1327,6 @@ The system is intended as an academic decision-support tool that helps users mak
 
 **UnitGuard PK — Intelligent Electricity Consumption and Budget Optimization System**
 
-Introduction to Data Science Semester Project
+**Introduction to Data Science Semester Project**
+
+Developed by Farhan Ashraf and Muhammad Ebad Tariq.
