@@ -1,4 +1,3 @@
-
 from scipy.optimize import linprog
 from src.appliance_manager import (
     validate_power,
@@ -10,10 +9,15 @@ from src.budget_assessment import validate_units
 from src.plan_preparation import prepare_plan
 
 
-def optimize_appliances(appliances, required_savings):
+def optimize_appliances(
+    appliances, required_savings, strategy="minimum_hours"
+):
     required_savings = validate_units(
         required_savings, "Required savings"
     )
+
+    if strategy not in ("balanced", "minimum_hours"):
+        raise ValueError("Invalid optimization strategy.")
 
     if not isinstance(appliances, list) or not appliances:
         raise ValueError("Select at least one appliance.")
@@ -45,22 +49,39 @@ def optimize_appliances(appliances, required_savings):
 
     achievable_savings = min(required_savings, max_savings)
 
-    result = linprog(
-        c=[1] * len(appliances),
-        A_ub=[[-power for power in powers]],
-        b_ub=[-achievable_savings],
-        bounds=bounds,
-        method="highs"
-    )
+    # Balanced reduction strategy
+    if strategy == "balanced":
 
-    if not result.success:
-        raise RuntimeError("Optimization failed.")
+        ratio = (
+            achievable_savings / max_savings
+            if max_savings > 0 else 0
+        )
+
+        reductions = [
+            bound[1] * ratio for bound in bounds
+        ]
+
+    # Minimum hours reduction strategy
+    else:
+
+        result = linprog(
+            c=[1] * len(appliances),
+            A_ub=[[-power for power in powers]],
+            b_ub=[-achievable_savings],
+            bounds=bounds,
+            method="highs"
+        )
+
+        if not result.success:
+            raise RuntimeError("Optimization failed.")
+
+        reductions = result.x
 
     plan = []
 
     for i, appliance in enumerate(appliances):
         hours = float(appliance["hours_per_day"])
-        reduction = max(0.0, float(result.x[i]))
+        reduction = max(0.0, float(reductions[i]))
 
         plan.append({
             **appliance,
@@ -74,6 +95,7 @@ def optimize_appliances(appliances, required_savings):
     shortfall = max(0.0, required_savings - total_savings)
 
     return {
+        "strategy": strategy,
         "appliances": plan,
         "required_daily_savings": required_savings,
         "maximum_daily_savings": max_savings,
@@ -85,8 +107,12 @@ def optimize_appliances(appliances, required_savings):
 
 def generate_optimized_plan(
     target_units, consumed_units, days_passed,
-    selected_appliances, billing_days=30
+    selected_appliances, billing_days=30,
+    strategy="minimum_hours"
 ):
+    if strategy not in ("balanced", "minimum_hours"):
+        raise ValueError("Invalid optimization strategy.")
+
     prepared = prepare_plan(
         target_units, consumed_units, days_passed,
         selected_appliances, billing_days
@@ -102,7 +128,8 @@ def generate_optimized_plan(
 
     optimized = optimize_appliances(
         prepared["appliances"],
-        prepared["required_daily_savings"]
+        prepared["required_daily_savings"],
+        strategy
     )
 
     budget = prepared["budget_assessment"]
