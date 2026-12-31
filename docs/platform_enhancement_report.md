@@ -4,43 +4,93 @@
 
 The clean task branch `work` started at `3d577a1`, verified against the fetched `enhancement/platform-improvements` tip and the commit behind `v1.0-submitted`. Review changes against that enhancement branch. The original history, team credits, models, datasets and evaluation methods are preserved. No merge, submission, Render change or deployment was performed.
 
-## Interface
+## Interface revision
 
-The design draws on a household electricity meter and a transmission corridor. An original SVG landscape places the billing form in context. A petrol instrument panel and amber action sit beside a light input sheet. The dial shows the percentage of the target already consumed. The labelled signal uses the projected baseline, so a partly filled dial can still accompany a Red warning. Blue indicates historical comparisons, terracotta identifies predictions or warnings, and sage highlights protected use and savings. Text, line patterns and numeric tables supplement colour.
+The second review started on `review/unitguard-platform` at `872ea00`, matching the fetched head of draft PR #22. Its base remains `enhancement/platform-improvements`. The initial release and the checks performed during the first review are distinguished below.
 
-- **Dashboard** pairs a worked example and meter-reading guidance with cycle inputs, status, remaining units, allowance and a direct link to planning when applicable. The report explains protected loads and why appliance estimates may raise the planning baseline.
-- **Energy Insights** uses named topic buttons, chart enlargement, CSV downloads and keyboard-accessible value tables. The controls select available summaries only. City comparisons use the overall mean. Seasonal selection narrows the monthly series while the separate seasonal chart retains all four groups.
-- **ML Lab** pairs evaluation with prediction controls. It separates validation from later dates and held-out homes, explains error size and R², and includes previous-week AC results. Billing ML loses to the daily baseline on both test MAEs. AC ML beats yesterday on unseen-home MAE but loses on chronological MAE. RMSE and R² improve against the default in each case.
-- **Assistant** keeps partial messages and source filenames visible. Each question is independent. **About** presents project methods, limitations, sources and original contributions.
+### Design and typography
+
+The reference dashboard inspired the joined consumption chart, status column and compact navigation. The two editorial references informed the high-contrast headings, italic emphasis and clean secondary type. The interface uses an original layout and electricity-specific measures.
+
+| Role | Treatment |
+|---|---|
+| Text, brand and cycle outlook | Midnight navy #192537 |
+| Consumption pace and primary action | Gold #FFBF2F |
+| Target pace, progress, retained hours and historical baseline | Teal #197E74 and #268979 |
+| Projected use and fitted model comparisons | Periwinkle #A69DEA and #7768C8 |
+| ML endpoint in the dashboard comparison, warnings and excess | Coral #DB6F49 with text labels and dark warning text |
+| Surface and background | White, porcelain #F5F4EE and pale yellow #FFEFC4 |
+
+Instrument Serif regular and italic provide condensed display headings. DM Sans supplies controls and secondary titles. Manrope remains the functional reading face. These are openly licensed substitutes for the reference styles. The two added dependencies are `@fontsource/instrument-serif` and `@fontsource-variable/dm-sans`. Fontsource package licences and included copyright notices were checked for all three families (SIL Open Font License 1.1). The build serves Latin WOFF2 locally with swap fallbacks. See `frontend/public/font-licenses.txt`. No new charting or Python packages were required.
+
+- **Dashboard** opens on a labelled editable example calculated via the normal APIs. Enter my readings clears it. The chart uses a constant daily rate and marks the entered checkpoint. Bars do not represent recorded daily readings. The dial measures consumption against the target. A separate track shows elapsed time. Compare checks used units, the target, baseline and available model output. Plan bars show shares of selected consumption and hours retained. Balanced remains the UI default. The API still defaults to minimum hours.
+- **Energy Insights** starts with the sample scope. Explore by offers 18 choices. Controls include month focus, season selection, city checkboxes, group statistics, a matrix focus variable, reset, data tables, CSV and enlargement where applicable. Guided sections below cover cleaning, spread and AC selection. The page explains missing local summaries in place. Separate month and city summaries cannot support a city-by-month filter.
+- **ML Lab** has two live prediction forms, a metric-specific comparison and a training section. Validation tables remain separate from test scores. Lower MAE means a smaller typical absolute miss. Squaring errors gives large misses more influence in RMSE. R² measures explained variation. Billing ML loses on both test MAEs. AC ML beats the previous-day baseline on unseen-home MAE but loses on later dates. Both models improve RMSE and R² against the default in those tests.
+- **AI Assistant** retains the actual streaming route and safe Markdown. **About** uses an editorial project introduction, team credits, data sources and limitations.
+
+The main changes are in `frontend/src/{App,Dashboard,ForecastChart,BillingInputs,PlanMaker,PlanReport,EnergyInsights,Figure,MLLab,AIAssistant,About}.jsx`, `billing.js`, the three style sheets, `data/research.json`, the font notices and package manifests. The exporter, ignore rules and `tests/test_insights_export.py` cover the local data path.
 
 ## Analysis inventory and provenance
 
-All six notebooks were inspected. Saved code cells had no retained execution outputs and `reports/figures/` contained only a placeholder. Written findings, existing JSON and documentation supply the published values. No chart pixels were digitized. Cell indices below start at zero.
+All six notebooks were inspected. The code cells contained no saved output and `reports/figures/` held only a placeholder. The standard build uses written notebook findings, `docs/dataset_description.md`, `docs/model_evaluation.md`, README sections 6–7 and the existing `projectInsights.json` plus `research.json`. No pixels were digitized. Cell indices are zero-based. “Before” refers to the first PR revision. “Local” means the visualization is implemented and awaits processed aggregates.
 
-| View | Available evidence | Interpretation |
+| Analysis and source | Before | Available numbers | Final visualization and status |
+|---|---|---|---|
+| 01 cells 8, 13–16, 32–34, file audit, schemas and sampling | Partial text | 69 files, 10 copies, 59 unique, three usage spellings, one-minute dominant interval | File audit bars and sampling explanation. Initial file samples are not a population quality test. |
+| 01 cells 28–30, 34 and dataset description, AC channels | Total only | All six city counts, 99 standalone, nine mixed | AC channels by city, including zero measured in Skardu. Counts indicate coverage, not ownership. |
+| 02 cells 5–31, 50–56 and dataset description, invalid days and eligibility | Three stage counts | 21,500 days, 18,912 complete, 18,578 eligible and five quality flags | Selectable processing and quality charts. Flags can overlap. Private sample traces omitted. |
+| 02 cells 32–49, weather and metadata joins | Text | 3,114 city-days, one home missing seven values | Expandable joining and missing-data notes. No invented weather series. |
+| 02 cell 53, city sample sizes | Absent | Local | Coverage table for selected qualifying cities. |
+| 03 cells 10–12, 18–19, daily distribution and outliers | Summary bars, local bands | Quartiles, SD, maximum, two means. Frequencies and whiskers local | Middle-half interval, descriptive statistics and mean comparison. Local 40-bin histogram and Tukey box plot. |
+| 03 cells 13–17, household means and highest ten | Local bands | Two overall averages and local means | Local six-band histogram of home averages. Individual rankings withheld for privacy. |
+| 03 cells 21–31, cities, months and seasons | Single city and season controls | Six cities, twelve months, four seasons | Multi-city selection, month focus relative to sample mean, seasonal filter and summer/winter interpretation. |
+| 03 cells 34–35, weather scatter | Coefficients and optional binned means | Two correlations. Group values local | Signed indicator, local temperature and humidity bands with means, medians and home counts. No point-level export. |
+| 03 cells 36–38, ownership | No-AC text and optional means | 6.09 kWh for no AC, other groups local | AC ownership controls, local grouped bars and group sizes. |
+| 03 cells 39–43, household characteristics | Correlations | Six coefficients. Group comparisons local | Select residents, rooms, area, ACs, ceiling fans or refrigerators. Grouped summaries extend the notebook using its variables. |
+| 03 cells 39–43, heatmap and ranking | Signed bars, local factor lists | Eight coefficients against use. Other pairs local | Filterable signed bars and daily-use heatmap. Local 9×9 Pearson matrix, mobile column selector and CSV. |
+| 04 cells 15, 17–33, 47, valid windows | Absent | 41,550 to 45,950 examples and 1,606 cycles | ML Lab compares fixed windows and continuous runs. |
+| 04 cells 34–38, 47, baseline error | Optional bar view | Whole-sample scores, checkpoints local | Preliminary reference scores plus local MAE trend by elapsed day. |
+| 04 cells 54–85, split, selection and independent tests | Tables and metric chart | All documented scores and counts including 5,711 excluded examples | Split bars and signed model-minus-baseline comparison. Validation table retained. |
+| 05 cells 3–9, sample channel and missing readings | Inventory totals | Sample summary only | Expandable missing minutes and power summary, explicitly limited to one channel. |
+| 05 cells 12–15 and 06 cells 2–6, AC quality and daily usage | Counts, mean and median | Complete-day summaries and stage counts. Frequencies local | Record/retention switch, mean versus median, local AC histogram and box plot. Zero days retained. |
+| 06 cells 7–19, AC selection and testing | Performance table and AC form | Validation and both tests | Split bars, live AC tool and dynamic test comparison including the previous-week reference. |
+
+### Local export on Windows CMD
+
+Run in the project root from an activated Python 3.12 environment with the project requirements installed. The optional files under `data\processed` are independent.
+
+| Notebook | Filename | Expected input |
 |---|---|---|
-| Sample | 01 audit cells 8, 22, 34 and 02 eligibility and integration cells 41–59, docs/dataset_description.md | Deduplication, missing data, weather matches and narrowing 21,500 days to 18,578 in 57 homes |
-| Daily use | 03 cell 19 | Quartiles, median, two weighting methods, standard deviation, maximum and right skew. Partial summaries cannot establish full whiskers or frequencies. |
-| Seasons | 03 cells 23–31, projectInsights.json, README §6 | Monthly and seasonal daily means, December–February winter. No forecast or city breakdown. |
-| Cities | 03 cells 21–22 and 31, same aggregates | Six sampled city means and differences from the rounded sample mean. No official population estimates. |
-| Relationships | 03 cells 34–43, README §6 | Eight consumption correlations, the documented zero-AC group mean and small-group caveat. Association cannot establish cause. |
-| Air conditioning | 01 cell 34, 05 cells 8 and 15, 06 cell 6, model_evaluation.md | Channel selection, quality losses, complete-day mean and median, retained zeros and historical feature availability |
-| Billing model | 04 cells 47, 68, 85, README §7.1, model_evaluation.md | Validation candidates and held-out errors. Full-sample preliminary scores in README are unsuitable for testing. |
-| AC model | 06 cells 6, 13, 19, model_evaluation.md | Training coverage, validation candidates, two historical baselines and held-out errors |
+| 02 | ml_candidate_dataset.csv | 18,578 eligible household-days from 57 homes |
+| 04 | billing_cycle_features.csv | 45,950 checkpoint examples from 54 homes |
+| 05 | ac_ml_candidate_dataset.csv | 31,241 complete AC channel-days from 42 homes |
 
-The reference figures reside in `frontend/src/data/projectInsights.json` and `research.json`. General planning tips are separate from observations. No household rankings, raw scatter points or private rows are published.
-
-### Optional local analysis
-
-With authorized local notebook outputs, run the following from the repository root using the project Python environment.
-
-```sh
-python scripts/export_insights.py
+```cmd
+python scripts\export_insights.py
 cd frontend
-npm run dev
+npm ci
+npm run build
+cd ..
+python -m uvicorn production:production_app --host 127.0.0.1 --port 3000
 ```
 
-The script reads `data/processed/ml_candidate_dataset.csv` from 02 and optionally `billing_cycle_features.csv` from 04. It checks the candidate sample size and writes `frontend/src/data/localResearch.json`. Restart Vite or rebuild locally to enable Local data. Views include 5 kWh histograms of daily use and home means, temperature and humidity bands, AC ownership means, pairwise correlations and optional baseline MAE by elapsed day. These grouped views use explicit bands instead of reconstructing private scatter plots. Each reported group needs at least five homes. This safeguard does not establish redistribution rights. Keep the file and any build containing it local. Move it outside the frontend and rebuild to restore the standard client. Git and Docker ignore this file. Actual LUMS files were unavailable. Only test fixtures exercised export logic.
+Open http://127.0.0.1:3000 on that laptop. Run npm ci once after the dependency update. Skip the Python export for the standard build. If using Vite for development, restart it after exporting. This command runs the packaged app locally and makes no deployment.
+
+Missing files are reported and available analyses still load. A failed validation leaves the previous output unchanged. The script writes `frontend/src/data/localResearch.json` only after checking the summaries and strict JSON encoding. Rebuild after moving that file outside the frontend to return to the standard view. Neither this file nor the temporary output belongs in Git, Docker or a distributed build. Local Vite bundles can embed these numbers. Confirm redistribution terms separately before any sharing.
+
+The exporter uses the processed candidates directly. Missing attributes are excluded from the relevant group or pair. Bands start at the labelled lower bound (5 °C, 10 percentage points, 5 marla). Counts use discrete levels. The AC distribution uses complete channel-days before household-history checks. Quartiles and whiskers use the conventional 1.5 IQR rule. No individual outlier markers, IDs or dates are exported. Nonempty bins and groups below five homes are withheld. This is a disclosure precaution, not a licence to publish. Rounded bin boundaries are for display. Weather associations and appliance ownership cannot establish causation.
+
+## Revision verification
+
+| Check | Outcome |
+|---|---|
+| Python | 238 passed in one complete run including five new tests for sparse bins, bad values, missing files, group counts and documented totals |
+| Client | Lint with zero warnings, production build and all 3 Node stream tests passed |
+| Chromium | Five pages at 1360, 768 and 390 px. Checked chart controls, enlargement, CSV, city filtering, month focus, missing-data guidance, reset and scrolling. No page-width overflow observed. |
+| Live local workflows | Day zero, invalid days, completed cycle, Green and Red, example reset, forecast comparison, custom power, quantity, protected hours, both strategies, feasible and infeasible reports, live billing and AC predictions passed |
+| Separate fixture build | 22 local summaries generated from test inputs outside the repository. Verified distributions, group measures, full matrix, focus controls and billing trend at desktop and phone widths. No test data is part of the deliverable. |
+| Assistant | Mocked provider streamed a first chunk before completion, retained the stopped answer and completed retry with sources. Raw script and remote image markup stayed inactive. Missing-key error path checked separately. |
+| Limitations | Real LUMS files and live Groq were unavailable. Hosted proxy, Docker rebuild, Render and formal accessibility certification were outside this revision's verification. Prior Docker evidence below belongs to the first review. |
 
 ## Streaming and fixes
 
@@ -51,7 +101,7 @@ The script reads `data/processed/ml_candidate_dataset.csv` from 02 and optionall
 - `App.jsx`, `ForecastChart.jsx`, the page components, CSS, `assets/grid.svg` and the lockfile implement the redesign. Lazy loading reduced the initial JS bundle from roughly 699 kB before splitting to 236 kB minified. Added react-markdown and locally served Manrope through @fontsource-variable/manrope. No additional Python dependencies or embedding models.
 - About and system workflow documentation previously described obsolete semantic embeddings. Both now reflect TF-IDF and FAISS. Earlier deployment notes apply to the original platform.
 
-## Verification
+## First review verification
 
 | Check | Result |
 |---|---|
@@ -81,7 +131,7 @@ cd ..
 python -m uvicorn production:production_app --port 8000
 ```
 
-Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Select Use example, then Check my budget. Expect Red, 50 kWh left and 5 kWh/day allowed. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Seasons, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
+Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Check the preloaded example. Expect Red, 50 kWh left and 5 kWh/day allowed. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Season, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
 
 ```sh
 curl -N -H 'Content-Type: application/json' -d '{"question":"How are essential appliances protected?"}' http://127.0.0.1:8000/api/rag/stream

@@ -735,13 +735,13 @@ The ML Lab presents:
 - Baseline performance comparisons.
 - Independent evaluation results.
 - MAE, RMSE and R² metrics.
-- Live next-day AC consumption prediction.
+- Live billing-cycle and next-day AC consumption predictions.
 
 The structured analysis summaries are stored in:
 
 `frontend/src/data/projectInsights.json`
 
-The website uses a consistent green color scheme, reusable cards, interactive charts and responsive layouts.
+The website combines an interactive cycle meter, a research explorer and model comparisons. Additional verified summaries are in `frontend/src/data/research.json`. See the [optional local export instructions](docs/platform_enhancement_report.md#local-export-on-windows-cmd) for distributions and grouped analysis.
 
 Navigation preserves previously entered information and generated results during the current session.
 
@@ -749,7 +749,7 @@ For additional information, see [Frontend Documentation](docs/frontend_documenta
 
 ## 14. RAG-Based AI Assistant
 
-The review branch adds progressive responses, cancellation, retry and safe Markdown. Run `node --test` from `frontend` for the three browser-stream parser tests. The six Energy Insights topics, local aggregate export, verification steps and limitations are described in the [platform enhancement report](docs/platform_enhancement_report.md). Historical deployment results below refer to the original release.
+The review branch adds progressive responses, cancellation, retry and safe Markdown. Run `node --test` from `frontend` for the three browser-stream parser tests. The 18 Energy Insights perspectives, local aggregate export, verification steps and limitations are described in the [platform enhancement report](docs/platform_enhancement_report.md). Historical deployment results below refer to the original release.
 
 UnitGuard PK includes a Retrieval-Augmented Generation assistant that answers electricity-related questions using the project's knowledge base.
 
@@ -1077,8 +1077,8 @@ The automated test suite covers:
 |---|---:|
 | Existing automated test suite | 203 |
 | Additional dual-strategy tests | 13 |
-| Streaming, planning and export regressions | 17 |
-| Total Python tests | 233 |
+| Streaming, planning and export regressions | 22 |
+| Total Python tests | 238 |
 
 Run the complete test suite:
 
