@@ -1,4 +1,3 @@
-
 import {
   BarChart, Bar, XAxis, YAxis,
   Tooltip, ResponsiveContainer, Cell
@@ -6,6 +5,15 @@ import {
 
 function PlanReport({ plan }) {
   const budget = plan.budget_assessment;
+
+  if (!plan.plan_required) {
+    return (
+      <div className="plan-report">
+        <h3>Optimization Report</h3>
+        <p>No optimization plan is required.</p>
+      </div>
+    );
+  }
 
   const chartData = [
     {
@@ -32,6 +40,13 @@ function PlanReport({ plan }) {
   return (
     <div className="plan-report">
       <h3>Optimization Report</h3>
+
+      <p>
+        <strong>Strategy: </strong>
+        {plan.strategy === "balanced"
+          ? "Balanced Reduction"
+          : "Minimum Hours Reduction"}
+      </p>
 
       <p className={`signal ${plan.target_met ? "green" : "red"}`}>
         {plan.target_met
