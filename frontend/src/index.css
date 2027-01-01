@@ -13,14 +13,20 @@
 :root {
   color-scheme: dark;
   --bg: #0c0d0f;
-  --rail: #111214;
-  --paper: #17181a;
+  --rail: #131417;
+  --paper: #18191d;
   --raised: #212225;
   --line: #303134;
   --grid: #2a2b2e;
   --text: #ededee;
   --muted: #b0b0b5;
-  --red: #b71c20;
+  --red: #bd2026;
+  --neutral: #b2b6c1;
+  --target: #f6c354;
+  --safe: #29c69c;
+  --over: #ff6268;
+  --research: #61bdbd;
+  --research-bars: #cba054;
   --series: #cb272b;
   --accent: #f46b70;
   --tint: #35171b;
@@ -54,7 +60,6 @@ h3,
 h4,
 .stat strong,
 .outlook strong,
-.strip strong,
 .totals strong,
 .metric strong {
   font:
