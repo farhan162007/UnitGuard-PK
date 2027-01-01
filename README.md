@@ -1,13 +1,10 @@
-
-# UnitGuard PK
+# UnitGuard-PK
 
 ### Intelligent Electricity Consumption and Budget Optimization System
 
-UnitGuard PK is an Introduction to Data Science semester project designed to help Pakistani households monitor electricity consumption, predict billing-cycle usage and manage their electricity unit targets.
+UnitGuard-PK is an Introduction to Data Science semester project designed to help Pakistani households monitor electricity consumption, predict billing-cycle usage and manage their electricity unit targets.
 
-The system combines data analysis, machine learning, mathematical optimization and Retrieval-Augmented Generation (RAG) to provide electricity consumption insights and personalized usage recommendations.
-
-[Platform review, test results and local setup](docs/platform_enhancement_report.md)
+The system combines data analysis, machine learning, mathematical optimization and Retrieval-Augmented Generation (RAG) to provide electricity consumption insights and personalized appliance usage recommendations through an interactive website.
 
 **GitHub Repository:** https://github.com/farhan162007/UnitGuard-PK
 
@@ -22,25 +19,72 @@ The system combines data analysis, machine learning, mathematical optimization a
 - Protect essential appliances and minimum usage requirements.
 - Compare machine learning predictions with mathematical baselines.
 - Provide knowledge-based electricity guidance through an AI assistant.
+- Present electricity consumption insights through an accessible and interactive interface.
 
 ## 2. Key Features
 
-- Billing-cycle electricity consumption prediction.
-- Green, Red and Pending consumption assessment.
+### Electricity Budget Assessment
+
+- Monthly electricity unit target assessment.
+- Green, Red and Pending budget signals.
 - Remaining electricity budget calculation.
-- Conditional appliance plan maker.
+- Mathematical and machine learning consumption forecasts.
+- Dynamic interface colours based on budget status.
+- Support for different billing-cycle durations.
+
+### Intelligent Appliance Planner
+
+- Conditional appliance usage planning.
+- 130 appliance reference entries across 16 categories.
+- Appliance-specific icons.
 - Appliance category and specification selection.
 - Custom wattage and quantity support.
+- Dynamic appliance addition, editing and deletion.
 - Essential appliance protection.
 - Minimum usage hour constraints.
-- Balanced appliance reduction strategy.
-- SciPy-based minimum hours reduction strategy.
+- Balanced Reduction strategy.
+- Minimum Hours Reduction strategy.
 - Electricity savings and target feasibility reports.
+
+### Energy Insights
+
+- Interactive electricity consumption visualizations.
+- Monthly, seasonal and city-wise consumption comparisons.
+- Household and weather correlation analysis.
+- Consumption distributions and grouped analysis.
+- Interactive research filters.
+- Enlarged chart views and supported data downloads.
+- Historical electricity consumption insights based on measured household data.
+
+### Machine Learning Lab
+
+- Billing-cycle electricity consumption prediction.
 - Next-day AC electricity consumption prediction.
-- Interactive energy consumption visualizations.
-- Machine learning performance comparisons.
-- RAG-based AI assistant with source references.
-- Responsive website interface.
+- Mathematical baseline comparisons.
+- Model performance visualizations.
+- Independent chronological and unseen-household evaluation results.
+- MAE, RMSE and R² metrics.
+
+### AI Assistant
+
+- Retrieval-Augmented Generation-based electricity guidance.
+- Knowledge-based answers using project documentation.
+- Progressive response streaming.
+- Retrieved source references.
+- Safe Markdown rendering.
+- Cancellation and retry functionality.
+- Error handling for external AI service limitations.
+
+### User Interface
+
+- Responsive React-based interface.
+- Permanent red brand identity.
+- Dynamic neutral, green and red budget colours.
+- Day and Night appearance modes.
+- Persistent theme preference using localStorage.
+- Transparent official logo with theme-compatible variants.
+- Consistent typography, layouts and navigation across both themes.
+- Application state preservation when switching themes.
 
 ## 3. Technology Stack
 
@@ -56,11 +100,13 @@ The system combines data analysis, machine learning, mathematical optimization a
 | Joblib | Saving and loading trained models |
 | Jupyter Notebook | Data exploration and model development |
 | FastAPI | Backend API development |
-| React | Frontend development |
+| React | Component-based frontend development |
 | Vite | Frontend development and production build |
+| JavaScript | Frontend logic and interactions |
 | Recharts | Interactive charts |
 | Lucide React | Website icons |
-| CSS | Responsive interface styling |
+| CSS | Responsive styling and theme management |
+| localStorage | Theme preference persistence |
 | LangChain | RAG answer generation |
 | FAISS | Document similarity retrieval |
 | GroqCloud | AI model inference |
@@ -72,19 +118,13 @@ The system combines data analysis, machine learning, mathematical optimization a
 
 ## 4. Data Sources
 
-UnitGuard PK uses two complementary data sources.
+UnitGuard-PK uses two complementary data sources.
 
 ### 4.1 LUMS Residential Energy and Weather Data Pakistan
 
 The LUMS REWD-P dataset provides measured household electricity consumption, appliance-level measurements, weather information and household metadata.
 
-The dataset is used for:
-
-- Exploratory data analysis.
-- Electricity consumption pattern identification.
-- Billing-cycle prediction model development.
-- Appliance-level AC consumption prediction.
-- Machine learning evaluation.
+The dataset is used for exploratory data analysis, consumption pattern identification, billing-cycle prediction and appliance-level AC prediction.
 
 #### Initial Dataset Audit
 
@@ -102,9 +142,7 @@ The dataset is used for:
 
 The dominant sampling interval in the inspected electricity measurements was one minute.
 
-Source:
-
-https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html
+**Source:** [LUMS Residential Energy and Weather Data Pakistan](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html)
 
 ### 4.2 K-Electric Appliance Reference Dataset
 
@@ -122,9 +160,7 @@ The prepared reference dataset contains:
 
 The reference dataset is used for appliance selection and mathematical electricity consumption estimation.
 
-Source:
-
-https://ke.com.pk/energy-conservation/energy-consumption-calculator/
+**Source:** [K-Electric Energy Consumption Calculator](https://ke.com.pk/energy-conservation/energy-consumption-calculator/)
 
 NEECA was investigated as a supplementary reference source, but its interactive appliance calculator was unavailable during data collection.
 
@@ -132,11 +168,13 @@ NEECA was investigated as a supplementary reference source, but its interactive 
 
 Raw and processed LUMS datasets are maintained locally and excluded from the GitHub repository.
 
-The processed appliance reference dataset is available at:
+The appliance reference dataset is available at:
 
 `data/reference/appliance_specifications.csv`
 
 Reference values are attributed to K-Electric. Redistribution permission has not been independently confirmed.
+
+The website uses prepared research summaries rather than distributing the complete raw household dataset.
 
 ## 5. Data Preprocessing
 
@@ -240,11 +278,13 @@ These findings describe the analyzed household sample and should not be generali
 
 Correlation indicates association and does not establish causation.
 
-Interactive versions of these findings are available in the Energy Insights section of the website.
+Interactive versions of these findings are available in the Energy Insights section.
+
+Additional research summaries are prepared from processed datasets using the aggregate export workflow. Historical research findings remain independent of an individual user's electricity budget status.
 
 ## 7. Machine Learning
 
-UnitGuard PK includes two trained machine learning models developed using Scikit-learn.
+UnitGuard-PK includes two trained machine learning models developed using Scikit-learn.
 
 ### 7.1 Billing-Cycle Electricity Consumption Prediction
 
@@ -276,7 +316,7 @@ The regression target is actual remaining electricity consumption.
 | RMSE | 119.38 kWh |
 | R² | 0.8366 |
 
-These preliminary results were calculated across the complete engineered dataset. Independent model evaluation was performed using separate validation and test datasets.
+These preliminary results were calculated across the complete engineered dataset. Independent evaluation was performed using separate validation and test datasets.
 
 #### Model Comparison
 
@@ -299,17 +339,13 @@ Improved Linear Regression was selected as the final billing-cycle machine learn
 | Unseen households | Baseline | 47.8193 | 88.2770 | 0.8589 |
 | Unseen households | Improved LR | 48.8104 | 86.3218 | 0.8651 |
 
-The selected machine learning model achieved lower RMSE and higher R² on both independent test datasets, although its MAE was slightly higher.
+The selected model achieved lower RMSE and higher R² on both independent test datasets, although its MAE was slightly higher.
 
 Therefore, the daily-average baseline remains the primary budget assessment method, while the trained model provides an additional forecast.
 
-Model file:
+**Model:** `models/billing_model.joblib`
 
-`models/billing_model.joblib`
-
-Implementation:
-
-`src/prediction.py`
+**Implementation:** `src/prediction.py`
 
 ### 7.2 AC Electricity Consumption Prediction
 
@@ -358,13 +394,9 @@ The trained model provides an additional next-day AC consumption forecast when h
 
 It does not directly predict consumption from AC tonnage or operating hours. Appliance usage planning uses wattage-based estimates instead.
 
-Model file:
+**Model:** `models/ac_consumption_model.joblib`
 
-`models/ac_consumption_model.joblib`
-
-Implementation:
-
-`src/appliance_prediction.py`
+**Implementation:** `src/appliance_prediction.py`
 
 ### 7.3 Evaluation Metrics
 
@@ -380,7 +412,7 @@ Detailed methodology and results are available in [Model Evaluation](docs/model_
 
 ## 8. Electricity Budget Assessment
 
-The budget assessment module determines whether the household is likely to remain within its electricity consumption target.
+The budget assessment module determines whether a household is likely to remain within its electricity consumption target.
 
 ### User Inputs
 
@@ -419,9 +451,9 @@ The application handles special cases, including zero completed days, completed 
 
 The appliance plan maker becomes available when the assessment is Red and billing days remain.
 
-Implementation:
+The interface reflects the current assessment using semantic colours. Theme switching does not affect the underlying assessment or calculations.
 
-`src/budget_assessment.py`
+**Implementation:** `src/budget_assessment.py`
 
 ## 9. Appliance Management
 
@@ -444,13 +476,13 @@ Daily electricity consumption is calculated as:
 
 Custom wattage takes priority over the reference power rating when provided.
 
-Implementation:
+The interface supports dynamic appliance addition, editing and deletion. Appliance-specific icons improve catalogue navigation.
 
-`src/appliance_manager.py`
+**Implementation:** `src/appliance_manager.py`
 
 ## 10. Appliance Usage Optimization
 
-UnitGuard PK provides two optimization strategies for generating personalized electricity-saving plans.
+UnitGuard-PK provides two optimization strategies for generating personalized electricity-saving plans.
 
 Both strategies consider:
 
@@ -490,8 +522,6 @@ Recommended usage:
 
     Recommended Hours = Current Hours - (Flexibility × Ratio)
 
-This strategy distributes reductions across eligible flexible appliances instead of concentrating reductions on high-power appliances.
-
 Balanced Reduction is the default strategy in the website interface.
 
 ### 10.2 Minimum Hours Reduction
@@ -518,7 +548,7 @@ Minimum Hours Reduction remains the default strategy for API requests that do no
 | Property | Balanced Reduction | Minimum Hours Reduction |
 |---|---|---|
 | Method | Proportional calculation | SciPy linear programming |
-| Main objective | Distribute available flexibility proportionally | Minimize total reduction hours |
+| Objective | Distribute flexibility proportionally | Minimize total reduction hours |
 | Essential protection | Yes | Yes |
 | Minimum hours protection | Yes | Yes |
 | Maximum feasible savings | Same | Same |
@@ -575,7 +605,7 @@ Previously consumed electricity cannot be reversed.
 - Practical target feasibility.
 - Remaining excess electricity units.
 
-Implementation:
+**Implementation:**
 
 - `src/plan_preparation.py`
 - `src/plan_optimizer.py`
@@ -588,24 +618,18 @@ The application follows a modular architecture that separates data science, mach
 
 ```mermaid
 flowchart TD
-    A[React Frontend] --> B[FastAPI Backend]
-
+    A[React and Vite Frontend] --> B[FastAPI Backend]
     B --> C[Budget Assessment]
     B --> D[Machine Learning Prediction]
     B --> E[Appliance Manager]
     B --> F[RAG Assistant]
-
     E --> G[Plan Preparation]
     C --> G
-
     G --> H[Plan Optimizer]
-
     H --> I[Balanced Reduction]
     H --> J[Minimum Hours Reduction]
-
     I --> K[Optimization Report]
     J --> K
-
     K --> A
     D --> A
     F --> A
@@ -616,143 +640,93 @@ Machine learning forecasts are separate from appliance usage optimization.
 
 The optimization module uses mathematical calculations and user-provided appliance information.
 
+Theme management operates entirely within the frontend and does not modify backend calculations.
+
 ## 12. Backend API
 
-The project uses FastAPI to connect the application modules with the frontend.
+The project uses FastAPI to provide communication between the frontend and backend.
 
-### API Endpoints
+### Main API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | / | API welcome message |
-| GET | /health | Backend health check |
-| GET | /appliances/categories | Retrieve appliance categories |
-| GET | /appliances | Retrieve appliance specifications |
-| POST | /budget/assess | Electricity budget assessment |
-| POST | /plan/optimize | Generate optimized usage plan |
-| POST | /predict/billing | Billing-cycle consumption prediction |
-| POST | /predict/ac | Next-day AC consumption prediction |
-| POST | /rag/ask | Knowledge-based AI assistant |
-| POST | /rag/stream | Progressive answers and retrieved filenames (SSE) |
+| GET | `/health` | Application health check |
+| GET | `/appliances/categories` | Appliance categories |
+| GET | `/appliances` | Appliance reference entries |
+| POST | `/budget/assess` | Electricity budget assessment |
+| POST | `/plan/optimize` | Appliance usage optimization |
+| POST | `/predict/billing` | Billing-cycle prediction |
+| POST | `/predict/ac` | Next-day AC prediction |
+| POST | `/rag/ask` | Knowledge-based assistant |
 
-### Optimization Strategy Parameter
+The assistant also supports progressive responses through its streaming implementation.
 
-The optimization API supports an optional strategy field.
+Interactive API documentation is available through FastAPI Swagger UI when running the backend locally.
 
-| Value | Description |
-|---|---|
-| balanced | Balanced proportional reduction |
-| minimum_hours | SciPy minimum hours reduction |
+See [API Documentation](docs/api_documentation.md) for detailed request and response formats.
 
-Invalid strategy values return HTTP status 422.
+## 13. Frontend Development
 
-The default API strategy is `minimum_hours`.
+The frontend is developed using React and Vite, with JavaScript, CSS, Recharts and Lucide React.
 
-### Example Optimization Request
+### Dashboard
 
-```json
-{
-    "target_units": 200,
-    "consumed_units": 150,
-    "days_passed": 20,
-    "billing_days": 30,
-    "strategy": "balanced",
-    "selected_appliances": [
-        {
-            "appliance_id": "APP004",
-            "hours": 5,
-            "quantity": 1,
-            "custom_watts": 1200,
-            "min_hours": 2,
-            "essential": false
-        },
-        {
-            "appliance_id": "APP017",
-            "hours": 10,
-            "quantity": 1,
-            "custom_watts": 100,
-            "min_hours": 2,
-            "essential": false
-        }
-    ]
-}
-```
+The Dashboard provides electricity budget assessment, baseline and ML forecasts, remaining electricity units and access to conditional appliance planning.
 
-When an optimization plan is generated, the response includes the selected strategy and the recommended appliance usage information.
+The interface dynamically reflects neutral, safe and exceeding budget states.
 
-Detailed endpoint documentation is available in [API Documentation](docs/api_documentation.md).
+### Appliance Planner
 
-## 13. React Frontend
-
-UnitGuard PK provides a responsive website developed using React, Vite, Recharts, Lucide React and CSS.
-
-### Website Sections
-
-| Section | Functionality |
-|---|---|
-| Dashboard | Electricity budget assessment and consumption forecasts |
-| Appliance Planner | Editable hours, essential locks, optimization and savings reports |
-| Energy Insights | Interactive historical electricity consumption visualizations |
-| ML Lab | Model evaluation and live AC consumption prediction |
-| AI Assistant | Knowledge-based electricity guidance |
-| About & Sources | Project overview, technologies, team contributions and limitations |
-
-### Dashboard and Appliance Planner Features
-
-- Electricity budget input form.
-- Green, Red and Pending signals.
-- Baseline and ML consumption forecasts.
-- Remaining electricity budget.
-- Conditional appliance plan maker.
-- Appliance category and specification selection.
-- Custom wattage and quantity inputs.
-- Essential appliance protection.
-- Minimum usage constraints.
-- Optimization strategy selection.
-- Detailed electricity savings report.
-- Consumption comparison charts.
-
-The Plan Maker provides strategy radio buttons before the Generate Plan button.
+The Appliance Planner allows users to select appliances, configure usage information, choose an optimization strategy and generate electricity-saving recommendations.
 
 Balanced Reduction is selected by default.
 
-Changing the strategy clears the previous report to prevent confusion between results generated by different strategies.
+Changes to appliance inputs or optimization strategy invalidate previous results where necessary to prevent outdated reports.
 
 ### Energy Insights
 
-The Energy Insights section presents:
+Energy Insights presents historical electricity consumption findings using interactive charts, research filters and prepared statistical summaries.
 
-- Dataset statistics.
-- Monthly electricity consumption trends.
-- City-wise consumption comparisons.
-- Seasonal consumption patterns.
-- Household and weather correlation visualizations.
+Research visualizations remain independent of personal budget status.
 
 ### ML Lab
 
-The ML Lab presents:
+The ML Lab presents model comparisons, independent evaluation results and interactive billing-cycle and AC consumption predictions.
 
-- Machine learning model comparisons.
-- Baseline performance comparisons.
-- Independent evaluation results.
-- MAE, RMSE and R² metrics.
-- Live billing-cycle and next-day AC consumption predictions.
+### AI Assistant
 
-The structured analysis summaries are stored in:
+The AI Assistant provides knowledge-based electricity guidance with progressive responses and retrieved source references.
 
-`frontend/src/data/projectInsights.json`
+### About & Sources
 
-The website combines an interactive cycle meter, a research explorer and model comparisons. Additional verified summaries are in `frontend/src/data/research.json`. See the [optional local export instructions](docs/platform_enhancement_report.md#local-export-on-windows-cmd) for distributions and grouped analysis.
+This section provides project information, methodology, dataset references and developer credits.
 
-Navigation preserves previously entered information and generated results during the current session.
+### Day and Night Mode
+
+The frontend supports two appearance modes:
+
+- Night Mode preserves the original dark interface.
+- Day Mode provides a light appearance with necessary contrast adjustments.
+
+Both modes maintain the same layouts, typography, component structure, navigation and application functionality.
+
+The selected theme is stored using localStorage, allowing the preference to persist after refreshing or reopening the website.
+
+Switching themes preserves the current application state and does not change electricity budget calculations, predictions or optimization results.
+
+### Official Branding
+
+The official UnitGuard-PK logo uses transparent backgrounds with suitable foreground contrast for both themes.
+
+The original shield, monogram, proportions and red accent are preserved.
+
+The permanent red brand identity remains independent of the dynamic electricity budget colours.
 
 For additional information, see [Frontend Documentation](docs/frontend_documentation.md).
 
 ## 14. RAG-Based AI Assistant
 
-The review branch adds progressive responses, cancellation, retry and safe Markdown. Run `node --test` from `frontend` for the three browser-stream parser tests. The 18 Energy Insights perspectives, local aggregate export, verification steps and limitations are described in the [platform enhancement report](docs/platform_enhancement_report.md). Historical deployment results below refer to the original release.
-
-UnitGuard PK includes a Retrieval-Augmented Generation assistant that answers electricity-related questions using the project's knowledge base.
+UnitGuard-PK includes a Retrieval-Augmented Generation assistant that answers electricity-related questions using the project's knowledge base.
 
 ### Technologies
 
@@ -770,8 +744,7 @@ The knowledge base contains documents covering:
 - Appliance consumption and optimization.
 - Machine learning models and their limitations.
 - Historical electricity consumption insights.
-
-The assistant's knowledge base includes information about both appliance optimization strategies.
+- Both appliance optimization strategies.
 
 ### RAG Workflow
 
@@ -781,14 +754,11 @@ flowchart TD
     B --> C[Text Chunking]
     C --> D[TF-IDF Vectorization]
     D --> E[FAISS Index]
-
     F[User Question] --> G[Query Vectorization]
     G --> E
-
     E --> H[Relevant Document Chunks]
     H --> I[LangChain Prompt]
     F --> I
-
     I --> J[GPT-OSS-20B via GroqCloud]
     J --> K[Answer and Retrieved Source References]
 ```
@@ -805,12 +775,13 @@ The updated implementation:
 - Uses FAISS similarity-based retrieval.
 - Preserves knowledge-based answer generation.
 - Returns retrieved source filenames.
+- Supports progressive answer streaming.
 
 The TF-IDF vectorizer uses English stop-word removal and unigram and bigram features.
 
 Document vectors are converted into float32 format and stored in a FAISS inner-product index.
 
-The TF-IDF vectorizer and FAISS index are prepared automatically during the first retrieval request and cached for subsequent requests.
+The vectorizer and index are prepared automatically during the first retrieval request and cached for subsequent requests.
 
 The assistant requires internet connectivity and a valid GroqCloud API key for answer generation.
 
@@ -885,9 +856,11 @@ UnitGuard-PK/
 |   |   |-- index.css
 |   |   |-- main.jsx
 |   |   |-- data/
-|   |       |-- projectInsights.json
 |   |-- package.json
 |   |-- vite.config.js
+|
+|-- scripts/
+|   |-- export_insights.py
 |
 |-- docs/
 |   |-- knowledge_base/
@@ -902,20 +875,9 @@ UnitGuard-PK/
 |   |-- rag_documentation.md
 |   |-- website_insights.md
 |   |-- deployment_documentation.md
+|   |-- platform_enhancement_report.md
 |
 |-- tests/
-|   |-- test_appliance_manager.py
-|   |-- test_bill_calculator.py
-|   |-- test_budget_assessment.py
-|   |-- test_plan_preparation.py
-|   |-- test_plan_optimizer.py
-|   |-- test_dual_optimization.py
-|   |-- test_prediction.py
-|   |-- test_appliance_prediction.py
-|   |-- test_api.py
-|   |-- test_ml_api.py
-|   |-- test_rag_api.py
-|
 |-- assets/
 |-- reports/
 |-- app.py
@@ -930,7 +892,9 @@ UnitGuard-PK/
 |-- README.md
 ```
 
-This structure highlights the main implementation files. Generated datasets and private environment files are maintained locally.
+This structure highlights the main implementation files rather than listing every component, asset and test file.
+
+Generated datasets and private environment files are maintained locally.
 
 ## 16. Installation and Local Setup
 
@@ -966,12 +930,7 @@ Windows CMD:
 
 ```cmd
 python -m pip install --upgrade pip
-python -m pip install --no-cache-dir -r requirements.txt
-```
-
-Verify the installation:
-
-```cmd
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
@@ -1021,7 +980,7 @@ http://127.0.0.1:8000/docs
 
 ### Step 7: Start the Frontend
 
-Open a separate terminal:
+Open a separate terminal in the repository root:
 
 ```cmd
 cd frontend
@@ -1037,7 +996,7 @@ The Vite development proxy forwards frontend API requests to the FastAPI backend
 
 ### Step 8: Launch Jupyter Notebook
 
-For data science and machine learning notebooks, run the following command from the repository root:
+From the repository root with the virtual environment activated:
 
 ```cmd
 python -m notebook
@@ -1047,47 +1006,49 @@ The original LUMS dataset is required to reproduce the complete preprocessing an
 
 The included trained model files allow prediction features to run without retraining.
 
+### Optional Research Summary Export
+
+When the required processed datasets are available locally, additional research summaries can be generated using:
+
+```cmd
+python scripts/export_insights.py
+```
+
+See the [Platform Enhancement Report](docs/platform_enhancement_report.md) for detailed export requirements and limitations.
+
 ## 17. Automated Testing
 
-UnitGuard PK uses Pytest to verify numerical calculations, application functionality, input validation and module integration.
+UnitGuard-PK uses automated testing to verify numerical calculations, application functionality, input validation and module integration.
 
 The automated test suite covers:
 
 - Electricity consumption calculations.
 - Appliance management.
 - Budget assessment.
-- Green, Red and Pending signals.
 - Billing-cycle special cases.
 - Plan preparation.
 - Essential appliance protection.
 - Minimum usage constraints.
-- Balanced reduction.
-- Minimum hours reduction.
+- Both optimization strategies.
 - Practical feasibility analysis.
 - Invalid optimization strategies.
 - API backward compatibility.
-- Billing prediction.
-- AC prediction.
+- Billing and AC predictions.
 - FastAPI integration.
 - Missing-model fallback.
 - RAG API validation and error handling.
+- Streaming and appliance planning regressions.
+- Research summary export validation.
 
-### Testing Summary
+### Backend Tests
 
-| Test Group | Test Cases |
-|---|---:|
-| Existing automated test suite | 203 |
-| Additional dual-strategy tests | 13 |
-| Streaming, planning and export regressions | 22 |
-| Total Python tests | 238 |
-
-Run the complete test suite:
+From the repository root:
 
 ```cmd
-python -m pytest -q
+python -m pytest tests -q
 ```
 
-Run the dual-strategy tests separately:
+### Dual-Strategy Tests
 
 ```cmd
 python -m pytest tests/test_dual_optimization.py -v
@@ -1100,7 +1061,9 @@ Automated RAG API tests use mocked assistant responses and do not consume GroqCl
 From the frontend directory:
 
 ```cmd
+npm ci
 npm run lint
+node --test
 npm run build
 ```
 
@@ -1108,9 +1071,24 @@ The production build is generated inside:
 
 `frontend/dist/`
 
+### Theme Verification
+
+Both Day and Night modes should be checked for:
+
+- Correct background and text contrast.
+- Neutral, green and red budget states.
+- Transparent logo visibility.
+- Theme preference persistence.
+- Application state preservation.
+- Chart and form readability.
+- Responsive layout consistency.
+- Existing functionality.
+
+Current test totals should be obtained by running the test suite rather than relying on historical test counts.
+
 ## 18. Deployment
 
-UnitGuard PK uses Docker for containerization and Render for online deployment.
+UnitGuard-PK uses Docker for containerization and Render for online deployment.
 
 The production application combines the React frontend and FastAPI backend into a single deployable service.
 
@@ -1128,18 +1106,13 @@ The production application serves frontend files and routes API requests through
 
 The GroqCloud API key is configured through the hosting platform's environment variables.
 
-### Production Status
-
-The original application and lightweight RAG implementation have been deployed and verified.
-
-The dual-strategy optimization enhancement has been implemented and integrated into the main branch.
-
-The latest production verification status is recorded in the project completion checklist below.
-
 ### Live Website
 
+The application is hosted on Render.
 
-The application is hosted on Render. Initial requests may take longer if the hosting service has entered an inactive state.
+Initial requests may take longer if the hosting service has entered an inactive state.
+
+The latest production version should be verified against the deployed commit and corresponding release tag.
 
 Detailed deployment information is available in [Deployment Documentation](docs/deployment_documentation.md).
 
@@ -1147,37 +1120,38 @@ Detailed deployment information is available in [Deployment Documentation](docs/
 
 | Document | Purpose |
 |---|---|
-| [Dataset Description](docs/dataset_description.md) | Dataset audit and preprocessing methodology |
-| [Appliance Reference Sources](docs/appliance_reference_sources.md) | Appliance reference data and sources |
-| [Appliance Manager](docs/appliance_manager.md) | Appliance selection and consumption estimation |
-| [System Workflow](docs/system_workflow.md) | Application architecture and workflow |
-| [Optimization Methodology](docs/optimization_methodology.md) | Mathematical optimization strategies |
-| [Model Evaluation](docs/model_evaluation.md) | Machine learning experiments and results |
-| [API Documentation](docs/api_documentation.md) | Backend endpoints and request formats |
+| [Dataset Description](docs/dataset_description.md) | Dataset audit and preprocessing |
+| [Appliance Reference Sources](docs/appliance_reference_sources.md) | Appliance reference data |
+| [Appliance Manager](docs/appliance_manager.md) | Appliance selection and estimation |
+| [System Workflow](docs/system_workflow.md) | Application architecture |
+| [Optimization Methodology](docs/optimization_methodology.md) | Mathematical optimization |
+| [Model Evaluation](docs/model_evaluation.md) | Machine learning experiments |
+| [API Documentation](docs/api_documentation.md) | Backend endpoints |
 | [Frontend Documentation](docs/frontend_documentation.md) | Website structure and functionality |
-| [RAG Documentation](docs/rag_documentation.md) | Knowledge retrieval and answer generation |
-| [Website Insights](docs/website_insights.md) | EDA and model evaluation summaries |
-| [Deployment Documentation](docs/deployment_documentation.md) | Production deployment configuration |
+| [RAG Documentation](docs/rag_documentation.md) | Knowledge retrieval and generation |
+| [Website Insights](docs/website_insights.md) | EDA and model summaries |
+| [Deployment Documentation](docs/deployment_documentation.md) | Production configuration |
+| [Platform Enhancement Report](docs/platform_enhancement_report.md) | Platform improvements and verification |
 
 ## 20. Development Workflow
 
 The project was developed collaboratively using Git and GitHub.
 
-### Development Branches
+### Primary Development Branches
 
 | Branch | Purpose |
 |---|---|
 | main | Stable and reviewed project version |
 | feature/data-ml | Data science and machine learning development |
 | feature/app-optimization | Application and optimization development |
-| enhancement/balanced-docs | Optimization methodology and documentation enhancement |
-| enhancement/dual-optimization | Dual-strategy optimization implementation |
 
-Development changes were reviewed and integrated into the main branch through pull requests.
+Temporary enhancement branches are used for isolated improvements, testing and review before integration into the stable branch.
+
+Completed enhancement branches may be removed after successful integration and production verification.
+
+Release tags preserve important project milestones.
 
 Both teammates contributed to testing, documentation, integration and deployment.
-
-The project followed a structured development workflow covering dataset preparation, machine learning, mathematical optimization, API development, frontend development, RAG integration and production deployment.
 
 ## 21. Team Members
 
@@ -1200,6 +1174,7 @@ Responsibilities:
 - Independent mathematical verification.
 - Optimization methodology documentation.
 - Technical documentation.
+- Platform testing and verification.
 
 ### Muhammad Ebad Tariq
 
@@ -1218,6 +1193,7 @@ Responsibilities:
 - Interactive dashboard and reports.
 - Automated application and API testing.
 - Application integration and deployment.
+- Platform enhancement integration and documentation.
 
 Both teammates collaborated on project planning, verification, documentation and final integration.
 
@@ -1249,9 +1225,21 @@ Both teammates collaborated on project planning, verification, documentation and
 - [x] Practical feasibility assessment
 - [x] Electricity savings reports
 - [x] FastAPI integration
-- [x] React frontend development
+- [x] React and Vite frontend
 - [x] Interactive Energy Insights
 - [x] Machine Learning Lab
+
+### Platform Enhancements
+
+- [x] Improved responsive interface
+- [x] Dynamic appliance management
+- [x] Appliance-specific icons
+- [x] Extended research visualizations
+- [x] Dynamic budget status colours
+- [x] Official brand identity
+- [x] Day and Night mode implementation
+- [x] Persistent theme preference
+- [x] Transparent logo variants
 
 ### RAG Assistant
 
@@ -1263,26 +1251,18 @@ Both teammates collaborated on project planning, verification, documentation and
 - [x] Retrieved source references
 - [x] RAG API integration
 - [x] Lightweight production implementation
-- [x] Lightweight RAG production verification
-- [x] Dual-strategy knowledge base update
+- [x] Progressive response streaming
+- [x] Cancellation and retry functionality
 
-### Testing and Finalization
+### Academic and Release Status
 
-- [x] Automated application testing
-- [x] Machine learning API testing
-- [x] RAG API testing
-- [x] Independent mathematical verification
-- [x] Dual-strategy optimization testing
-- [x] Frontend lint verification
-- [x] Frontend production build
-- [x] Initial Docker deployment
-- [x] Initial live website verification
-- [x] Dual-strategy enhancement integration
-- [ ] Updated production deployment verification
-- [ ] Final repository and documentation review
-- [ ] Final project submission
+- [x] Original semester project implementation
+- [x] Original production deployment
+- [x] Academic project submission
 
-All planned core application features and machine learning components have been implemented. Remaining activities relate to final release verification, documentation and academic submission.
+The original academic project has been completed. Subsequent platform enhancements extend the existing application without replacing its original data science methodology or technology stack.
+
+Verification of the latest enhancement release is performed before production deployment and release tagging.
 
 ## 23. Project Limitations
 
@@ -1301,6 +1281,7 @@ All planned core application features and machine learning components have been 
 - External AI service availability and usage limits may affect the assistant.
 - Hosting service limitations may affect response times.
 - The application does not replace official electricity billing information.
+- The application does not directly collect real-time smart meter readings.
 
 ## 24. Future Improvements
 
@@ -1319,17 +1300,19 @@ These extensions are not part of the current implementation.
 
 ## 25. Conclusion
 
-UnitGuard PK demonstrates how data science, machine learning, mathematical optimization and artificial intelligence can be combined to support household electricity management.
+UnitGuard-PK demonstrates how data science, machine learning, mathematical optimization and artificial intelligence can be combined to support household electricity management.
 
 The project provides historical consumption insights, additional machine learning forecasts, personalized appliance usage recommendations and knowledge-based assistance through a unified website.
 
 The two optimization strategies allow users to choose between proportional appliance reductions and minimizing total usage reduction hours while protecting essential appliances and minimum usage requirements.
 
+The responsive interface, dynamic budget colours and Day/Night appearance modes provide a consistent and accessible user experience while preserving the original React and Vite architecture.
+
 The system is intended as an academic decision-support tool that helps users make more informed electricity consumption decisions.
 
 ---
 
-**UnitGuard PK — Intelligent Electricity Consumption and Budget Optimization System**
+**UnitGuard-PK — Intelligent Electricity Consumption and Budget Optimization System**
 
 **Introduction to Data Science Semester Project**
 

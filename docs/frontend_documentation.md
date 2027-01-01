@@ -157,3 +157,53 @@ Changing the strategy clears the previous optimization report.
 
 The selected strategy is sent to the FastAPI optimization
 endpoint and displayed in the generated report.
+
+## Theme Management and Official Branding
+
+The UnitGuard-PK frontend supports Day and Night appearance modes while maintaining the existing React and Vite architecture.
+
+### Night Mode
+
+Night Mode preserves the approved dark interface, including its original typography, layouts, component styling and red brand identity.
+
+### Day Mode
+
+Day Mode provides light backgrounds with necessary contrast adjustments for text, icons, borders, forms and chart labels.
+
+Both modes use the same frontend components and application functionality.
+
+### Theme Preference
+
+The selected theme is stored using localStorage, allowing the user's preference to persist after refreshing or reopening the website.
+
+Theme switching does not require a page reload and preserves the current application state.
+
+### Dynamic Budget Colours
+
+Theme management remains independent of electricity budget assessment.
+
+The existing neutral, green and red budget colours retain their original meanings in both appearance modes.
+
+Switching themes does not modify budget calculations, machine learning predictions or appliance optimization results.
+
+### Transparent Official Logo
+
+The official logo uses transparent backgrounds with theme-compatible foreground colours.
+
+The original shield, monogram, proportions and red accent are preserved.
+
+The appropriate logo variant is displayed according to the selected theme.
+
+### Verification
+
+Theme-related verification includes:
+
+- Day and Night mode switching.
+- Theme persistence after refreshing.
+- Application state preservation.
+- Logo transparency and contrast.
+- Neutral, green and red budget states.
+- Chart, form and report readability.
+- Responsive desktop and mobile layouts.
+- Existing frontend functionality.
+- Production build compatibility.
