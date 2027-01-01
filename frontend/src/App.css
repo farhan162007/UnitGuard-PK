@@ -713,13 +713,13 @@ pre {
 }
 .hours input[type="range"] {
   appearance: none;
-  background: linear-gradient(to right, var(--series) var(--position), #434448 var(--position))
+  background: linear-gradient(to right, var(--series) var(--position), var(--track, #434448) var(--position))
     center/100% 6px no-repeat;
   border: 0;
 }
 .hours input[type="range"]::-webkit-slider-thumb {
   appearance: none;
-  background: #c5c5ca;
+  background: var(--thumb, #c5c5ca);
   width: 14px;
   height: 14px;
   border-radius: 50%;

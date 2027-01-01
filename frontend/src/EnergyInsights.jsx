@@ -197,7 +197,7 @@ function Matrix() {
                     style={{
                       backgroundColor:
                         n == null
-                          ? "#272728"
+                          ? "var(--missing, #272728)"
                           : `rgba(${n < 0 ? "160,160,166" : "198,36,41"},${Math.abs(n) * 0.6 + 0.07})`,
                     }}
                   >

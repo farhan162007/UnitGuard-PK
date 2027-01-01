@@ -1,5 +1,7 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
+  Sun,
+  Moon,
   Menu,
   X,
   Plug,
@@ -18,6 +20,7 @@ const MLLab = lazy(() => import("./MLLab"));
 const AIAssistant = lazy(() => import("./AIAssistant"));
 const About = lazy(() => import("./About"));
 import "./App.css";
+import "./theme.css";
 
 const PlanMaker = lazy(() => import("./PlanMaker"));
 const pages = [
@@ -35,6 +38,27 @@ function App() {
 
   const [menu, setMenu] = useState(false);
   const [result, setResult] = useState(null);
+
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "night");
+  const logo = `/unitguard-${theme}.png`;
+  const nextTheme = theme === "night" ? "day" : "night";
+  const toggleLabel = `Switch to ${nextTheme} mode`;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('link[rel="icon"]').href = logo;
+    document.querySelector('meta[name="theme-color"]').content =
+      theme === "day" ? "#f6f7f9" : "#101113";
+  }, [theme, logo]);
+
+  function toggleTheme() {
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem("unitguard.theme", nextTheme);
+    } catch {
+      // The switch still works for this visit without persistent storage.
+    }
+  }
 
   function openPage(name) {
     setPage(name);
@@ -55,7 +79,7 @@ function App() {
         }}
       >
         <div className="brand">
-          <img src="/unitguard-logo.png" alt="" width="42" height="42" />
+          <img src={logo} alt="" width="42" height="42" />
 
           <div>
             <h1>UnitGuard-PK</h1>
@@ -85,7 +109,16 @@ function App() {
         </nav>
       </header>
       <div className="topbar">
-        Electricity budget assistant{" "}
+        Electricity budget assistant
+        <button
+          className="quiet theme-toggle"
+          type="button"
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          onClick={toggleTheme}
+        >
+          {theme === "night" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
         <small>
           {page === "Energy Insights"
             ? "LUMS sample"
