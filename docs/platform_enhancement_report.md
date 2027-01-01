@@ -1,10 +1,23 @@
 # UnitGuard PK platform enhancement
 
-## Scope and review boundary
+## Dynamic budget and branding revision
+
+This refinement starts from `v2.0-platform` at `1c6afb3`. The sidebar and favicon share the supplied PNG without image edits. Permanent navigation remains red. Only budget components use neutral, emerald and warning red states. Amber marks targets and protected controls. The gauge measures units used against the target. The segmented indicator tracks elapsed days.
+
+`BudgetSummary.jsx` reuses the API status mapping in `billing.js`. Empty readings, a pending assessment and failed requests leave no prior forecast. Estimates and optimized outcomes use independent status scopes. Historical charts use fixed research colours and the overview CSV identifies the scope of each series. The three aggregate files, backend, scientific methods, models, dependencies and deployment configuration are unchanged.
+
+### Current checks
+
+- `python -m pytest -q` passed 244 tests. In `frontend`, `node --test` passed 12 including five new budget regressions. Lint and production build passed.
+- Chromium checked six sections at 1440, 1344, 1280, 1024, 768, 390 and 320 px. Cases included neutral, Green, Red, exact target, cycle end, pending, reset, invalid readings, loading and failures. Verified stable navigation styles and the original logo checksum. Corrected a wrapping gauge percentage and overlong chart ticks.
+- Tested 130 catalogue specifications, 16 categories, independent rows, quantities, locks, both strategies, feasible and infeasible reports, 18 analytics views, CSV, model comparisons and predictions. Mocked generation covered streamed Markdown, cancellation, retry, safe rendering and sources. No live Groq call or production deployment.
+- Docker verification used only the local engine. The first attempts exhausted its storage. After clearing temporary cache and two untagged prior test images, the build and container checks passed for the static assets, logo checksum, API, catalogue, models, planner, retrieval and missing-key responses.
+
+## Original scope and review boundary
 
 The clean task branch `work` started at `3d577a1`, verified against the fetched `enhancement/platform-improvements` tip and the commit behind `v1.0-submitted`. Review changes against that enhancement branch. The original history, team credits, models, datasets and evaluation methods are preserved. No merge, submission, Render change or deployment was performed.
 
-## Final frontend revision
+## Earlier frontend revision
 
 Work continued from the verified draft PR #22 head `ad6cd55` on `review/unitguard-platform`, based on `enhancement/platform-improvements`. The three final reference screens supersede the earlier light interface. The backend, model files, API contracts, training results and aggregate export are unchanged in this revision.
 
@@ -14,18 +27,18 @@ At 1344 × 756 the layout uses a 225 px fixed sidebar, 46 px header, 22 px horiz
 
 | Role | CSS colours |
 |---|---|
-| Canvas, navigation, panels, raised surfaces | #0C0D0F, #111214, #17181A, #212225 |
+| Canvas, navigation, panels, raised surfaces | #0C0D0F, #131417, #18191D, #212225 |
 | Borders and grid | #303134, #2A2B2E |
 | Primary and supporting text | #EDEDEE, #B0B0B5 |
-| Action, series, warning text and active tint | #B71C20, #CB272B, #F46B70, #35171B |
+| Brand, neutral, within budget, above budget and target | #BD2026, #B2B6C1, #29C69C, #FF6268, #F6C354 |
 
 The reference images had no embedded font identifiers or accessible pixel files for sampling. Colours were matched visually. Roboto Slab provides the slab serifs and sturdy numerals, while Inter matches the compact labels and controls. The locally served Latin variable fonts use `@fontsource-variable/roboto-slab` (Apache 2.0) and `@fontsource-variable/inter` (SIL OFL 1.1). They replace the previous three font packages. See `frontend/public/font-licenses.txt`. No additional chart or backend dependencies.
 
-- **Dashboard** starts with 160 kWh on day 20 of 30 against 200 kWh. The API supplies the assessment and ML estimate. The single reading anchors a straight estimated history and a dashed baseline projection. Compare retains the bar comparison. Enter my readings and the meter guide are below the compact form.
-- **Appliance Planner** is a separate destination sharing the assessment. Select an appliance name to edit or remove it. Add appliance opens category, specification, current hours, minimum, quantity, watts and essential controls. The labelled demo uses catalogue ratings and editable hours. Personal assessments start empty. Sliders preview the hours you choose. The preview uses the higher of selected use and historical average, protecting any unlisted use. Generate plan replaces manual hours with API recommendations and a detailed report. The UI defaults to Balanced and the omitted API strategy remains Minimum Hours. The demo gives 199 kWh before optimization and 200 kWh after Balanced, unlike the illustrative mockup.
+- **Dashboard** starts without preloaded readings. The API supplies the assessment and ML estimate. The single reading anchors a straight estimated history and a dashed baseline projection. Compare retains the bar comparison. Reset readings and the reading guide are below the compact form.
+- **Appliance Planner** is a separate destination sharing the assessment. Select an appliance name to edit or remove it. Add appliance opens category, specification, current hours, minimum, quantity, watts and essential controls. All plans start empty. Sliders preview the hours you choose. The preview uses the higher of selected use and historical average, protecting any unlisted use. Generate plan replaces manual hours with API recommendations and a detailed report. The UI defaults to Balanced and the omitted API strategy remains Minimum Hours.
 - **Energy Insights** uses `InsightsOverview.jsx` with notebook 03 monthly daily means, seasonal means and city means from `projectInsights.json`. The season control filters the monthly line. The city selector highlights its full-period bar. Counts refer to the 57 eligible homes unless local coverage supports a city count. Dated readings, hourly profiles and whole-home appliance shares are unavailable in the saved summaries and exporter. AC channel data cannot establish such shares. The explorer and educational sections follow.
 
-### Final verification
+### Earlier verification
 
 - Chromium rendered all six pages locally through `production:production_app` on port 3000. Compared the first three visually against the references at 1344 × 756. Corrected summary height, chart callouts, axis contrast and slider tracks. All six pages also fit 768, 390 and 320 px widths without page overflow.
 - Checked Green, Red, Pending, cycle end, Compare, both strategies, locked refrigerator, minimum hours, infeasibility, custom watts and quantity, city and season controls and ML comparison. A mocked provider verified progressive Markdown, cancellation, retry, sources and blocked unsafe markup. An initial connection attempt preceded server readiness. Retesting after readiness passed.
@@ -34,7 +47,7 @@ The reference images had no embedded font identifiers or accessible pixel files 
 ### Windows CMD review from a fresh directory
 
 ```cmd
-git clone --branch review/unitguard-platform --single-branch https://github.com/farhan162007/UnitGuard-PK.git
+git clone --branch enhancement/platform-improvements --single-branch https://github.com/farhan162007/UnitGuard-PK.git
 cd UnitGuard-PK
 py -3.12 -m venv .venv
 call .venv\Scripts\activate.bat
@@ -56,7 +69,7 @@ The main changes are in `frontend/src/{App,Dashboard,ForecastChart,BillingInputs
 
 ## Analysis inventory and provenance
 
-All six notebooks were inspected. The code cells contained no saved output and `reports/figures/` held only a placeholder. The standard build uses written notebook findings, `docs/dataset_description.md`, `docs/model_evaluation.md`, README sections 6–7 and the existing `projectInsights.json` plus `research.json`. No pixels were digitized. Cell indices are zero-based. “Before” refers to the first PR revision. “Local” means the visualization is implemented and awaits processed aggregates.
+All six notebooks were inspected. The code cells contained no saved output and `reports/figures/` held only a placeholder. The standard build uses written notebook findings, `docs/dataset_description.md`, `docs/model_evaluation.md`, README sections 6–7 and `projectInsights.json`, `research.json` and `localResearch.json`. No pixels were digitized. Cell indices are zero-based. “Before” refers to the first PR revision. “Local” identifies analyses backed by the 22 existing locally exported summaries included in the platform.
 
 | Analysis and source | Before | Available numbers | Final visualization and status |
 |---|---|---|---|
@@ -100,7 +113,7 @@ python -m uvicorn production:production_app --host 127.0.0.1 --port 3000
 
 Open http://127.0.0.1:3000 on that laptop. Run npm ci once after the dependency update. Skip the Python export for the standard build. If using Vite for development, restart it after exporting. This command runs the packaged app locally and makes no deployment.
 
-Missing files are reported and available analyses still load. A failed validation leaves the previous output unchanged. The script writes `frontend/src/data/localResearch.json` only after checking the summaries and strict JSON encoding. Rebuild after moving that file outside the frontend to return to the standard view. Neither this file nor the temporary output belongs in Git, Docker or a distributed build. Local Vite bundles can embed these numbers. Confirm redistribution terms separately before any sharing.
+Missing files are reported and available analyses still load. A failed validation leaves the previous output unchanged. The script writes `frontend/src/data/localResearch.json` only after checking the summaries and strict JSON encoding. The existing validated file is already included. Test any new export in a separate checkout and verify redistribution terms before sharing changes. Keep temporary outputs and household records private.
 
 The exporter uses the processed candidates directly. Missing attributes are excluded from the relevant group or pair. Bands start at the labelled lower bound (5 °C, 10 percentage points, 5 marla). Counts use discrete levels. The AC distribution uses complete channel-days before household-history checks. Quartiles and whiskers use the conventional 1.5 IQR rule. No individual outlier markers, IDs or dates are exported. Nonempty bins and groups below five homes are withheld. This is a disclosure precaution, not a licence to publish. Rounded bin boundaries are for display. Weather associations and appliance ownership cannot establish causation.
 
@@ -155,7 +168,7 @@ cd ..
 python -m uvicorn production:production_app --port 8000
 ```
 
-Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Check the preloaded example. Expect Red, 40 kWh left and 4 kWh/day allowed. Open the planner and remove the four demo appliances. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Season, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
+Open http://127.0.0.1:8000. For hot reload, run `app:app` instead and start `npm run dev` in frontend. Enter 160 kWh on day 20 of 30 against a 200 kWh target. Expect Red, 40 kWh left and 4 kWh/day allowed. Open the empty planner. Try two 900 W units for four hours with a one-hour floor and one protected 1,500 W unit for one hour. Compare strategies, then remove the flexible row to see infeasibility. Explore Season, download CSV and compare later dates with unseen homes in ML Lab. For an authorized stream check, use the assistant or run the following.
 
 ```sh
 curl -N -H 'Content-Type: application/json' -d '{"question":"How are essential appliances protected?"}' http://127.0.0.1:8000/api/rag/stream

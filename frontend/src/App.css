@@ -2,7 +2,6 @@
 .brand,
 .nav-button,
 .topbar,
-.stat,
 .legend,
 .legend span,
 .method h3,
@@ -44,13 +43,14 @@ footer,
 .brand {
   height: 66px;
   border-bottom: 1px solid var(--grid);
-  padding: 0 22px;
-  gap: 7px;
-  color: #a82023;
+  padding: 0 11px;
+  gap: 4px;
 }
 .brand h1 {
-  font-size: 18px;
-  font-weight: 600;
+  font:
+    500 18px/1.25 Slab,
+    Georgia,
+    serif;
   color: var(--text);
 }
 .brand button {
@@ -85,13 +85,15 @@ footer,
   background: var(--raised);
 }
 .nav-button.active {
-  background: linear-gradient(95deg, #411719, #30151b);
-  border-color: #ce3034;
+  background: linear-gradient(100deg, #662126, #92282e);
+  border: 1px solid #db474d;
+  padding-left: 14px;
+  box-shadow:
+    inset 0 0 7px #ff696940,
+    0 1px 5px #db202527;
 }
-.nav-button.active svg,
-.danger svg,
-.danger strong {
-  color: var(--accent);
+.nav-button.active svg {
+  color: white;
 }
 main,
 .topbar,
@@ -161,10 +163,7 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .stat {
-  align-items: start;
-  gap: 14px;
   color: var(--muted);
-  padding: 12px 16px;
   min-height: 81px;
 }
 .stat svg {
@@ -180,8 +179,8 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
   font-size: 25px;
   margin-top: 3px;
 }
-.stat:first-child strong {
-  color: #ee5055;
+.stat.goal strong {
+  color: var(--target);
 }
 .overview,
 .lower,
@@ -231,7 +230,7 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
   border-top-style: dashed;
 }
 .legend span:last-child:before {
-  border-top: 2px solid #999;
+  border-top: 2px dashed var(--target);
 }
 .outlook {
   padding: 19px;
@@ -253,9 +252,7 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
   width: 36px;
   height: 36px;
 }
-.outlook > .danger svg {
-  background: var(--tint);
-}
+
 .outlook p {
   font-size: 14px;
   margin-top: 5px;
@@ -293,34 +290,9 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
 .method p {
   margin-top: 8px;
 }
-.strip,
 .totals {
   display: flex;
   color: var(--muted);
-}
-.strip {
-  padding: 0;
-  margin: 26px 0 16px;
-  overflow: hidden;
-}
-.strip > div {
-  flex: 1;
-  padding: 15px 26px;
-}
-.strip strong {
-  font-size: 28px;
-  color: var(--accent);
-}
-.strip > div:nth-child(2) {
-  border-left: 1px solid var(--line);
-}
-.strip > div:nth-child(2) strong {
-  color: var(--text);
-}
-.strip > div:last-child,
-.outcome {
-  background: linear-gradient(110deg, #3b191b, #2b1618);
-  box-shadow: inset 0 0 0 1px #712529;
 }
 .planner {
   display: grid;
@@ -407,9 +379,7 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
 .add button {
   border-color: #812125;
 }
-.add svg,
-.outcome svg,
-.totals div + div strong {
+.add svg {
   color: var(--accent);
 }
 .bars {
@@ -435,7 +405,6 @@ main > div > :is(.card, .about-grid, .features, .study, .topics) + *,
 .bars div + div {
   margin-top: 10px;
 }
-.bars div + div i,
 .mini-bar div {
   background: var(--red);
 }
@@ -596,13 +565,6 @@ pre {
   .inputs fieldset {
     display: grid;
   }
-  .stat {
-    padding: 12px;
-    gap: 8px;
-  }
-  .stat strong {
-    font-size: 22px;
-  }
 }
 @media (max-width: 1050px) {
   :root {
@@ -657,13 +619,7 @@ pre {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
-  .strip > div {
-    padding: 11px;
-    font-size: 12px;
-  }
-  .strip strong {
-    font-size: 19px;
-  }
+
   .inputs input {
     height: 40px;
     font-size: 16px;
@@ -731,12 +687,7 @@ pre {
   .totals strong {
     font-size: 20px;
   }
-  .strip > div {
-    padding: 9px 6px;
-  }
-  .strip strong {
-    font-size: 16px;
-  }
+
   .appliances,
   .appliances > button {
     font-size: 13px;
@@ -752,9 +703,7 @@ pre {
     display: block;
   }
 }
-.strip strong {
-  display: block;
-}
+
 .dashboard .page-intro p {
   font-size: 16px;
   margin: 3px 0 0;
@@ -764,7 +713,7 @@ pre {
 }
 .hours input[type="range"] {
   appearance: none;
-  background: linear-gradient(to right, #c12928 var(--position), #434448 var(--position))
+  background: linear-gradient(to right, var(--series) var(--position), #434448 var(--position))
     center/100% 6px no-repeat;
   border: 0;
 }
@@ -783,9 +732,6 @@ pre {
   fill: var(--muted);
 }
 @media (min-width: 1251px) {
-  .strip {
-    margin-top: 29px;
-  }
   .planner .card {
     min-height: 470px;
   }
@@ -841,10 +787,9 @@ pre {
   min-height: 38px;
 }
 .appliances {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.86fr) 98px minmax(0, 0.8fr) minmax(
-      110px,
-      1.3fr
-    ) 62px 26px;
+  grid-template-columns:
+    minmax(0, 1.6fr) minmax(0, 0.86fr) 98px minmax(0, 0.8fr) minmax(110px, 1.3fr)
+    62px 26px;
   gap: 7px;
   padding-inline: 4px;
   font-size: 13px;
@@ -936,5 +881,476 @@ pre {
   }
   .editor {
     padding: 10px;
+  }
+}
+.brand small {
+  display: block;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+.brand img {
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.nav-button:not(.active) {
+  color: #c6c6cb;
+}
+.topbar small,
+.download {
+  background: var(--raised);
+  border-color: #40414a;
+}
+[data-budget] {
+  --series: var(--neutral);
+  --action: var(--red);
+  --wash: color-mix(in srgb, var(--series) 10%, var(--paper));
+  --edge: color-mix(in srgb, var(--series) 43%, var(--paper));
+}
+[data-budget="safe"] {
+  --series: var(--safe);
+  --action: #087b60;
+}
+[data-budget="over"] {
+  --series: var(--over);
+  --action: #c72b34;
+}
+.stat {
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 6px;
+  position: relative;
+  padding: 11px 14px 11px 54px;
+}
+.stat > div:first-child {
+  font-size: 14px;
+}
+.stat > div:first-child svg {
+  position: absolute;
+  left: 15px;
+  top: 11px;
+}
+.stat strong {
+  min-width: 0;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.stat small {
+  font-size: 10.5px;
+  text-align: right;
+  justify-self: end;
+  line-height: 1.3;
+}
+.stat.projection small,
+.stat.goal small {
+  padding: 3px 6px;
+  background: var(--wash);
+  border-radius: 5px;
+  color: var(--series);
+}
+.stat.goal small {
+  background: #382e1c;
+  color: var(--target);
+}
+.stat.projection strong,
+.stat.required strong,
+.stat.required > svg {
+  color: var(--series);
+}
+.stat.projection strong {
+  grid-column: 1/-1;
+}
+.gauge {
+  width: 55px;
+  position: relative;
+  justify-self: end;
+  align-self: end;
+}
+.gauge svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+.gauge path {
+  fill: none;
+  stroke: #383941;
+  stroke-width: 10;
+}
+.gauge path + path {
+  stroke: var(--target);
+}
+.gauge b {
+  white-space: nowrap;
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--text);
+}
+.meter,
+.elapsed {
+  display: block;
+  width: 62px;
+  position: relative;
+  justify-self: end;
+  background: #33353b;
+}
+.meter {
+  height: 20px;
+  mask: repeating-linear-gradient(to right, black 0 4px, transparent 4px 6px);
+}
+.meter i {
+  display: block;
+  background: var(--series);
+  height: 100%;
+}
+.elapsed {
+  height: 3px;
+}
+.elapsed i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--series);
+  border-radius: 50%;
+}
+.plan-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+.plan-stats .stat {
+  padding: 15px 17px;
+  min-height: 112px;
+  grid-template-rows: auto 1fr auto;
+}
+.plan-stats .stat > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+}
+.plan-stats .stat > div:first-child svg {
+  position: static;
+  height: 20px;
+  width: 20px;
+  margin: 0;
+}
+.plan-stats strong {
+  font:
+    600 27px/1.25 Inter,
+    sans-serif;
+  grid-column: 1;
+}
+.plan-stats p {
+  font-size: 12px;
+  color: var(--series);
+  margin: 0;
+  grid-column: 1/-1;
+}
+.plan-stats .gauge {
+  width: 82px;
+  align-self: center;
+}
+.plan-stats .gauge b {
+  font-size: 15px;
+  color: var(--target);
+}
+.plan-stats .required > div {
+  grid-column: 1/-1;
+}
+.plan-stats .required > svg {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.outlook {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.outlook > div {
+  margin: 0;
+}
+.outlook .assessment {
+  padding: 12px;
+  gap: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--wash);
+}
+.outlook .assessment svg {
+  color: var(--series);
+  padding: 0;
+  background: none;
+  width: 22px;
+  height: 22px;
+}
+.outlook .assessment strong {
+  font:
+    500 16px/1.3 Inter,
+    sans-serif;
+  color: var(--text);
+}
+.outlook .assessment p {
+  color: #d3d3d6;
+  margin: 6px 0 0;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.outlook .assessment + div strong {
+  color: var(--series);
+}
+.dashboard[data-budget="safe"] .outlook {
+  background: #102421;
+  border-color: #1c4b40;
+}
+.outlook button,
+.inputs button,
+.savings button,
+.editor button[type="submit"] {
+  background: var(--action);
+  border-color: transparent;
+}
+.outlook button {
+  margin-top: auto;
+}
+.outlook button:enabled:hover,
+.inputs button:enabled:hover,
+.savings button:enabled:hover {
+  filter: brightness(1.12);
+}
+.empty-chart {
+  height: 186px;
+  margin: 21px 6px 4px 43px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-left: 1px solid #606168;
+  border-bottom: 1px solid #606168;
+  background-image:
+    linear-gradient(#34363d 1px, transparent 1px),
+    linear-gradient(90deg, #34363d 1px, transparent 1px);
+  background-size:
+    100% 14.286%,
+    max(3.33%, 18px) 100%;
+}
+.empty-chart > div,
+.no-estimate {
+  background: #23252d;
+  border: 1px solid #3b3e48;
+  color: #d5d7de;
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 12px;
+  text-align: center;
+  max-width: 320px;
+}
+.empty-chart span {
+  position: absolute;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  left: -36px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.axis-title {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0 15px;
+}
+.savings .no-estimate {
+  margin: 24px 0;
+  max-width: none;
+}
+.planner .totals strong,
+.outcome,
+.plan-report .signal,
+.plan-report .metric:not(:first-child) strong {
+  color: var(--series);
+}
+.outcome,
+.plan-report .signal {
+  background: var(--wash);
+  border: 1px solid var(--edge);
+}
+.bars div + div i,
+.plan-report .mini-bar div {
+  background: var(--series);
+}
+.appliances input[type="checkbox"],
+.savings input[type="radio"],
+.editor input[type="checkbox"] {
+  accent-color: var(--target);
+}
+.appliances:has(input:checked) .hours {
+  --series: var(--target);
+}
+.appliances:has(input:checked) small,
+.appliances:has(input:checked) .hours input[type="number"] {
+  color: var(--target);
+}
+.hours:disabled input[type="number"] {
+  opacity: 1;
+  background: #362e1d;
+  border-color: #755a2d;
+}
+@media (max-width: 1350px) {
+  .stat {
+    padding-inline: 42px 11px;
+  }
+  .stat > div:first-child svg {
+    left: 11px;
+    width: 23px;
+  }
+  .stat small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 1320px) {
+  .stat strong {
+    font-size: 22px;
+  }
+}
+@media (max-width: 1200px) {
+  .stat {
+    padding: 12px;
+    gap: 4px;
+  }
+  .stat > div:first-child {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .stat > div:first-child svg {
+    position: static;
+    margin: 0;
+    width: 17px;
+    height: 17px;
+  }
+  .stat strong {
+    font-size: 20px;
+  }
+  .gauge b {
+    font-size: 10px;
+  }
+  .gauge,
+  .meter,
+  .elapsed {
+    width: 48px;
+  }
+}
+@media (max-width: 1050px) {
+  .brand img {
+    width: 36px;
+    height: 36px;
+  }
+  .brand h1 {
+    font-size: 17px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .stat small {
+    display: none;
+  }
+  .stat > div:first-child {
+    grid-column: 1/-1;
+  }
+  .stat.projection small {
+    display: block;
+    position: static;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .plan-stats .stat {
+    grid-template-rows: auto auto auto;
+  }
+  .plan-stats .gauge {
+    width: 60px;
+  }
+  .plan-stats strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 690px) {
+  .plan-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plan-stats .required {
+    grid-column: 1/-1;
+  }
+  .plan-stats .stat {
+    padding: 12px;
+    min-height: 90px;
+  }
+  .plan-stats .gauge {
+    width: 48px;
+  }
+  .plan-stats .gauge b {
+    font-size: 10px;
+  }
+  .plan-stats .projection p {
+    display: none;
+  }
+  .stat strong,
+  .plan-stats strong {
+    font-size: 18px;
+  }
+  .stat strong {
+    grid-column: 1/-1;
+  }
+  .stat .gauge,
+  .stat .meter,
+  .stat .elapsed {
+    grid-row: 3;
+    grid-column: 1/3;
+    justify-self: start;
+    width: 49px;
+  }
+  .stat .meter {
+    height: 13px;
+  }
+  .stat .elapsed {
+    margin: 6px 0;
+  }
+  .stat {
+    align-content: space-between;
+  }
+  .stat.required strong {
+    grid-column: 1;
+  }
+  .outlook {
+    padding: 14px;
+  }
+  .quantity button,
+  .appliances .trash,
+  .hours button {
+    min-height: 36px;
+    min-width: 30px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stat strong,
+  .outlook button,
+  .inputs button,
+  .outcome,
+  .nav-button {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
   }
 }

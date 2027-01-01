@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   ComposedChart,
   ResponsiveContainer,
-  Line,
+  Area,
   Bar,
   CartesianGrid,
   XAxis,
@@ -11,7 +11,8 @@ import {
   LabelList,
   Cell,
 } from "recharts";
-import { Info } from "lucide-react";
+import { TargetGauge } from "./BudgetSummary";
+import { Info, Download } from "lucide-react";
 import data from "./data/projectInsights.json";
 
 function Plot({ rows, field, title, subtitle, axis, city }) {
@@ -52,20 +53,27 @@ function Plot({ rows, field, title, subtitle, axis, city }) {
           />
           <Tooltip formatter={(value) => [value + " kWh/day", "Average"]} />
           {field === "month" ? (
-            <Line
+            <Area
+              fill="var(--research)"
+              fillOpacity={0.12}
               dataKey="units"
               isAnimationActive={false}
-              stroke="var(--series)"
+              stroke="var(--research)"
               strokeWidth={2.5}
-              dot={false}
+              dot={{ r: 2, fill: "var(--research)" }}
             />
           ) : (
-            <Bar dataKey="units" fill="var(--red)" maxBarSize={60} isAnimationActive={false}>
+            <Bar
+              dataKey="units"
+              fill="var(--research-bars)"
+              maxBarSize={60}
+              isAnimationActive={false}
+            >
               {horizontal &&
                 rows.map((row) => (
                   <Cell
                     key={row.city}
-                    fill={!city || city === row.city ? "var(--red)" : "#59595d"}
+                    fill={!city || city === row.city ? "var(--research)" : "#747981"}
                   />
                 ))}
               {horizontal && (
@@ -78,7 +86,7 @@ function Plot({ rows, field, title, subtitle, axis, city }) {
     </section>
   );
 }
-export default function InsightsOverview({ coverage }) {
+export default function InsightsOverview({ coverage, result }) {
   const [city, setCity] = useState("");
   const [period, setPeriod] = useState("All months");
   const selected = data.cityConsumption.find((row) => row.city === city);
@@ -88,6 +96,14 @@ export default function InsightsOverview({ coverage }) {
       period === "All months" ||
       data.seasonalConsumption[Math.floor(((i + 1) % 12) / 3)].season === period,
   );
+  const csv = [
+    ["Period or city", "Mean kWh per household-day", "Scope"],
+    ...months.map((m) => [m.month, m.units, "All cities"]),
+    ...data.seasonalConsumption.map((s) => [s.season, s.units, "All cities"]),
+    ...data.cityConsumption.map((c) => [c.city, c.units, "All months"]),
+  ]
+    .map((row) => row.join(","))
+    .join("\n");
   return (
     <div className="summary">
       <section className="card filters">
@@ -109,9 +125,20 @@ export default function InsightsOverview({ coverage }) {
             ))}
           </select>
         </label>
+        <a
+          className="download"
+          download="consumption-summary.csv"
+          href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
+        >
+          <Download size={15} /> Export CSV
+        </a>
         <div>
           <strong>{count ?? data.dataset.analyzedHouseholds}</strong> households{" "}
           {count ? "in " + city : "in sample"}
+        </div>
+        <div className="personal">
+          <small>Your target {result ? result.target_units + " kWh" : "—"}</small>
+          <TargetGauge result={result} />
         </div>
       </section>
       <div className="charts">

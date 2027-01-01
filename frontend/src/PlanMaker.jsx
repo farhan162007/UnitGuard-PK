@@ -1,3 +1,5 @@
+import BudgetSummary from "./BudgetSummary";
+import { budgetStatus, planStatus } from "./billing";
 import { useEffect, useState, useRef } from "react";
 import PlanReport from "./PlanReport";
 
@@ -14,17 +16,38 @@ export default function Planner({ result, active, openPage }) {
         <h2>Make a savings plan</h2>
         <p>Keep essentials running. Reduce flexible usage.</p>
       </section>
-      {result?.show_plan_maker ? (
+      <BudgetSummary planner result={result} />
+      {result?.projected_units != null && result.remaining_days > 0 ? (
         <PlanMaker result={result} active={active} />
       ) : (
-        <section className="card">
-          <h3>{result?.signal === "Green" ? "Within target" : "Check your billing details"}</h3>
-          <p>
-            {result?.message} The optimizer is available during an active cycle with a forecast
-            above target.
-          </p>
-          <button onClick={() => openPage("Dashboard")}>Return to Dashboard</button>
-        </section>
+        <div className="planner" data-budget="neutral">
+          <section className="card">
+            <h3>Appliance usage plan</h3>
+            <div className="empty-plan">
+              <h4>{result?.remaining_days === 0 ? "Cycle complete" : "No active forecast"}</h4>
+              <p>
+                {result?.message} The optimizer is available during an active cycle with a forecast
+                above target.
+              </p>
+            </div>
+            <button onClick={() => openPage("Dashboard")}>Enter readings on Dashboard</button>
+          </section>
+          <section className="card savings">
+            <h3>Plan &amp; savings</h3>
+            <div className="totals">
+              <div>
+                Revised forecast<strong>— kWh</strong>
+              </div>
+              <div>
+                Estimated savings<strong>— kWh</strong>
+              </div>
+            </div>
+            <p className="no-estimate">
+              Enter your usage and billing details before adding appliances.
+            </p>
+            <button disabled>Generate plan</button>
+          </section>
+        </div>
       )}
     </>
   );
@@ -119,23 +142,14 @@ function PlanMaker({ result, active }) {
   const before = plan?.planning_projected_units ?? estimate?.before;
   const savings = plan?.total_remaining_savings ?? estimate?.savings;
   const after = plan?.revised_final_units ?? estimate?.after;
-  const met = plan?.target_met ?? (result.target_achievable && after <= target_units + 1e-6);
+  const outcome = planStatus(result, estimate, plan);
+  const met = outcome === "safe";
+  const original = budgetStatus(result).tone;
+  const canOptimize = result.show_plan_maker;
   return (
     <>
-      <section className="card strip">
-        {[
-          ["Forecast", projected_units],
-          ["Target", target_units],
-          ["Required savings", result.projected_excess],
-        ].map(([name, value]) => (
-          <div key={name}>
-            {name}
-            <strong>{fmt(value)} kWh</strong>
-          </div>
-        ))}
-      </section>
-      <div className="planner">
-        <section className="card">
+      <div className="planner" data-budget={original}>
+        <section className="card" data-budget={estimate ? outcome : original}>
           <div className="row">
             <h3>Appliance usage plan</h3>
             <p>Set daily usage hours for each appliance.</p>
@@ -202,7 +216,7 @@ function PlanMaker({ result, active }) {
                     <ApplianceIcon item={a} />
                     <span>
                       {a.appliance_name}
-                      <small>Edit</small>
+                      <small>{a.essential ? "Locked · Edit" : "Edit"}</small>
                     </span>
                   </button>
                   <span>
@@ -337,11 +351,17 @@ function PlanMaker({ result, active }) {
         </section>
         <section className="card savings">
           <h3>Plan &amp; savings</h3>
-          {estimate && !plan && (
+          {!canOptimize && (
+            <p>
+              Within target. Adjust planned hours for a manual preview. Optimization is available
+              when your forecast exceeds the target.
+            </p>
+          )}
+          {canOptimize && estimate && !plan && (
             <small>Manual preview · Generate a plan for recommendations.</small>
           )}
           {estimate ? (
-            <>
+            <div data-budget={outcome}>
               <div className="bars">
                 {[
                   ["Before (forecast)", before],
@@ -372,13 +392,13 @@ function PlanMaker({ result, active }) {
                   Appliance use exceeds your past average. The plan starts at {fmt(before)} kWh.
                 </p>
               )}
-            </>
+            </div>
           ) : (
             <p className="no-estimate">
               Add an appliance with a valid quantity to see your savings estimate.
             </p>
           )}
-          <fieldset disabled={loading || editing !== null}>
+          <fieldset disabled={!canOptimize || loading || editing !== null}>
             <legend>Strategy</legend>
             {[
               [
@@ -409,8 +429,11 @@ function PlanMaker({ result, active }) {
               </label>
             ))}
           </fieldset>
-          <button disabled={loading || !estimate || editing !== null} onClick={generatePlan}>
-            {loading ? "Generating…" : "Generate plan"}
+          <button
+            disabled={!canOptimize || loading || !estimate || editing !== null}
+            onClick={generatePlan}
+          >
+            {!canOptimize ? "No reduction required" : loading ? "Generating…" : "Generate plan"}
           </button>
           {message && (
             <p className="error" role="alert">
@@ -425,7 +448,9 @@ function PlanMaker({ result, active }) {
             Appliance mix · {fmt(estimate.total)} kWh/day.{" "}
             {plan
               ? "Optimizer recommendations below."
-              : "Manual preview. Generate a plan to replace planned hours with recommendations using current hours, minimums and locks."}
+              : !canOptimize
+                ? "Manual preview for the remaining billing days."
+                : "Manual preview. Generate a plan to replace planned hours with recommendations using current hours, minimums and locks."}
           </p>
           {selected.map((a) => {
             const units = dailyUnits(a);
@@ -446,7 +471,7 @@ function PlanMaker({ result, active }) {
         </section>
       )}
       {active && plan && (
-        <section className="card">
+        <section className="card" data-budget={outcome}>
           <PlanReport plan={plan} />
         </section>
       )}

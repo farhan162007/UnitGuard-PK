@@ -1,4 +1,3 @@
-import { example } from "./billing";
 export default function BillingInputs({ values, onChange }) {
   return (
     <div className="billing-fields">
@@ -16,7 +15,7 @@ export default function BillingInputs({ values, onChange }) {
               required
               min={min}
               step={unit === "days" ? 1 : "any"}
-              placeholder={example[key]}
+              placeholder="—"
               value={values[key]}
               onChange={(e) => onChange({ ...values, [key]: e.target.value })}
             />

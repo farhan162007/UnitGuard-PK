@@ -1,10 +1,6 @@
-import { useCallback, lazy, Suspense, useEffect, useState, useRef } from "react";
+import { lazy, Suspense, useState, useRef } from "react";
 import {
   ArrowRight,
-  Zap,
-  Target,
-  CalendarDays,
-  TrendingUp,
   TriangleAlert,
   CircleCheck,
   Calculator,
@@ -12,64 +8,52 @@ import {
   Clock,
   CircleHelp,
   X,
-  ArrowDownRight,
+  RotateCcw,
 } from "lucide-react";
 import { postAPI } from "./api";
+import BudgetSummary from "./BudgetSummary";
 import BillingInputs from "./BillingInputs";
-import { example, blank, toBudget } from "./billing";
+import { blank, toBudget, budgetStatus, format } from "./billing";
 
 const ForecastChart = lazy(() => import("./ForecastChart"));
 
-const format = (value) => (value == null ? "—" : Number(value.toFixed(2)).toLocaleString("en-US"));
-function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
-  const [values, setValues] = useState(example);
-
+function Dashboard({ active, result, setResult, openPage }) {
+  const [values, setValues] = useState(blank);
   const [ml, setMl] = useState(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const guide = useRef(null);
-  const started = useRef(false);
+
   const outlook = useRef(null);
   const firstField = useRef(null);
 
-  const assess = useCallback(
-    async (data, submitted = false) => {
-      setLoading(true);
-      setMessage("");
-      setResult(null);
-      setMl(null);
-      try {
-        const output = await postAPI("/budget/assess", data);
-        setResult(output);
-        if (submitted && window.innerWidth <= 830)
-          outlook.current?.scrollIntoView({ block: "center" });
-        if (output.days_passed && output.remaining_days) {
-          const forecast = await postAPI("/predict/billing", data).catch(() => null);
-          setMl(forecast?.ml_prediction ?? null);
-        }
-      } catch (error) {
-        setMessage(error.message);
-      } finally {
-        setLoading(false);
+  async function assess(data) {
+    setLoading(true);
+    setMessage("");
+    setResult(null);
+    setMl(null);
+    try {
+      const output = await postAPI("/budget/assess", data);
+      setResult(output);
+      if (window.innerWidth <= 830) outlook.current?.scrollIntoView({ block: "center" });
+      if (output.days_passed && output.remaining_days) {
+        const forecast = await postAPI("/predict/billing", data).catch(() => null);
+        setMl(forecast?.ml_prediction ?? null);
       }
-    },
-    [setResult],
-  );
-  // The labelled example uses the same services as a household assessment.
-  useEffect(() => {
-    if (!started.current) {
-      started.current = true;
-      assess(toBudget(example));
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
     }
-  }, [assess]);
+  }
   function edit(next) {
     setValues(next);
     setResult(null);
-    setDemo(false);
     setMessage("");
     setMl(null);
   }
-  const red = result?.signal === "Red";
+  const { tone, title, description } = budgetStatus(result);
+  const red = tone === "over";
   const ready = result?.projected_units != null;
   const Status = red ? TriangleAlert : ready ? CircleCheck : Clock;
   const {
@@ -80,30 +64,12 @@ function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
     average_daily_units: pace,
   } = result ?? {};
   return (
-    <div className="dashboard">
+    <div className="dashboard" data-budget={tone}>
       <section className="page-intro">
         <h2>Your electricity budget</h2>
         <p>Plan the rest of your billing cycle</p>
       </section>
-      <div className="stats">
-        {[
-          ["Target", Target, target],
-          ["Used", Zap, used],
-          ["Days left", CalendarDays, left],
-          [left === 0 ? "Cycle total" : "Forecast", TrendingUp, forecast],
-        ].map(([label, Icon, n]) => (
-          <div className="card stat" key={label}>
-            <Icon size={27} />
-            <div>
-              {label}
-              <strong>
-                {format(n)}
-                {label !== "Days left" && " kWh"}
-              </strong>
-            </div>
-          </div>
-        ))}
-      </div>
+      <BudgetSummary result={result} />
       <div className="overview">
         <section className="card timeline">
           {ready ? (
@@ -113,40 +79,41 @@ function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
               </Suspense>
             )
           ) : (
-            <p role="status">
-              {loading
-                ? "Calculating usage…"
-                : result
-                  ? "Pending · Check again after the first full day."
-                  : "Enter your readings below and update the forecast."}
-            </p>
+            <>
+              <h3>Cumulative electricity consumption</h3>
+              <p>Estimated usage and projection to the end of your billing cycle</p>
+              <div className="empty-chart">
+                <span>Cumulative units (kWh)</span>
+                <div role="status">
+                  {loading
+                    ? "Calculating usage…"
+                    : result
+                      ? "Pending · Check again after the first full day."
+                      : message
+                        ? "Unable to calculate a forecast."
+                        : "No forecast yet. Enter your usage and billing details below to get started."}
+                </div>
+              </div>
+              <div className="axis-title">Billing day</div>
+              <div className="legend">
+                <span>Estimated consumption</span>
+                <span>Projected consumption</span>
+                <span>Target {result ? format(target) + " kWh" : "—"}</span>
+              </div>
+            </>
           )}
         </section>
         <section ref={outlook} className="card outlook" aria-live="polite">
-          <div className={red ? "danger" : ""}>
-            <Status aria-label={result?.signal} />
+          <div className="assessment">
+            <Status />
             <div>
-              <strong>
-                {red
-                  ? format(result.projected_excess) + " kWh over target"
-                  : ready
-                    ? "Within target"
-                    : result
-                      ? "Pending"
-                      : "Awaiting forecast"}
-              </strong>
+              <strong>{loading && !result ? "Checking your budget…" : title}</strong>
               <p>
-                {red && left > 0 && used < target
-                  ? "Your forecast is " +
-                    format(forecast) +
-                    " kWh, which is " +
-                    format(result.projected_excess) +
-                    " kWh (" +
-                    format((result.projected_excess / target) * 100) +
-                    "%) above your target of " +
-                    format(target) +
-                    " kWh."
-                  : result?.message || "Update your plan to see your budget status."}
+                {description ||
+                  result?.message ||
+                  (message
+                    ? "Review the message below your readings and try again."
+                    : "Enter your current usage to compare the forecast with your target.")}
               </p>
             </div>
           </div>
@@ -165,24 +132,26 @@ function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
             </button>
           ) : (
             <button onClick={() => firstField.current.querySelector("input").focus()}>
-              Edit readings
+              {result ? "Edit readings" : "Enter first reading"} <ArrowRight size={18} />
             </button>
           )}
         </section>
       </div>
       <div className="lower">
         <section className="card inputs" ref={firstField}>
-          <h3>Update your plan</h3>
-          <p>Enter your current usage and billing details to recalculate the forecast.</p>
+          <h3>{result ? "Update your plan" : "Initialize tracker"}</h3>
+          <p>Enter usage since the start of this cycle and the number of full days elapsed.</p>
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              assess(toBudget(values), true);
+              assess(toBudget(values));
             }}
           >
             <fieldset disabled={loading}>
               <BillingInputs values={values} onChange={edit} />
-              <button>{loading ? "Checking…" : "Update forecast"}</button>
+              <button>
+                {loading ? "Checking…" : result ? "Update forecast" : "Calculate forecast"}
+              </button>
             </fieldset>
             {message && (
               <p className="error" role="alert">
@@ -235,17 +204,12 @@ function Dashboard({ active, result, setResult, demo, setDemo, openPage }) {
           className="quiet"
           disabled={loading}
           onClick={() => {
-            if (demo) {
-              edit(blank);
-              firstField.current.querySelector("input").focus();
-            } else {
-              setValues(example);
-              setDemo(true);
-              assess(toBudget(example));
-            }
+            edit(blank);
+            firstField.current.querySelector("input").focus();
           }}
         >
-          {demo ? "Enter my readings" : "Use example"} <ArrowDownRight size={16} />
+          <RotateCcw size={16} />
+          Reset readings
         </button>
       </div>
       <dialog ref={guide} aria-label="Reading guide">
