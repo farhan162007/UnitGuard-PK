@@ -519,7 +519,7 @@ function Explorer({ active }) {
   );
 }
 
-export default function EnergyInsights({ active }) {
+export default function EnergyInsights({ active, result }) {
   const [audit, setAudit] = useState("Daily records");
   const [unit, setUnit] = useState("Records");
   const checks = { "Daily records": r.audit, "Quality flags": r.checks, "File audit": r.files };
@@ -535,7 +535,7 @@ export default function EnergyInsights({ active }) {
           LUMS REWD-P dataset · {fmt(d.validDailyRecords)} household-days across {d.cities} cities
         </p>
       </section>
-      {active && <InsightsOverview coverage={local["City coverage"]} />}
+      {active && <InsightsOverview result={result} coverage={local["City coverage"]} />}
       <nav className="topics" aria-label="Research sections">
         {[
           ["explorer", "Explorer"],

@@ -21,12 +21,12 @@ function PlanReport({ plan }) {
     {
       name: "Target",
       units: budget.target_units,
-      color: "#efd3d3",
+      color: "var(--target)",
     },
     {
       name: "Optimized",
       units: plan.revised_final_units,
-      color: "#bf252a",
+      color: "var(--series)",
     },
   ];
 
@@ -43,7 +43,7 @@ function PlanReport({ plan }) {
         {plan.strategy === "balanced" ? "Balanced Reduction" : "Minimum Hours Reduction"}
       </p>
 
-      <p className={`signal ${plan.target_met ? "green" : "red"}`}>
+      <p className="signal">
         {plan.target_met
           ? "Target achievable under this plan."
           : "Target cannot be achieved with these constraints."}

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState } from "react";
 import {
-  Shield,
   Menu,
   X,
   Plug,
@@ -36,7 +35,7 @@ function App() {
 
   const [menu, setMenu] = useState(false);
   const [result, setResult] = useState(null);
-  const [demo, setDemo] = useState(true);
+
   function openPage(name) {
     setPage(name);
     setMenu(false);
@@ -56,8 +55,12 @@ function App() {
         }}
       >
         <div className="brand">
-          <Shield size={23} fill="currentColor" />
-          <h1>UnitGuard-PK</h1>
+          <img src="/unitguard-logo.png" alt="" width="42" height="42" />
+
+          <div>
+            <h1>UnitGuard-PK</h1>
+            <small>Energy optimization</small>
+          </div>
           <button
             className="quiet"
             aria-label="Toggle navigation"
@@ -87,9 +90,7 @@ function App() {
           {page === "Energy Insights"
             ? "LUMS sample"
             : page === "Dashboard" || page === "Appliance Planner"
-              ? demo
-                ? "Demo data (illustrative)"
-                : "Your readings"
+              ? "Your readings"
               : page}
         </small>
       </div>
@@ -100,7 +101,7 @@ function App() {
               <div key={name} hidden={page !== name}>
                 <Suspense fallback={<p role="status">Loading…</p>}>
                   <Component
-                    {...{ result, setResult, demo, setDemo }}
+                    {...{ result, setResult }}
                     openPage={openPage}
                     active={page === name}
                   />

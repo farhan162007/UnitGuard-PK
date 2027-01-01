@@ -1,5 +1,7 @@
+import { format } from "./billing";
 import { useState } from "react";
 import {
+  Area,
   Bar,
   Cell,
   ComposedChart,
@@ -39,13 +41,13 @@ export default function ForecastChart({ result, ml }) {
       ]
     : checkpoints.map((d) => ({
         label: d,
-        estimated: d <= day ? (used * d) / day : null,
-        projection: d > day ? (forecast * d) / days : d === day ? used : null,
+        estimated: d <= day ? used * (d / day) : null,
+        projection: d > day ? forecast * (d / days) : d === day ? used : null,
       }));
   const label = (value, position) => ({
     value,
     position,
-    fill: "#eee",
+    fill: "var(--target)",
     fontSize: 11,
     stroke: "#191a1c",
     strokeWidth: 4,
@@ -82,7 +84,13 @@ export default function ForecastChart({ result, ml }) {
       </p>
       <ResponsiveContainer width="100%" height={243}>
         <ComposedChart data={data} margin={{ top: 22, right: 9, left: 0, bottom: 9 }}>
-          <CartesianGrid stroke="var(--grid)" />
+          <defs>
+            <linearGradient id="usageFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--series)" stopOpacity=".26" />
+              <stop offset="100%" stopColor="var(--series)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <CartesianGrid stroke="#37383d" strokeDasharray="3 3" />
           <XAxis
             dataKey="label"
             fontSize={11}
@@ -94,7 +102,8 @@ export default function ForecastChart({ result, ml }) {
             }
           />
           <YAxis
-            width={55}
+            width={60}
+            tickFormatter={(value) => (value >= 10000 ? value.toExponential(1) : format(value))}
             tickCount={8}
             fontSize={11}
             label={{
@@ -104,7 +113,7 @@ export default function ForecastChart({ result, ml }) {
               style: { textAnchor: "middle" },
               fontSize: 11,
             }}
-            domain={[0, (max) => (Math.max(max, target) * 7) / 6]}
+            domain={[0, (max) => Math.max(max, target) * 1.2]}
           />
           <Tooltip
             labelFormatter={(n) => (compare ? n : "Day " + n)}
@@ -113,17 +122,23 @@ export default function ForecastChart({ result, ml }) {
           {compare ? (
             <Bar dataKey="amount" name="Units" isAnimationActive={false} maxBarSize={65}>
               {data.map((d, i) => (
-                <Cell key={d.label} fill={["#bb2428", "#929296", "#f16b70", "#e7c3c3"][i]} />
+                <Cell
+                  key={d.label}
+                  fill={["#c5c7ce", "var(--target)", "var(--series)", "#aaa2cc"][i]}
+                />
               ))}
             </Bar>
           ) : (
             <>
               <ReferenceLine
                 y={target}
-                stroke="#aaa"
-                label={label("Target: " + target + " kWh", "insideTopLeft")}
+                stroke="var(--target)"
+                strokeDasharray="5 4"
+                strokeWidth={1.6}
+                label={label("Target: " + format(target) + " kWh", "insideTopLeft")}
               />
-              <Line
+              <Area
+                fill="url(#usageFill)"
                 dataKey="estimated"
                 name="Average pace"
                 stroke="var(--series)"
@@ -134,6 +149,7 @@ export default function ForecastChart({ result, ml }) {
               <Line
                 dataKey="projection"
                 name="Projection"
+                hide={day === days}
                 stroke="var(--series)"
                 strokeDasharray="4 4"
                 strokeWidth={2.5}
@@ -147,9 +163,9 @@ export default function ForecastChart({ result, ml }) {
                 stroke="var(--series)"
                 fill="var(--series)"
                 label={callout(
-                  "Day " + day + ": " + used + " kWh",
-                  used < target * 0.18,
-                  day > days * 0.72,
+                  "Day " + day + ": " + format(used) + " kWh",
+                  used < Math.max(forecast, target) * 0.18,
+                  day > days * 0.5,
                 )}
               />
               {days > day && forecast > 0 && (

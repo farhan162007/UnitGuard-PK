@@ -129,7 +129,11 @@ The UnitGuard PK frontend has been extended into a complete, responsive website 
 
 ### Interface Design
 
-The dashboard begins with a labelled example. Enter my readings starts a fresh assessment. The solid line estimates prior usage at average pace. The dashed line projects the rest of the cycle. Compare shows totals. Energy Insights supports 18 perspectives and optional local aggregates. See the [review guide](platform_enhancement_report.md). Previously entered information and generated results are preserved when users switch between website sections during the same session.
+The dashboard opens with empty readings and a 30-day cycle. The solid line estimates earlier consumption at the current average pace. The dashed line projects the rest of the cycle. Compare shows totals, including the separate ML estimate when available. Editing or resetting readings clears the assessment and dependent plan. Navigating between sections preserves entered information during the session.
+
+`billing.js` maps the API signal to neutral (missing or Pending), emerald (Green including exact target) or red (Red). `BudgetSummary.jsx` shares the cards and amber target gauge. Scoped `data-budget` styles keep the original assessment separate from a revised plan. The navigation stays red. The sidebar and favicon use the same supplied image at `frontend/public/unitguard-logo.png`.
+
+A new plan starts empty. During an active cycle, users can add appliances and preview manual changes. A Red assessment enables optimization. Energy Insights keeps the personal gauge separate from 18 research perspectives and aggregate downloads. See the [review guide](platform_enhancement_report.md).
 
 ### Backend Integration
 
@@ -137,7 +141,7 @@ The frontend communicates with FastAPI through the Vite development proxy. Exist
 
 ### Verification
 
-The frontend was checked for budget assessment, appliance optimization, model predictions, AI Assistant responses, navigation state preservation and responsive layouts. Code quality and production build verification were performed using npm run lint and npm run build.
+Run `node --test` in `frontend` for status transitions, exact targets, plan outcomes, appliance inputs and streamed event handling. The frontend was checked for budget assessment, appliance optimization, model predictions, AI Assistant responses, navigation state preservation and responsive layouts. Code quality and production build verification were performed using npm run lint and npm run build.
 
 The AI Assistant requires a locally configured Groq API key. The actual key must not be included in the GitHub repository.
 
