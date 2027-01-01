@@ -49,7 +49,7 @@ export default function ForecastChart({ result, ml }) {
     position,
     fill: "var(--target)",
     fontSize: 11,
-    stroke: "#191a1c",
+    stroke: "var(--callout, #191a1c)",
     strokeWidth: 4,
     paintOrder: "stroke",
   });
@@ -59,9 +59,9 @@ export default function ForecastChart({ result, ml }) {
         x={x + width / 2 + (right ? -6 : 6)}
         y={y + height / 2 + (above ? -11 : 19)}
         textAnchor={right ? "end" : "start"}
-        fill="#eee"
+        fill="var(--chart-label, #eee)"
         fontSize="11"
-        stroke="#17181a"
+        stroke="var(--callout, #17181a)"
         strokeWidth="4"
         paintOrder="stroke"
       >
@@ -90,7 +90,7 @@ export default function ForecastChart({ result, ml }) {
               <stop offset="100%" stopColor="var(--series)" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#37383d" strokeDasharray="3 3" />
+          <CartesianGrid stroke="var(--forecast-grid, #37383d)" strokeDasharray="3 3" />
           <XAxis
             dataKey="label"
             fontSize={11}

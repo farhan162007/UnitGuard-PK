@@ -77,7 +77,7 @@ function Plot({ rows, field, title, subtitle, axis, city }) {
                   />
                 ))}
               {horizontal && (
-                <LabelList dataKey="units" position="right" fill="#eee" fontSize={11} />
+                <LabelList dataKey="units" position="right" fill="var(--chart-label, #eee)" fontSize={11} />
               )}
             </Bar>
           )}
