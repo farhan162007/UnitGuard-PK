@@ -9,7 +9,17 @@
       content="UnitGuard PK helps Pakistani households monitor electricity consumption, predict usage and optimize electricity budgets."
     />
     <meta name="theme-color" content="#101113" />
-    <link rel="icon" type="image/png" href="/unitguard-logo.png" />
+    <link rel="icon" type="image/png" href="/unitguard-night.png" />
+    <script>
+      // Apply the saved palette before the first paint, even on a slow connection.
+      try {
+        if (localStorage.getItem("unitguard.theme") === "day") {
+          document.documentElement.dataset.theme = "day";
+        }
+      } catch {
+        // Storage may be blocked. Night remains the default.
+      }
+    </script>
     <title>UnitGuard PK | Intelligent Energy Management</title>
   </head>
   <body>
